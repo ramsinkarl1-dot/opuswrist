@@ -358,6 +358,78 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
 .mb .center{margin-top:clamp(48px,8vw,80px)}
 @media(max-width:520px){.feed li{padding:18px 18px}.chat .bub{max-width:84%}}
 </style>
+<style id="ux3-css">
+[hidden]{display:none!important}
+/* menu en tuiles (espace membre + administration) */
+.mb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:760px;margin:0 auto;padding:0;border:0;border-radius:0}
+.mb-tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:76px;padding:14px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0;font-size:inherit;white-space:normal;flex:none;transition:background .3s,color .3s,border-color .3s}
+.mb-tabs button:hover{border-color:var(--ink)}
+.mb-tabs button b{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-left:.16em}
+.mb-tabs button small{font-size:12px;letter-spacing:.02em;opacity:.62}
+.mb-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mb-tabs .dot{top:11px;right:11px}
+@media(max-width:620px){.mb-tabs{grid-template-columns:repeat(2,1fr)}}
+.ad-panel{margin-top:clamp(32px,5vw,52px)}
+.ad-panel[hidden]{display:none}
+
+/* annonces & avantages : cartes éditoriales, sans cadre lourd */
+.feed{gap:18px;max-width:640px}
+.feed li{border:0;border-radius:22px;background:#f6f6f6;padding:28px 30px}
+.feed li.k-exclusif{background:var(--ink);color:#fff}
+.feed li.k-avantage{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.feed .post-head{flex-direction:row;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:16px}
+.feed .badge{border:0;padding:0;border-radius:0;background:none;color:var(--ink);font-size:10.5px;letter-spacing:.22em;display:inline-flex;align-items:center;gap:9px}
+.feed .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.feed li.k-exclusif .badge,.feed li.k-exclusif .tag{color:#fff}
+.feed li.k-exclusif .tag{opacity:.7}
+.feed .tag{letter-spacing:.14em}
+.feed .post-t{font-size:clamp(20px,3.4vw,24px);font-weight:300;letter-spacing:.01em;line-height:1.25;margin:0}
+.feed .msg-t{margin-top:12px;font-size:15px;line-height:1.7;color:#444;white-space:pre-line}
+.feed li.k-exclusif .msg-t{color:#ddd}
+.feed li.k-exclusif .post-t{color:#fff}
+.feed .feed-empty{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);white-space:pre-line;text-align:center;padding:38px 24px}
+@media(max-width:520px){.feed li{padding:22px 22px}}
+
+/* administration : listes de cartes */
+.mlist{list-style:none;display:grid;gap:14px;max-width:720px;margin:0 auto}
+.mlist>li{border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:block}
+.mlist>li.mlist-empty{text-align:center;color:var(--soft);border-style:dashed;padding:34px 22px}
+.m-top{display:grid;gap:5px}
+.m-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.m-name b{font-weight:400;font-size:17px;letter-spacing:.04em}
+.m-top small{color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.mlist .new,.inb-t .new{margin:0;background:#b00020;color:#fff;padding:3px 9px;border-radius:99px;font-size:10px;letter-spacing:.14em}
+.mlist .chip{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.m-tier{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.m-tier select{width:auto;min-width:0;border:1px solid var(--line);border-radius:99px;padding:10px 38px 10px 18px;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;-webkit-appearance:none}
+.m-tier small{color:var(--soft);letter-spacing:.14em;font-size:12px}
+.m-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:border-color .25s,background .25s,color .25s}
+.pill:hover{border-color:var(--ink)}
+.pill.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.warn{color:#b00020}
+.ad-tools{display:flex;gap:10px;max-width:720px;margin:0 auto 18px;flex-wrap:wrap}
+.ad-search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:99px;padding:12px 20px;font-size:16px;background:#fff;outline:0}
+.ad-search:focus{border-color:var(--ink)}
+.inbox>li{padding:0;overflow:hidden}
+.inb-b{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;text-align:left;transition:background .25s}
+.inb-b:hover{background:#fafafa}
+.inb-av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:.08em}
+.inb-t{flex:1;min-width:0;display:grid;gap:3px}
+.inb-t b{font-weight:400;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inb-t small{color:var(--soft);font-size:13px}
+.inb-go{color:var(--soft);font-size:22px}
+.thread-head{display:flex;align-items:center;gap:14px;max-width:680px;margin:0 auto 16px}
+.thread-head b{font-weight:400;font-size:18px;letter-spacing:.04em}
+.ad-form{max-width:560px;margin:0 auto;display:grid;gap:0}
+.ad-form .fl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:22px}
+.ad-form select.f{width:100%;min-width:0;padding:12px 28px 12px 0;font-size:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center;border-radius:0}
+.ad-form .btn{margin-top:30px;justify-self:center}
+.sentlist>li{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.sentlist .post-t{font-size:16px;margin-top:6px}
+.sentlist .msg-t{margin-top:4px;color:#444;font-size:14px;white-space:pre-line}
+.sentlist .pill{flex:none}
+</style>
 </head>
 <body>
 <header>
@@ -484,7 +556,7 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
   <section class="page view mb" data-view="membre" hidden>
     <span class="eyebrow">Membres</span><h2>Espace membre</h2>
     <p class="lead" id="mb-hello"></p>
-    <p class="mb-sub" id="mb-sub" hidden>Vos actualités, vos messages et vos cartes, au même endroit.</p>
+    <p class="mb-sub" id="mb-sub" hidden>Annonces, avantages, messages et cartes, au même endroit.</p>
     <div id="mb-card-wrap" class="mb-cardwrap" hidden>
       <div class="mycard"><div id="mb-card" style="width:100%"></div><div class="cap"><span class="eyebrow" id="mb-card-l"></span><span class="eyebrow" id="mb-card-r"></span></div></div>
       <div class="tier-note" id="mb-note" hidden><b id="mb-note-t"></b><p id="mb-note-p"></p><button type="button" class="lk" id="mb-note-b">Voir toutes les cartes</button></div>
@@ -501,13 +573,18 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
     </div>
     <div class="mb-ok" id="mb-ok" hidden>
       <div class="mb-tabs" id="mb-tabs" role="tablist">
-        <button type="button" role="tab" data-t="news" aria-selected="true">Actualités<i class="dot" id="dot-news" hidden></i></button>
-        <button type="button" role="tab" data-t="chat" aria-selected="false">Messages<i class="dot" id="dot-chat" hidden></i></button>
-        <button type="button" role="tab" data-t="card" aria-selected="false">Les cartes</button>
+        <button type="button" role="tab" data-t="news" aria-selected="true"><b>Annonces</b><small id="n-news"></small><i class="dot" id="dot-news" hidden></i></button>
+        <button type="button" role="tab" data-t="perks" aria-selected="false"><b>Avantages</b><small id="n-perks"></small><i class="dot" id="dot-perks" hidden></i></button>
+        <button type="button" role="tab" data-t="chat" aria-selected="false"><b>Messages</b><small id="n-chat"></small><i class="dot" id="dot-chat" hidden></i></button>
+        <button type="button" role="tab" data-t="card" aria-selected="false"><b>Les cartes</b><small id="n-card"></small></button>
       </div>
       <div class="mb-panel" data-p="news">
-        <div class="mb-sec"><h3>Actualités</h3><p class="note">Les annonces, accès exclusifs et avantages envoyés par OpusWrist, du plus récent au plus ancien.</p></div>
+        <div class="mb-sec"><h3>Annonces</h3><p class="note">Les annonces et invitations exclusives d’OpusWrist, de la plus récente à la plus ancienne.</p></div>
         <ul class="feed" id="mb-feed"></ul>
+      </div>
+      <div class="mb-panel" data-p="perks" hidden>
+        <div class="mb-sec"><h3>Avantages</h3><p class="note">Les avantages liés à votre carte, réservés aux membres.</p></div>
+        <ul class="feed" id="mb-perks"></ul>
       </div>
       <div class="mb-panel" data-p="chat" hidden>
         <div class="mb-sec"><h3>Messages</h3><p class="note">Une discussion privée avec OpusWrist : posez vos questions ou demandez une pièce, nous vous répondons ici.</p></div>
@@ -526,45 +603,59 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
       </div>
     </div>
     <div class="center"><button type="button" class="link up" data-logout>Se déconnecter</button></div>
-    <div class="del" id="del-box">
-      <button type="button" class="link up" id="del-open">Supprimer mon compte</button>
-      <div class="del-confirm" id="del-confirm" hidden>
-        <p>Souhaitez-vous vraiment supprimer votre espace membre ? Vous perdrez votre carte, vos accès exclusifs et vos messages. Cette action est définitive.</p>
-        <div id="del-pw" hidden>
-          <p class="note">Pour votre sécurité, saisissez votre code pour confirmer.</p>
-          <input class="f" id="del-code" inputmode="numeric" maxlength="11" autocomplete="current-password" placeholder="Votre code (11 chiffres)" aria-label="Votre code">
-        </div>
-        <div class="err" id="e-del" role="alert"></div>
-        <div class="del-acts"><button type="button" class="btn solid" id="del-yes">Oui, supprimer</button><button type="button" class="link up" id="del-no">Annuler</button></div>
-      </div>
-    </div>
   </section>
 
-  <section class="page view" data-view="admin" hidden>
+  <section class="page view mb ad" data-view="admin" hidden>
     <span class="eyebrow">Administration</span><h2>Gestion</h2>
+    <p class="mb-sub">Demandes, membres, messages et envois, au même endroit.</p>
     <p class="err" id="ad-err" role="alert" hidden></p>
-    <div class="acc-block"><div class="up">Demandes en attente (<span id="ad-np">0</span>)</div><ul class="rows" id="ad-pending"></ul></div>
-    <div class="acc-block" id="ad-pub"><div class="up">Envoyer une annonce ou un accès exclusif</div>
-      <form id="ad-form">
-        <select class="f" id="ad-kind" aria-label="Type d'envoi"><option value="annonce">Annonce</option><option value="exclusif">Accès exclusif / invitation</option><option value="avantage">Avantage lié à la carte</option></select>
-        <select class="f" id="ad-to" aria-label="Destinataire"></select>
-        <input class="f" id="ad-title" maxlength="120" placeholder="Titre (facultatif)" aria-label="Titre">
-        <textarea class="f" id="ad-text" rows="4" placeholder="Votre message" aria-label="Message"></textarea>
-        <button class="btn solid" type="submit">Envoyer <span>→</span></button>
-      </form>
-    </div>
-    <div class="acc-block"><div class="up">Membres (<span id="ad-nm">0</span>) <button type="button" class="link up" id="ad-export" style="margin-left:14px">Exporter (CSV)</button></div><ul class="rows" id="ad-members"></ul></div>
-    <div class="acc-block" id="ad-chat" hidden>
-      <div class="up">Discussion avec <span id="ad-chat-name"></span> <button type="button" class="link up" id="ad-chat-close" style="margin-left:14px">Fermer</button></div>
-      <div class="chatbox" style="margin:14px 0 0">
-        <ul class="chat" id="ad-chat-list"></ul>
-        <form class="composer" id="ad-chat-form">
-          <textarea id="ad-chat-text" rows="1" maxlength="1900" placeholder="Votre réponse" aria-label="Votre réponse"></textarea>
-          <button class="send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <div class="mb-ok">
+      <div class="mb-tabs" id="ad-tabs" role="tablist">
+        <button type="button" role="tab" data-t="pending" aria-selected="true"><b>Demandes</b><small id="an-pending"></small><i class="dot" id="ad-dot-pending" hidden></i></button>
+        <button type="button" role="tab" data-t="members" aria-selected="false"><b>Membres</b><small id="an-members"></small></button>
+        <button type="button" role="tab" data-t="chat" aria-selected="false"><b>Messages</b><small id="an-chat"></small><i class="dot" id="ad-dot-chat" hidden></i></button>
+        <button type="button" role="tab" data-t="pub" aria-selected="false"><b>Publier</b><small id="an-pub"></small></button>
+      </div>
+      <div class="ad-panel" data-p="pending">
+        <div class="mb-sec"><h3>Demandes</h3><p class="note">Les personnes qui ont créé un compte et attendent votre accord.</p></div>
+        <ul class="mlist" id="ad-pending"></ul>
+      </div>
+      <div class="ad-panel" data-p="members" hidden>
+        <div class="mb-sec"><h3>Membres</h3><p class="note" id="ad-nm"></p></div>
+        <div class="ad-tools"><input class="ad-search" id="ad-search" type="search" placeholder="Rechercher un membre" aria-label="Rechercher un membre" autocomplete="off"><button type="button" class="pill" id="ad-export">Exporter (CSV)</button></div>
+        <ul class="mlist" id="ad-members"></ul>
+      </div>
+      <div class="ad-panel" data-p="chat" hidden>
+        <div class="mb-sec"><h3>Messages</h3><p class="note">Les discussions privées avec vos membres. Choisissez un membre pour lui répondre.</p></div>
+        <ul class="mlist inbox" id="ad-inbox"></ul>
+        <div id="ad-chat" hidden>
+          <div class="thread-head"><button type="button" class="pill" id="ad-chat-close">‹ Retour</button><b id="ad-chat-name"></b></div>
+          <div class="chatbox">
+            <ul class="chat" id="ad-chat-list"></ul>
+            <form class="composer" id="ad-chat-form">
+              <textarea id="ad-chat-text" rows="1" maxlength="1900" placeholder="Votre réponse" aria-label="Votre réponse"></textarea>
+              <button class="send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="ad-panel" data-p="pub" hidden>
+        <div class="mb-sec"><h3>Publier</h3><p class="note">Envoyez une annonce, une invitation ou un avantage à tous vos membres, ou à un seul.</p></div>
+        <form class="ad-form" id="ad-form">
+          <label class="fl" for="ad-kind">Type d’envoi</label>
+          <select class="f" id="ad-kind"><option value="annonce">Annonce</option><option value="exclusif">Accès exclusif / invitation</option><option value="avantage">Avantage lié à la carte</option></select>
+          <label class="fl" for="ad-to">Destinataire</label>
+          <select class="f" id="ad-to"></select>
+          <label class="fl" for="ad-title">Titre (facultatif)</label>
+          <input class="f" id="ad-title" maxlength="120" placeholder="Titre">
+          <label class="fl" for="ad-text">Message</label>
+          <textarea class="f" id="ad-text" rows="5" placeholder="Votre message"></textarea>
+          <button class="btn solid" type="submit">Envoyer <span>→</span></button>
         </form>
+        <div class="mb-sec" style="margin-top:clamp(48px,8vw,72px)"><h3>Envois précédents</h3><p class="note">Ce que vos membres ont déjà reçu.</p></div>
+        <ul class="mlist sentlist" id="ad-sent"></ul>
       </div>
     </div>
-    <div class="acc-block"><div class="up">Envois précédents</div><ul class="rows" id="ad-sent"></ul></div>
     <div class="center"><button type="button" class="link up" data-logout>Se déconnecter</button></div>
   </section>
   <footer><span>© OpusWrist</span><span>Indépendant des marques citées · Disponibilité sur demande</span></footer>
@@ -1476,7 +1567,7 @@ function postRow(m, withTarget, forMember) {
   if (forMember) {
     const h = mk("div", "post-head");
     h.appendChild(mk("span", "badge b-" + kk, KIND[kk]));
-    h.appendChild(mk("span", "tag", (m.to === "all" ? "Pour tous" : "Pour vous") + " · " + fmt(m.createdAt)));
+    h.appendChild(mk("span", "tag", (m.to === "all" ? "" : "Pour vous · ") + fmtDay(m.createdAt)));
     d.appendChild(h);
   } else {
     let tag = KIND[kk];
@@ -1487,6 +1578,7 @@ function postRow(m, withTarget, forMember) {
   d.appendChild(mk("p", "msg-t", m.text));
   li.appendChild(d); return li;
 }
+const fmtDay = (ts) => new Date(ms(ts)).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 const dayStart = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
 function dayLabel(ts) {
   const diff = Math.round((dayStart(Date.now()) - dayStart(ms(ts))) / 86400000), d = new Date(ms(ts));
@@ -1577,7 +1669,7 @@ function tierNotice(u, tier) {
 }
 
 /* onglets de l'espace membre */
-let mbTab = "news", mbCounts = { news: 0, chat: 0 };
+let mbTab = "news", mbCounts = { news: 0, perks: 0, chat: 0 };
 function setTab(n) {
   mbTab = n;
   document.querySelectorAll("#mb-tabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.t === n));
@@ -1587,7 +1679,7 @@ function setTab(n) {
 }
 function updateDots() {
   if (!user) return;
-  ["news", "chat"].forEach((k) => {
+  ["news", "perks", "chat"].forEach((k) => {
     const key = "ow-seen-" + k + "-" + user.uid;
     if (mbTab === k) lsSet(key, String(mbCounts[k]));
     $("dot-" + k).hidden = mbTab === k || mbCounts[k] <= (parseInt(lsGet(key), 10) || 0);
@@ -1626,12 +1718,22 @@ function renderMember() {
   showCard(user, member, "Carte " + TIERS[tier].name);
   tierNotice(user, tier);
   const all = postsAll.concat(postsPriv).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
-  const feed = $("mb-feed"); feed.textContent = "";
-  if (!all.length) feed.appendChild(mk("li", "feed-empty", "Aucune actualité pour le moment."));
-  all.forEach((p) => feed.appendChild(postRow(p, false, true)));
+  const news = all.filter((p) => p.kind !== "avantage"), perks = all.filter((p) => p.kind === "avantage");
+  const fillFeed = (ul, list, empty) => {
+    ul.textContent = "";
+    if (!list.length) ul.appendChild(mk("li", "feed-empty", empty));
+    list.forEach((p) => ul.appendChild(postRow(p, false, true)));
+  };
+  fillFeed($("mb-feed"), news, "Aucune annonce pour le moment.");
+  fillFeed($("mb-perks"), perks, "Aucun avantage pour le moment.\nIls apparaîtront ici selon votre carte.");
   fillChat($("mb-chat"), chatMsgs, "Aucun message pour le moment.\nÉcrivez-nous ci-dessous.", (f) => (f === "member" ? "Vous" : "OpusWrist"), "member");
   const lad = $("mb-tiers"); if (lad.dataset.sig !== tier) { lad.dataset.sig = tier; drawTiers(lad, tier); }
-  mbCounts = { news: all.length, chat: chatMsgs.filter((x) => x.from === "admin").length };
+  mbCounts = { news: news.length, perks: perks.length, chat: chatMsgs.filter((x) => x.from === "admin").length };
+  const plur = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+  $("n-news").textContent = plur(news.length, "annonce");
+  $("n-perks").textContent = plur(perks.length, "avantage");
+  $("n-chat").textContent = plur(chatMsgs.length, "message");
+  $("n-card").textContent = "Carte " + TIERS[tier].name;
   updateDots();
 }
 $("mb-fix-form").addEventListener("submit", async (e) => {
@@ -1661,47 +1763,6 @@ $("mb-form").addEventListener("submit", async (e) => {
 
 wireComposer("mb-form", "mb-text"); wireComposer("ad-chat-form", "ad-chat-text");
 
-/* ---------- suppression de son propre compte ---------- */
-$("del-open").onclick = () => { $("del-confirm").hidden = false; $("del-open").hidden = true; $("e-del").textContent = ""; };
-$("del-no").onclick = () => { $("del-confirm").hidden = true; $("del-open").hidden = false; $("del-pw").hidden = true; $("del-code").value = ""; $("e-del").textContent = ""; };
-$("del-yes").onclick = async () => {
-  if (!user || isAdmin) return;
-  const u = user, uid = u.uid, err = $("e-del"), btn = $("del-yes");
-  err.textContent = "";
-  const last = Date.parse(u.metadata && u.metadata.lastSignInTime) || 0;
-  if (Date.now() - last > 4 * 60 * 1000 && $("del-pw").hidden) {
-    $("del-pw").hidden = false; err.textContent = "Saisissez votre code pour confirmer."; $("del-code").focus(); return;
-  }
-  btn.disabled = true;
-  try {
-    if (!$("del-pw").hidden) {
-      const code = normCode($("del-code").value);
-      if (!okCode(code)) { err.textContent = "Le code doit contenir 11 chiffres."; btn.disabled = false; return; }
-      try { await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, code)); }
-      catch (x) { err.textContent = ["auth/invalid-credential", "auth/wrong-password"].includes(x.code) ? "Code incorrect." : "Vérification impossible (" + (x.code || "erreur") + ")."; btn.disabled = false; return; }
-    }
-    deleting = true; healTried[uid] = true;
-    unsubs.forEach((f) => f()); unsubs = []; stopLive();
-    try {
-      const ms_ = await getDocs(collection(db, "chats", uid, "messages"));
-      for (let i = 0; i < ms_.docs.length; i += 400) { const w = writeBatch(db); ms_.docs.slice(i, i + 400).forEach((d) => w.delete(d.ref)); await w.commit(); }
-    } catch (x) {}
-    try { await deleteDoc(doc(db, "chats", uid)); } catch (x) {}
-    await deleteDoc(doc(db, "members", uid));
-    await deleteUser(u);
-    deleting = false;
-    $("del-no").onclick();
-    say("Votre compte a été supprimé");
-    setTimeout(() => go("accueil"), 0);
-  } catch (x) {
-    deleting = false;
-    if (x && x.code === "auth/requires-recent-login") { $("del-pw").hidden = false; err.textContent = "Saisissez votre code pour confirmer."; }
-    else err.textContent = "Suppression impossible (" + ((x && x.code) || "erreur") + "). Réessayez ou contactez OpusWrist.";
-    if (user === u) startMember(u);
-  }
-  btn.disabled = false;
-};
-
 /* ---------- administration ---------- */
 function startAdmin() {
   const fail = (what) => (x) => { const e = $("ad-err"); e.hidden = false; e.textContent = "Lecture impossible : " + what + " (" + ((x && x.code) || "erreur") + "). Vérifiez les règles Firestore : votre adresse admin doit être reconnue."; };
@@ -1720,43 +1781,64 @@ function markSeen(uid) {
   if (c && c.lastFrom === "member" && tm(c.lastAt) > tm(c.adminSeenAt)) setDoc(doc(db, "chats", uid), { adminSeenAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
-function memberRow(m, actions, flag) {
-  const li = mk("li"); const d = mk("div", "grow");
-  const t = mk("span", "", fullName(m));
-  if (flag) t.appendChild(mk("span", "new", "Nouveau message"));
-  d.appendChild(t);
-  d.appendChild(mk("small", "", m.email + " · " + fmt(m.createdAt)));
+/* onglets de l'administration */
+let adTab = "pending", adQuery = "";
+function setAdTab(n) {
+  adTab = n;
+  document.querySelectorAll("#ad-tabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.t === n));
+  document.querySelectorAll(".ad-panel").forEach((p) => { p.hidden = p.dataset.p !== n; });
+  if (n === "chat" && openChat) { const c = $("ad-chat-list"); c.scrollTop = c.scrollHeight; }
+}
+document.querySelectorAll("#ad-tabs button").forEach((x) => { x.onclick = () => setAdTab(x.dataset.t); });
+$("ad-search").addEventListener("input", (e) => { adQuery = e.target.value.trim().toLowerCase(); renderAdmin(); });
+
+const pill = (label, fn, cls) => { const b = mk("button", "pill" + (cls ? " " + cls : ""), label); b.type = "button"; b.onclick = fn; return b; };
+function memberCard(m, acts, flag, chip) {
+  const li = mk("li", "mcard");
+  const top = mk("div", "m-top"), nm = mk("div", "m-name");
+  nm.appendChild(mk("b", "", fullName(m)));
+  if (chip) nm.appendChild(mk("span", "chip", chip));
+  if (flag) nm.appendChild(mk("span", "new", "Nouveau message"));
+  top.append(nm, mk("small", "", m.email + " · inscrit le " + fmtDay(m.createdAt)));
+  li.appendChild(top);
   if (m.status === "approved") {
-    const w = mk("div", "sel-t"), sel = mk("select", "f"); sel.setAttribute("aria-label", "Carte de " + fullName(m));
+    const w = mk("div", "m-tier"), sel = mk("select", "");
+    sel.setAttribute("aria-label", "Carte de " + fullName(m));
     TIER_KEYS.forEach((k) => { const o = mk("option", "", "Carte " + TIERS[k].name); o.value = k; sel.appendChild(o); });
     sel.value = tierOf(m);
     sel.onchange = () => updateDoc(doc(db, "members", m.uid), { tier: sel.value, tierAt: serverTimestamp() })
       .then(() => say("Carte " + TIERS[sel.value].name + " attribuée à " + fullName(m)))
       .catch((x) => { sel.value = tierOf(m); say("Erreur : " + (x.code || "")); });
     w.append(sel, mk("small", "", "N° " + fmtNo(cardNo(m, m.uid))));
-    d.appendChild(w);
+    li.appendChild(w);
   }
-  const a = mk("div", "acts");
-  actions.forEach(([label, fn]) => { const b = mk("button", "link up", label); b.type = "button"; b.onclick = fn; a.appendChild(b); });
-  li.append(d, a); return li;
+  if (acts.length) { const a = mk("div", "m-acts"); acts.forEach(([label, fn, cls]) => a.appendChild(pill(label, fn, cls))); li.appendChild(a); }
+  return li;
+}
+function prefill(kind, uid) {
+  setAdTab("pub");
+  $("ad-kind").value = kind; $("ad-to").value = uid;
+  $("ad-form").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("ad-text").focus({ preventScroll: true });
 }
 function openThread(m) {
   closeThread();
   openChat = m.uid;
   $("ad-chat-name").textContent = fullName(m);
-  $("ad-chat").hidden = false;
+  $("ad-chat").hidden = false; $("ad-inbox").hidden = true;
+  setAdTab("chat");
   chatUnsub = onSnapshot(query(collection(db, "chats", m.uid, "messages"), orderBy("createdAt")), (s) => {
     chatList = s.docs.map((d) => ({ id: d.id, ...d.data() }));
     fillChat($("ad-chat-list"), chatList, "Aucun message. Écrivez le premier ci-dessous.", (f) => (f === "admin" ? "OpusWrist" : fullName(m)), "admin");
     markSeen(m.uid);
   }, () => {});
   renderAdmin();
-  $("ad-chat").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("ad-tabs").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function closeThread() {
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
   openChat = null; chatList = [];
-  $("ad-chat").hidden = true; $("ad-chat-list").textContent = "";
+  $("ad-chat").hidden = true; $("ad-inbox").hidden = false; $("ad-chat-list").textContent = "";
 }
 $("ad-chat-close").onclick = () => { closeThread(); renderAdmin(); };
 $("ad-chat-form").addEventListener("submit", async (e) => {
@@ -1779,37 +1861,64 @@ function renderAdmin() {
   const pending = members.filter((m) => m.status === "pending").sort(byDate);
   const approved = members.filter((m) => m.status === "approved").sort(byDate);
   const refused = members.filter((m) => m.status === "refused").sort(byDate);
+  const plur = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+  const unreadN = approved.filter((m) => unread(m.uid)).length;
 
-  $("ad-np").textContent = pending.length;
+  /* tuiles du menu */
+  $("an-pending").textContent = pending.length ? pending.length + " en attente" : "Aucune";
+  $("an-members").textContent = plur(approved.length, "membre");
+  $("an-chat").textContent = unreadN ? plur(unreadN, "non lu") : "À jour";
+  $("an-pub").textContent = plur(sent.length, "envoi");
+  $("ad-dot-pending").hidden = !pending.length;
+  $("ad-dot-chat").hidden = !unreadN;
+
+  /* demandes */
   const pu = $("ad-pending"); pu.textContent = "";
-  if (!pending.length) pu.appendChild(mk("li", "", "Aucune demande en attente."));
-  pending.forEach((m) => pu.appendChild(memberRow(m, [["Accepter", () => setStatus(m.uid, "approved")], ["Refuser", () => setStatus(m.uid, "refused")]])));
+  if (!pending.length) pu.appendChild(mk("li", "mlist-empty", "Aucune demande en attente."));
+  pending.forEach((m) => pu.appendChild(memberCard(m, [["Accepter", () => setStatus(m.uid, "approved"), "solid"], ["Refuser", () => setStatus(m.uid, "refused"), "warn"]], false)));
 
+  /* destinataires de la publication */
   const sel = $("ad-to"), keep = sel.value || "all";
   sel.textContent = "";
   const o = mk("option", "", "Tous les membres (" + approved.length + ")"); o.value = "all"; sel.appendChild(o);
   approved.forEach((m) => { const p = mk("option", "", fullName(m) + " · " + m.email); p.value = m.uid; sel.appendChild(p); });
   sel.value = [...sel.options].some((x) => x.value === keep) ? keep : "all";
 
-  $("ad-nm").textContent = approved.length + refused.length;
+  /* membres */
+  const match = (m) => !adQuery || (fullName(m) + " " + m.email).toLowerCase().includes(adQuery);
+  $("ad-nm").textContent = plur(approved.length, "membre") + (refused.length ? " · " + plur(refused.length, "refusé") : "") + " — gérez les cartes, envoyez un message ou un avantage.";
   const mu = $("ad-members"); mu.textContent = "";
-  if (!approved.length && !refused.length) mu.appendChild(mk("li", "", "Aucun membre pour le moment."));
-  approved.forEach((m) => mu.appendChild(memberRow(m, [
-    ["Discussion", () => openThread(m)],
-    ["Avantage", () => { $("ad-kind").value = "avantage"; $("ad-to").value = m.uid; $("ad-pub").scrollIntoView({ behavior: "smooth", block: "start" }); $("ad-text").focus({ preventScroll: true }); }],
-    ["Accès exclusif", () => { $("ad-kind").value = "exclusif"; $("ad-to").value = m.uid; $("ad-pub").scrollIntoView({ behavior: "smooth", block: "start" }); $("ad-text").focus({ preventScroll: true }); }],
-    ["Retirer l'accès", () => { if (confirm("Retirer l'accès à " + fullName(m) + " ?")) setStatus(m.uid, "refused"); }]
+  const shown = approved.filter(match), shownR = refused.filter(match);
+  if (!shown.length && !shownR.length) mu.appendChild(mk("li", "mlist-empty", adQuery ? "Aucun membre ne correspond à votre recherche." : "Aucun membre pour le moment."));
+  shown.forEach((m) => mu.appendChild(memberCard(m, [
+    ["Discussion", () => openThread(m), "solid"],
+    ["Avantage", () => prefill("avantage", m.uid)],
+    ["Accès exclusif", () => prefill("exclusif", m.uid)],
+    ["Retirer l'accès", () => { if (confirm("Retirer l'accès à " + fullName(m) + " ?")) setStatus(m.uid, "refused"); }, "warn"]
   ], unread(m.uid))));
-  refused.forEach((m) => { const r = memberRow(m, [["Réactiver", () => setStatus(m.uid, "approved")]]); r.firstChild.firstChild.textContent = fullName(m) + " (refusé)"; mu.appendChild(r); });
+  shownR.forEach((m) => mu.appendChild(memberCard(m, [["Réactiver", () => setStatus(m.uid, "approved")]], false, "Refusé")));
 
+  /* boîte de réception */
+  const inbox = $("ad-inbox"); inbox.textContent = "";
+  const order = approved.slice().sort((a, b) => (tm(chatMeta[b.uid] && chatMeta[b.uid].lastAt)) - (tm(chatMeta[a.uid] && chatMeta[a.uid].lastAt)));
+  if (!order.length) inbox.appendChild(mk("li", "mlist-empty", "Aucun membre accepté pour le moment."));
+  order.forEach((m) => {
+    const c = chatMeta[m.uid], li = mk("li", "inb"), b = mk("button", "inb-b"); b.type = "button"; b.onclick = () => openThread(m);
+    const t = mk("div", "inb-t"), nm = mk("b", "", fullName(m));
+    if (unread(m.uid)) nm.appendChild(mk("span", "new", "Nouveau"));
+    t.append(nm, mk("small", "", c && c.lastAt ? (c.lastFrom === "member" ? "Message reçu · " : "Vous avez répondu · ") + fmt(c.lastAt) : "Aucun message pour le moment"));
+    b.append(mk("span", "inb-av", ((m.prenom || "").charAt(0) + (m.nom || "").charAt(0)).toUpperCase()), t, mk("span", "inb-go", "›"));
+    li.appendChild(b); inbox.appendChild(li);
+  });
+
+  /* envois précédents */
   const su = $("ad-sent"); su.textContent = "";
   const list = sent.slice().sort(byDate);
-  if (!list.length) su.appendChild(mk("li", "", "Rien d'envoyé pour le moment."));
+  if (!list.length) su.appendChild(mk("li", "mlist-empty", "Rien d'envoyé pour le moment."));
   list.forEach((m) => {
-    const li = postRow(m, true);
-    const b = mk("button", "link up", "Supprimer"); b.type = "button";
-    b.onclick = () => { if (confirm("Supprimer cet envoi ?")) deleteDoc(doc(db, "posts", m.id)).catch((x) => say("Erreur : " + (x.code || ""))); };
-    li.appendChild(b); su.appendChild(li);
+    const li = postRow(m, true); li.classList.add("sent-i");
+    li.appendChild(pill("Supprimer", () => { if (confirm("Supprimer cet envoi ?")) deleteDoc(doc(db, "posts", m.id)).catch((x) => say("Erreur : " + (x.code || ""))); }, "warn"));
+    su.appendChild(li);
   });
 }
 $("ad-export").onclick = () => {
@@ -1838,8 +1947,8 @@ $("ad-form").addEventListener("submit", async (e) => {
 
 /* ---------- état de connexion ---------- */
 onAuthStateChanged(auth, (u) => {
-  unsubs.forEach((f) => f()); unsubs = []; stopLive(); closeThread();
-  members = []; sent = []; chatMeta = {}; member = null; mbTab = "news"; mbCounts = { news: 0, chat: 0 }; $("del-no").onclick();
+  unsubs.forEach((f) => f()); unsubs = []; stopLive(); closeThread(); setAdTab("pending");
+  members = []; sent = []; chatMeta = {}; member = null; mbTab = "news"; mbCounts = { news: 0, perks: 0, chat: 0 };
   user = u; isAdmin = !!u && (u.email || "").toLowerCase() === ADMIN_EMAIL; authReady = true;
   updateMenu();
   if (u) { if (isAdmin) startAdmin(); else startMember(u); }
