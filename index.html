@@ -557,13 +557,13 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
       <div class="acc-tabs" role="tablist"><button type="button" id="tab-in" role="tab" aria-selected="true">Connexion</button><button type="button" id="tab-up" role="tab" aria-selected="false">Inscription</button></div>
       <form id="f-in" novalidate>
         <input class="f" id="in-mail" type="email" autocomplete="username" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
-        <input class="f" id="in-code" autocomplete="current-password" placeholder="Code (11 chiffres)" aria-label="Code">
+        <input class="f" id="in-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Code" aria-label="Code">
         <div class="err" id="e-in" role="alert"></div>
         <button class="btn solid" type="submit">Se connecter <span>→</span></button>
         <button type="button" class="link up" id="go-fg" style="justify-self:start;margin-top:20px">Mot de passe oublié ?</button>
       </form>
       <form id="f-up" hidden novalidate>
-        <input class="f" id="up-code" inputmode="numeric" maxlength="11" autocomplete="new-password" placeholder="Choisissez un code (11 chiffres)" aria-label="Code">
+        <input class="f" id="up-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="Choisissez un code (6 caractères minimum)" aria-label="Code">
         <input class="f" id="up-nom" autocomplete="family-name" placeholder="Nom" aria-label="Nom">
         <input class="f" id="up-prenom" autocomplete="given-name" placeholder="Prénom" aria-label="Prénom">
         <input class="f" id="up-mail" type="email" autocomplete="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
@@ -1585,7 +1585,7 @@ const say = (t) => { try { window.toast(t); } catch (e) {} };
 const go = (n) => { if (location.hash !== "#" + n) location.hash = n; };
 const normCode = (v) => String(v).replace(/\s+/g, "");
 const okMail = (v) => /^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(v);
-const okCode = (v) => /^\d{11}$/.test(v);
+const okCode = (v) => typeof v === "string" && v.length >= 6 && v.length <= 100;
 const fullName = (m) => (m.prenom + " " + m.nom.toUpperCase()).trim();
 
 let user = null, isAdmin = false, member = null, authReady = false;
@@ -1653,7 +1653,7 @@ $("f-in").addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = $("e-in"); err.textContent = "";
   const mail = $("in-mail").value.trim().toLowerCase(), code = normCode($("in-code").value);
-  if (!okMail(mail) || code.length < 6) { err.textContent = "Saisissez votre adresse e-mail et votre code."; return; }
+  if (!okMail(mail) || !okCode(code)) { err.textContent = "Saisissez votre adresse e-mail et votre code."; return; }
   const b = $("f-in").querySelector("button[type=submit]"); b.disabled = true;
   lastCode = code;
   try { await signInWithEmailAndPassword(auth, mail, code); $("f-in").reset(); }
@@ -1675,7 +1675,7 @@ $("f-up").addEventListener("submit", async (e) => {
   const nom = $("up-nom").value.trim(), prenom = $("up-prenom").value.trim(), mail = $("up-mail").value.trim().toLowerCase();
   if (!nom || !prenom || !mail) { err.textContent = "Merci de remplir tous les champs."; return; }
   if (!okMail(mail)) { err.textContent = "Adresse e-mail invalide."; return; }
-  if (!okCode(code)) { err.textContent = "Le code doit contenir exactement 11 chiffres."; return; }
+  if (!okCode(code)) { err.textContent = "Le code doit contenir au moins 6 caractères."; return; }
   const b = $("f-up").querySelector("button[type=submit]"); b.disabled = true;
   try {
     signingUp = true; lastCode = code;
@@ -1692,6 +1692,7 @@ $("f-up").addEventListener("submit", async (e) => {
     signingUp = false; lastCode = "";
     const c = x.code || "";
     err.textContent = c === "auth/email-already-in-use" ? "Un compte existe déjà avec cette adresse e-mail."
+      : c === "auth/weak-password" ? "Le code doit contenir au moins 6 caractères."
       : c === "auth/operation-not-allowed" ? "L'inscription par e-mail n'est pas activée dans Firebase."
       : c === "auth/network-request-failed" ? "Problème de connexion. Réessayez."
       : "Inscription impossible (" + c + ").";
