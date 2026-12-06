@@ -386,7 +386,6 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
         <a class="teaser-card" id="teaser-card" href="#compte" aria-label="Devenir membre OpusWrist"></a>
       </div>
       <p>Créez votre compte membre et accédez aux cartes exclusives OpusWrist.</p>
-      <a class="lk" href="#compte">Créer mon compte</a>
     </div>
     <div class="picks">
       <div class="picks-head rv"><div><span class="eyebrow">Liste d'envie</span><h2>Les pièces<br>du moment</h2></div></div>
@@ -1391,8 +1390,8 @@ function updateMenu() {
   const href = !user ? "#compte" : isAdmin ? "#admin" : "#membre";
   /* menu : « Espace membre » (« Administration » pour l'admin) */
   const m = $("menu-acc"); if (m) { m.textContent = isAdmin ? "Administration" : "Espace membre"; m.setAttribute("href", href); }
-  /* page d'accueil : le même bouton « Accès à votre espace membre » pour tout le monde */
-  const h = $("hero-acc"); if (h) { h.textContent = "Accès à votre espace membre"; h.setAttribute("href", href); }
+  /* page d'accueil : « Espace membre » pour tout le monde */
+  const h = $("hero-acc"); if (h) { h.textContent = "Espace membre"; h.setAttribute("href", href); }
   /* l'encart « Devenez membre » (carte Gold) de l'accueil reste toujours visible */
   const tz = $("teaser"); if (tz) tz.hidden = false;
 }
