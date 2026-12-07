@@ -605,7 +605,7 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
       <div class="mycard"><div id="mb-card" style="width:100%"></div><div class="cap"><span class="eyebrow" id="mb-card-l"></span><span class="eyebrow" id="mb-card-r"></span></div></div>
       <div class="tier-note" id="mb-note" hidden><b id="mb-note-t"></b><p id="mb-note-p"></p><button type="button" class="lk" id="mb-note-b">Voir toutes les cartes</button></div>
     </div>
-    <div class="pts" id="mb-pts" hidden><div class="pts-n"><span class="eyebrow">Mes points</span><b id="pts-v">0</b></div><div class="pts-a"><button type="button" class="btn solid" id="pts-b">Récupérer mes points quotidiens <span>+10</span></button><small id="pts-s"></small></div></div>
+    <div class="pts" id="mb-pts" hidden><div class="pts-n"><span class="eyebrow">Mes points</span><b id="pts-v">0</b></div><div class="pts-a"><button type="button" class="btn solid" id="pts-b" hidden>Récupérer mes points quotidiens <span>+10</span></button><small id="pts-s"></small></div></div>
     <div class="mb-notice" id="mb-wait" hidden><p class="note" id="mb-wait-t"></p></div>
     <div class="mb-notice" id="mb-fix" hidden>
       <p class="note">Votre compte existe, mais votre fiche n’a pas été enregistrée. Complétez-la pour envoyer votre demande d’accès.</p>
@@ -1778,15 +1778,18 @@ function wireComposer(formId, areaId) {
 /* ---------- espace membre ---------- */
 const DAY = 24 * 3600 * 1000;
 let claiming = false, claimUntil = 0;
-const canPoints = () => !!user && !isAdmin && !!member && member.status === "approved" && tierOf(member) !== "white";
+const showPoints = () => !!user && !isAdmin && !!member && member.status === "approved";
+const canClaim = () => showPoints() && tierOf(member) !== "white";
 function renderPoints() {
   const box = $("mb-pts"); if (!box) return;
-  if (!canPoints()) { box.hidden = true; return; }
+  if (!showPoints()) { box.hidden = true; return; }
   box.hidden = false;
   $("pts-v").textContent = String(member.points || 0);
+  const b = $("pts-b"), s = $("pts-s");
+  if (!canClaim()) { b.hidden = true; b.disabled = true; box.classList.remove("ready"); s.textContent = "Les points quotidiens sont disponibles à partir de la carte Gold."; return; }
+  b.hidden = false;
   const last = member.lastClaim && member.lastClaim.toMillis ? member.lastClaim.toMillis() : 0;
   const left = Math.max(last ? last + DAY - Date.now() : 0, claimUntil - Date.now());
-  const b = $("pts-b"), s = $("pts-s");
   if (claiming) { b.disabled = true; s.textContent = "Validation en cours…"; return; }
   if (left > 0) {
     const hh = Math.floor(left / 3600000), mi = Math.floor((left % 3600000) / 60000);
@@ -1796,7 +1799,7 @@ function renderPoints() {
 }
 setInterval(renderPoints, 30000);
 $("pts-b").onclick = async () => {
-  if (claiming || !canPoints() || claimUntil > Date.now()) return;
+  if (claiming || !canClaim() || claimUntil > Date.now()) return;
   claiming = true; claimUntil = Date.now() + DAY;
   $("pts-b").disabled = true;
   try {
