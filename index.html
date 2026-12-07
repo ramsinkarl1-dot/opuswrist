@@ -1935,7 +1935,8 @@ let restoreStarted = false;
 async function restoreLost() {
   if (!isAdmin || restoreStarted) return;
   try { if (localStorage.getItem("ow-restore-done")) return; } catch (x) {}
-  restoreStarted = true;
+  restoreStarted = true; say("Restauration des comptes perdus : démarrage…");
+  let firstErr = "";
   const log = (t) => { try { console.log("[restauration] " + t); } catch (x) {} };
   const wait = (n) => new Promise((r) => setTimeout(r, n));
   let ok = 0, skip = 0, bad = 0;
@@ -1968,18 +1969,17 @@ async function restoreLost() {
         }
       } catch (x) {
         bad++;
-        const c = x.code || "erreur";
+        const c = x.code || "erreur"; if (!firstErr) firstErr = c;
         log("! " + who + " (" + email + ") : " + (c === "auth/invalid-credential" || c === "auth/wrong-password" ? "un compte existe déjà avec un autre code" : c));
         if (c === "auth/too-many-requests") { log("Trop de tentatives : patientez quelques minutes puis relancez, les déjà traités seront ignorés."); break; }
       }
       try { await A.signOut(auth2); } catch (x) {}
       await wait(500);
     }
-  } catch (x) { log("Erreur : " + (x.code || x.message || x)); }
+  } catch (x) { bad++; firstErr = firstErr || x.code || x.message || String(x); log("Erreur : " + firstErr); }
   log("Terminé : " + ok + " remis, " + skip + " ignorés, " + bad + " à vérifier.");
-  if (ok) say(ok + " compte(s) remis dans les demandes");
+  say("Restauration terminée : " + ok + " remis, " + skip + " ignorés, " + bad + " erreur(s)" + (firstErr ? " [" + firstErr + "]" : ""));
   if (!bad) { try { localStorage.setItem("ow-restore-done", "1"); } catch (x) {} }
-  else say(bad + " compte(s) à vérifier (voir la console)");
 }
 const unread = (uid) => { const c = chatMeta[uid]; return !!c && c.lastFrom === "member" && tm(c.lastAt) > tm(c.adminSeenAt) && openChat !== uid; };
 function markSeen(uid) {
