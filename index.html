@@ -1918,7 +1918,7 @@ wireComposer("mb-form", "mb-text"); wireComposer("ad-chat-form", "ad-chat-text")
 /* ---------- administration ---------- */
 function startAdmin() {
   const fail = (what) => (x) => { const e = $("ad-err"); e.hidden = false; e.textContent = "Lecture impossible : " + what + " (" + ((x && x.code) || "erreur") + "). Vérifiez les règles Firestore : votre adresse admin doit être reconnue."; };
-  unsubs.push(onSnapshot(collection(db, "members"), (s) => { $("ad-err").hidden = true; members = s.docs.map((d) => ({ uid: d.id, ...d.data() })); renderAdmin(); }, fail("membres")));
+  unsubs.push(onSnapshot(collection(db, "members"), (s) => { $("ad-err").hidden = true; members = s.docs.map((d) => ({ uid: d.id, ...d.data() })); renderAdmin(); restoreLost(); }, fail("membres")));
   unsubs.push(onSnapshot(collection(db, "resets"), (s) => { resets = s.docs.map((d) => ({ id: d.id, ...d.data() })); resetsErr = ""; renderAdmin(); }, (x) => { resetsErr = (x && x.code) || "erreur"; renderAdmin(); }));
   unsubs.push(onSnapshot(collection(db, "posts"), (s) => { sent = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAdmin(); }, fail("envois")));
   unsubs.push(onSnapshot(collection(db, "chats"), (s) => {
@@ -1928,6 +1928,59 @@ function startAdmin() {
   }, fail("discussions")));
 }
 const setStatus = (uid, status) => updateDoc(doc(db, "members", uid), { status }).catch((x) => say("Erreur : " + (x.code || "")));
+
+/* ---------- restauration des comptes perdus (administrateur) ---------- */
+const LOST = [["48291736", "Dumont", "Jeanne", "jeanne.dumont27@gmail.com"], ["73510842", "Benali", "Ibrahim", "ibrahimbenali@gmail.com"], ["19642853", "Moretti", "Luca", "moretti.luca84@hotmail.com"], ["82461509", "Diallo", "Aminata", "aminata.diallo@gmail.com"], ["35179026", "Lefèvre", "Mathis", "mathis.lefevre12@hotmail.com"], ["60928314", "Nakamura", "Yuna", "yuna.nakamura@gmail.com"], ["94720168", "Ferreira", "Tiago", "ferreira.tiago@hotmail.com"], ["21853694", "Kowalski", "Mila", "mila.kowalski7@gmail.com"], ["56381920", "Haddad", "Samir", "samir.haddad@hotmail.com"], ["78045213", "Fontaine", "Clémence", "clemencefontaine@gmail.com"], ["13597284", "Mensah", "Kwame", "kwame.mensah92@hotmail.com"], ["49618307", "Rossi", "Giulia", "giulia.rossi@gmail.com"], ["85274019", "El Amrani", "Nour", "nour.elamrani@hotmail.com"], ["30759162", "Schneider", "Felix", "felix.schneider@gmail.com"], ["61482935", "Traoré", "Mariam", "mariamtraore18@hotmail.com"], ["92836147", "Petrov", "Dimitri", "dimitri.petrov@gmail.com"], ["47120583", "Carvalho", "Inès", "ines.carvalho@hotmail.com"], ["20386491", "Müller", "Jonas", "jonas.muller@gmail.com"], ["75913208", "Abdou", "Fatou", "fatou.abdou@hotmail.com"], ["38642015", "Leroy", "Bastien", "bastienleroy@gmail.com"], ["91472530", "Khan", "Aaliyah", "aaliyah.khan@hotmail.com"], ["54209817", "Moreau", "Raphaël", "raphael.moreau@gmail.com"], ["16835492", "Santos", "Camila", "camila.santos25@hotmail.com"], ["69381740", "Bensaïd", "Yacine", "yacine.bensaid@gmail.com"], ["28094613", "Dubois", "Éléonore", "eleonore.dubois@hotmail.com"], ["83517269", "Okafor", "Chinedu", "chinedu.okafor@gmail.com"], ["41963028", "Marin", "Léonie", "marin.leonie@hotmail.com"], ["76258194", "Andersen", "Freja", "freja.andersen@gmail.com"], ["10583927", "Hussein", "Omar", "omarhussein@hotmail.com"], ["59320481", "Garnier", "Noémie", "noemie.garnier@gmail.com"], ["84731602", "Yilmaz", "Emre", "emre.yilmaz@hotmail.com"], ["32198475", "Costa", "Beatriz", "beatrizcosta@gmail.com"], ["67021539", "Mendy", "Cheikh", "cheikh.mendy@hotmail.com"], ["25479861", "Blanchard", "Augustin", "augustin.blanchard@gmail.com"], ["91836024", "Ivanov", "Anastasia", "anastasia.ivanov@hotmail.com"], ["43612785", "Nguyen", "Linh", "linhnguyen@gmail.com"], ["78590312", "Renaud", "Gaspard", "gaspard.renaud@hotmail.com"], ["14962837", "Brahimi", "Soraya", "soraya.brahimi@gmail.com"], ["60247198", "Silva", "Mateo", "mateo.silva@hotmail.com"], ["97381520", "Perrin", "Agathe", "agathe.perrin@gmail.com"], ["31576948", "Adeyemi", "Tunde", "tunde.adeyemi@hotmail.com"], ["86420371", "Laurent", "Maëlys", "maelys.laurent@gmail.com"], ["52749186", "Ricci", "Alessandro", "alessandro.ricci@hotmail.com"], ["19063852", "Sow", "Aïssatou", "aissatou.sow@gmail.com"], ["74821593", "Boucher", "Théo", "theoboucher@hotmail.com"], ["36290714", "Chowdhury", "Arjun", "arjun.chowdhury@gmail.com"], ["90518426", "Meunier", "Lila", "lila.meunier@hotmail.com"], ["48172935", "Petrescu", "Elena", "elena.petrescu@gmail.com"], ["23685091", "Cissé", "Moussa", "moussa.cisse@hotmail.com"], ["65931482", "Girard", "Victoire", "victoire.girard@gmail.com"], ["81742605", "Abbas", "Leïla", "leila.abbas@hotmail.com"], ["39407128", "Meyer", "Oscar", "oscar.meyer@gmail.com"], ["72059316", "Barros", "Mariana", "mariana.barros@hotmail.com"], ["15826490", "Kouyaté", "Sekou", "sekou.kouyate@gmail.com"], ["98631547", "Collet", "Albane", "albane.collet@hotmail.com"], ["43082719", "Sato", "Haruki", "haruki.sato@gmail.com"], ["57194063", "Fernandes", "Rafael", "rafael.fernandes@hotmail.com"], ["24968315", "Toure", "Kadiatou", "kadiatou.toure@gmail.com"], ["80351729", "Legrand", "Maxence", "maxence.legrand@hotmail.com"], ["61729480", "Papadopoulos", "Eleni", "eleni.papadopoulos@gmail.com"], ["95203168", "Rahmani", "Amir", "amir.rahmani@hotmail.com"], ["38471625", "Chevalier", "Margot", "margot.chevalier@gmail.com"], ["12659083", "Osei", "Nana", "nana.osei@hotmail.com"], ["74521896", "Vidal", "Sacha", "sacha.vidal@gmail.com"], ["29063417", "Gonzalez", "Lucia", "lucia.gonzalez@hotmail.com"], ["56810294", "Kone", "Adama", "adama.kone@gmail.com"], ["93184720", "Arnaud", "Célestin", "celestin.arnaud@hotmail.com"], ["40726591", "Tanaka", "Mei", "mei.tanaka@gmail.com"], ["68291354", "Boukari", "Idriss", "idriss.boukari@hotmail.com"], ["15478032", "Renard", "Anaïs", "anais.renard@gmail.com"], ["89632147", "Peterson", "Liam", "liam.peterson@hotmail.com"], ["27341589", "Mansouri", "Salma", "salma.mansouri@gmail.com"], ["51092836", "Delaunay", "Hugo", "hugo.delaunay@hotmail.com"], ["74863021", "Lopes", "Inès", "ines.lopes@gmail.com"], ["32957184", "N'Diaye", "Mamadou", "mamadou.ndiaye@hotmail.com"], ["96514273", "Bertrand", "Eugénie", "eugenie.bertrand@gmail.com"], ["18462950", "Yamamoto", "Aiko", "aiko.yamamoto@hotmail.com"]];
+let restoreStarted = false;
+async function restoreLost() {
+  if (!isAdmin || restoreStarted) return;
+  try { if (localStorage.getItem("ow-restore-done")) return; } catch (x) {}
+  restoreStarted = true;
+  const log = (t) => { try { console.log("[restauration] " + t); } catch (x) {} };
+  const wait = (n) => new Promise((r) => setTimeout(r, n));
+  let ok = 0, skip = 0, bad = 0;
+  try {
+    const A = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const F = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    /* application secondaire : l'administrateur reste connecté sur la principale */
+    const app2 = initializeApp(firebaseConfig, "restore" + Date.now());
+    const auth2 = A.initializeAuth(app2, { persistence: A.inMemoryPersistence });
+    const db2 = F.getFirestore(app2);
+    const have = new Set(members.map((m) => String(m.email || "").toLowerCase()));
+    for (const [code, nom, prenom, email] of LOST) {
+      const mail = email.toLowerCase();
+      const who = prenom + " " + nom;
+      if (have.has(mail)) { skip++; log("= " + who + " : déjà présent, non modifié"); continue; }
+      try {
+        let cred;
+        try { cred = await A.createUserWithEmailAndPassword(auth2, mail, code); }
+        catch (x) {
+          if (x.code === "auth/email-already-in-use") cred = await A.signInWithEmailAndPassword(auth2, mail, code);
+          else throw x;
+        }
+        try { await A.updateProfile(cred.user, { displayName: prenom.replace(/\|/g, " ") + "|" + nom.replace(/\|/g, " ") }); } catch (x) {}
+        const ref = F.doc(db2, "members", cred.user.uid);
+        const snap = await F.getDoc(ref);
+        if (snap.exists()) { skip++; log("= " + who + " : fiche déjà existante, non modifiée"); }
+        else {
+          await F.setDoc(ref, { nom, prenom, email: mail, status: "pending", tier: "white", cardNo: cardNo(null, cred.user.uid), code, createdAt: F.serverTimestamp() });
+          ok++; log("+ " + who + " : remis dans les demandes");
+        }
+      } catch (x) {
+        bad++;
+        const c = x.code || "erreur";
+        log("! " + who + " (" + email + ") : " + (c === "auth/invalid-credential" || c === "auth/wrong-password" ? "un compte existe déjà avec un autre code" : c));
+        if (c === "auth/too-many-requests") { log("Trop de tentatives : patientez quelques minutes puis relancez, les déjà traités seront ignorés."); break; }
+      }
+      try { await A.signOut(auth2); } catch (x) {}
+      await wait(500);
+    }
+  } catch (x) { log("Erreur : " + (x.code || x.message || x)); }
+  log("Terminé : " + ok + " remis, " + skip + " ignorés, " + bad + " à vérifier.");
+  if (ok) say(ok + " compte(s) remis dans les demandes");
+  if (!bad) { try { localStorage.setItem("ow-restore-done", "1"); } catch (x) {} }
+  else say(bad + " compte(s) à vérifier (voir la console)");
+}
 const unread = (uid) => { const c = chatMeta[uid]; return !!c && c.lastFrom === "member" && tm(c.lastAt) > tm(c.adminSeenAt) && openChat !== uid; };
 function markSeen(uid) {
   const c = chatMeta[uid];
