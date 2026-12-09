@@ -512,12 +512,16 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
 .pts-in{width:84px;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:14px;background:#fff;outline:0}
 .pts-in:focus{border-color:var(--ink)}
 .ad-tools select.ad-tf{border:1px solid var(--line);border-radius:99px;padding:12px 38px 12px 20px;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;-webkit-appearance:none;outline:0}
+/* pastille espace membre, à gauche du menu, toujours visible */
+header nav{align-items:center}
+#acc-badge{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;font-size:10px;letter-spacing:.08em;padding-left:.08em;text-transform:uppercase;color:inherit;line-height:1;transition:background .3s,color .3s}
+#acc-badge:hover,#acc-badge:active{background:#fff;color:#000}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="#accueil"><i class="mark" aria-hidden="true"></i>OpusWrist</a>
-  <nav><button type="button" id="menu-btn" aria-expanded="false">Menu</button></nav>
+  <nav><a id="acc-badge" href="#compte" aria-label="Espace membre">EM</a><button type="button" id="menu-btn" aria-expanded="false">Menu</button></nav>
 </header>
 <div id="menu" aria-label="Navigation">
   <a href="#envies">Liste d'envie</a><a href="#maisons">Collections</a><a href="#maison">The House</a><a href="#actualites">Actualité</a><a href="#contact">Contact</a><a href="#compte" id="menu-acc">Espace membre</a>
@@ -534,13 +538,6 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
       <a class="lk" id="hero-acc" href="#compte">Espace membre</a>
       <h1>The House of OpusWrist</h1>
     </div>
-    <div class="teaser" id="teaser">
-      <div class="teaser-in">
-        <h3>Devenez membre</h3>
-        <a class="teaser-card" id="teaser-card" href="#compte" aria-label="Devenir membre OpusWrist"></a>
-      </div>
-      <p>Créez votre compte membre et accédez aux cartes exclusives OpusWrist.</p>
-    </div>
     <div class="picks">
       <div class="picks-head rv"><div><span class="eyebrow">Liste d'envie</span><h2>Les pièces<br>du moment</h2></div></div>
       <ul class="picks-grid">
@@ -552,6 +549,13 @@ textarea.f{resize:vertical;border:1px solid var(--ink);padding:14px;margin-top:1
       <div class="more rv"><a class="link up" href="#envies">Voir plus</a></div>
     </div>
         <div class="manifesto"><p id="manif">Une plateforme indépendante d'analyse du marché horloger contemporain. Une compréhension rigoureuse d'un marché longtemps opaque.</p><div class="about rv"><a class="lk about-lk" href="#maison">En savoir plus sur nous</a></div></div>
+    <div class="teaser" id="teaser">
+      <div class="teaser-in">
+        <h3>Devenez membre</h3>
+        <a class="teaser-card" id="teaser-card" href="#compte" aria-label="Devenir membre OpusWrist"></a>
+      </div>
+      <p>Créez votre compte membre et accédez aux cartes exclusives OpusWrist.</p>
+    </div>
     <div class="newshome">
       <div class="picks-head rv"><div><span class="eyebrow">Actualités horlogères</span><h2>Actualité</h2></div></div>
       <ul class="news-cards" id="news-home"></ul>
@@ -1765,7 +1769,23 @@ let members = [], resets = [], resetsErr = "", sent = [], chatMeta = {}, openCha
 const { TIERS, TIER_KEYS, SHOW_FIRSTNAME, tierOf, cardNo, fmtNo, reduceMotion, cardEl, drawTiers, drawMine } = window.OWC;
 
 /* ---------- navigation ---------- */
+function updateBadge() {
+  const b = $("acc-badge"); if (!b) return;
+  const href = !user ? "#compte" : isAdmin ? "#admin" : "#membre";
+  let txt = "EM";
+  if (user) {
+    let nom = "", prenom = "";
+    if (member && (member.nom || member.prenom)) { nom = member.nom || ""; prenom = member.prenom || ""; }
+    else if (/^[^|]+\|[^|]+$/.test(user.displayName || "")) { [prenom, nom] = user.displayName.split("|"); }
+    const t = (nom.trim().charAt(0) + prenom.trim().charAt(0)).toUpperCase();
+    txt = t || (isAdmin ? "AD" : "EM");
+  }
+  b.textContent = txt; b.setAttribute("href", href);
+  b.setAttribute("aria-label", user ? "Mon espace membre" : "Espace membre");
+}
+const accBadge = $("acc-badge"); if (accBadge) accBadge.addEventListener("click", () => { const mn = $("menu"); if (mn) mn.classList.remove("on"); });
 function updateMenu() {
+  updateBadge();
   const href = !user ? "#compte" : isAdmin ? "#admin" : "#membre";
   /* menu : « Espace membre » (« Administration » pour l'admin) */
   const m = $("menu-acc"); if (m) { m.textContent = isAdmin ? "Administration" : "Espace membre"; m.setAttribute("href", href); }
@@ -2049,6 +2069,7 @@ function updateDots() {
 document.querySelectorAll("#mb-tabs button").forEach((x) => { x.onclick = () => setTab(x.dataset.t); });
 
 function renderMember() {
+  updateBadge();
   const hello = $("mb-hello"), wait = $("mb-wait"), ok = $("mb-ok"), fix = $("mb-fix");
   wait.hidden = true; ok.hidden = true; fix.hidden = true; $("mb-card-wrap").hidden = true; $("mb-sub").hidden = true; $("mb-pts").hidden = true;
   if (!user || isAdmin || !member) { hello.textContent = ""; return; }
