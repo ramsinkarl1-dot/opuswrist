@@ -155,7 +155,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .pick .p .pv{display:block;margin-top:4px;font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
 /* page montre */
 .watch{max-width:680px;margin:0 auto}
-.w-img{position:relative;aspect-ratio:4/5;max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line)}
+.w-img{position:relative;aspect-ratio:4/5;width:min(62%,320px);margin:0 auto;background:#fff;border:1px solid var(--line)}
 .w-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .w-head{margin-top:clamp(28px,5vw,44px)}
 .w-head .eyebrow{display:block}
@@ -672,7 +672,7 @@ header nav{align-items:center}
         <div class="w-price"><span class="pv" id="w-price">Prix sur demande</span></div>
       </div>
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
-      <div class="center"><button class="btn" type="button" id="w-more">En savoir plus sur la montre</button></div>
+      <div class="center"><button class="btn" type="button" id="w-more">Avoir plus de renseignements sur la montre</button></div>
       <div class="center" style="margin-top:14px"><button class="btn" type="button" id="w-add" aria-pressed="false">Ajouter à ma liste de souhaits</button></div>
     </article>
   </section>
@@ -827,7 +827,7 @@ header nav{align-items:center}
         <button type="button" role="tab" data-t="reset" aria-selected="false"><b>Mot de passe oublié</b><small id="an-reset"></small><i class="dot" id="ad-dot-reset" hidden></i></button>
       </div>
       <div class="ad-panel" data-p="wish" hidden>
-        <div class="mb-sec"><h3>Souhaits</h3><p class="note">Les demandes de renseignements envoyées depuis une liste de souhaits.</p></div>
+        <div class="mb-sec"><h3>Souhaits</h3><p class="note">Les demandes de renseignements des visiteurs : liste de souhaits ou fiche d’une montre.</p></div>
         <ul class="mlist" id="ad-wishes"></ul>
       </div>
       <div class="ad-panel" data-p="pending">
@@ -884,7 +884,7 @@ header nav{align-items:center}
     <div class="panel-head"><h2 id="dlg-title">Ma liste de souhaits</h2><button type="button" class="link up" id="close">Fermer</button></div>
     <ul class="picked" id="picked"></ul>
     <form id="wsend" hidden novalidate>
-      <p class="note" style="margin:0">Demander des renseignements sur votre liste de souhaits</p>
+      <p class="note" style="margin:0" id="ws-intro">Demander des renseignements sur votre liste de souhaits</p>
       <div id="wguest">
         <input class="f" id="ws-nom" autocomplete="family-name" maxlength="80" placeholder="Nom" aria-label="Nom">
         <input class="f" id="ws-prenom" autocomplete="given-name" maxlength="80" placeholder="Prénom" aria-label="Prénom">
@@ -1563,27 +1563,30 @@ function paintWish() { document.querySelectorAll('.pick .add').forEach((b) => { 
 document.addEventListener('click', (e) => { const b = e.target.closest('.pick .add'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); const w = items.find((x) => x.n === +b.dataset.n); if (!w) return; picked.has(w.id) ? picked.delete(w.id) : picked.add(w.id); save(); toast(picked.has(w.id) ? 'Ajoutée à ma liste de souhaits' : 'Retirée de ma liste de souhaits'); }, true);
 function save() { paintWish(); bar(); try { localStorage.setItem('ow-sel', JSON.stringify(items.filter((w) => picked.has(w.id)).map(key))); } catch (e) {} }
 function setMail() { $('mail').href = 'mailto:opuswrist.contact@gmail.com?subject=' + encodeURIComponent('Demande de renseignements') + '&body=' + encodeURIComponent($('msg').value.replace(/\n/g, '\r\n')); }
+let ask = null; /* montre visée depuis sa fiche ; null = liste de souhaits */
+function resetAsk(intro) {
+  $('send').hidden = true; $('ws-intro').textContent = intro;
+  $('wguest').hidden = !!(window.owWho && window.owWho() === 'member');
+  $('ws-err').textContent = ''; $('ws-go').disabled = false; $('ws-go').hidden = false; $('ws-ok').hidden = true;
+}
 function fill() {
+  ask = null; resetAsk('Demander des renseignements sur votre liste de souhaits');
   $('dlg-title').textContent = 'Ma liste de souhaits';
   const ul = $('picked'); ul.textContent = '';
   const mine = items.filter((w) => picked.has(w.id));
   mine.forEach((w) => { const li = el('li'); const d = el('div', '', w.model); d.appendChild(el('small', '', w.brand + ', ' + (w.label || w.reference))); const rm = el('button', 'link up', 'Retirer'); rm.type = 'button'; rm.onclick = () => { picked.delete(w.id); save(); fill(); route(page); }; li.append(d, rm); ul.appendChild(li); });
   if (!mine.length) ul.appendChild(el('li', '', 'Votre liste de souhaits est vide.'));
-  $('send').hidden = true;
   $('wsend').hidden = !mine.length;
-  $('wguest').hidden = !!(window.owWho && window.owWho() === 'member');
-  $('ws-err').textContent = ''; $('ws-go').disabled = false; $('ws-go').textContent = 'Envoyer le message';
-  $('ws-go').hidden = false; $('ws-ok').hidden = true;
 }
 $('wsend').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('ws-err'), go = $('ws-go'); err.textContent = '';
-  const list = items.filter((w) => picked.has(w.id)).map((w) => w.brand + ' | ' + w.model + ' | réf. ' + w.reference);
+  const list = ask ? [ask] : items.filter((w) => picked.has(w.id)).map((w) => w.brand + ' | ' + w.model + ' | réf. ' + w.reference);
   if (!list.length) return;
   if (!window.owSendWish) { err.textContent = 'Envoi indisponible. Vérifiez votre connexion.'; return; }
   go.disabled = true;
   try {
-    const by = await window.owSendWish(list, { nom: $('ws-nom').value.trim(), prenom: $('ws-prenom').value.trim(), email: $('ws-mail').value.trim().toLowerCase() });
+    const by = await window.owSendWish(list, { nom: $('ws-nom').value.trim(), prenom: $('ws-prenom').value.trim(), email: $('ws-mail').value.trim().toLowerCase() }, ask ? 'info' : 'wish');
     $('ws-ok').textContent = 'Votre message a bien été envoyé, vous recevrez une réponse ' + (by === 'member' ? 'dans votre espace membre.' : 'par mail.');
     $('ws-ok').hidden = false; go.hidden = true; $('wguest').hidden = true;
   } catch (x) { err.textContent = x.form || 'Envoi impossible (' + (x.code || 'erreur') + ').'; go.disabled = false; }
@@ -1650,7 +1653,12 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   document.addEventListener('click', (e) => { const a = e.target.closest('.pick a[href^="#montre-"]'); if (a) { from = a.closest('.wish') ? 'envies' : 'accueil'; y0 = window.scrollY; } }, true);
   window.addEventListener('hashchange', () => { if (inWatch && document.body.dataset.page !== 'montre') restore(); });
   $('w-back').onclick = () => { open(from); restore(); };
-  $('w-more').onclick = () => { const w = cur; if (!w) return; $('wsend').hidden = true; $('dlg-title').textContent = 'Ma demande'; $('picked').textContent = ''; $('send').hidden = false; $('msg').value = 'Bonjour OpusWrist,\n\nJe souhaite des renseignements sur : ' + w.b + ' ' + w.m + '.\n\nMerci.'; setMail(); show(); };
+  $('w-more').onclick = () => { const w = cur; if (!w) return;
+    ask = w.b + ' | ' + w.m + ' | ' + w.r;
+    $('dlg-title').textContent = 'Ma demande';
+    const ul = $('picked'); ul.textContent = '';
+    const li = el('li'), t = el('div', '', w.m); t.appendChild(el('small', '', w.b + ', ' + w.r)); li.appendChild(t); ul.appendChild(li);
+    resetAsk('Demander des renseignements sur cette montre'); $('wsend').hidden = false; show(); };
   const paintAdd = () => { const on = picked.has(cur.id), b = $('w-add'); b.textContent = on ? '✓ Dans ma liste de souhaits' : 'Ajouter à ma liste de souhaits'; b.setAttribute('aria-pressed', on); };
   $('w-add').onclick = () => { if (!cur) return; picked.has(cur.id) ? picked.delete(cur.id) : picked.add(cur.id); paintAdd(); save(); };
   const sharpCache = new Map();
@@ -2463,7 +2471,7 @@ function renderAdmin() {
   else if (!wishes.length) wu.appendChild(mk("li", "mlist-empty", "Aucune demande pour le moment."));
   wishes.slice().sort(byDate).forEach((w) => {
     const li = mk("li"), a = mk("div", "m-acts");
-    li.append(mk("b", "", (w.prenom + " " + String(w.nom || "").toUpperCase()).trim()), mk("div", "msg-t", w.email + " · " + fmt(w.createdAt)), mk("div", "msg-t", (w.items || []).map((x) => "• " + x).join("\n")));
+    li.append(mk("b", "", (w.prenom + " " + String(w.nom || "").toUpperCase()).trim()), mk("div", "msg-t", w.email + " · " + fmt(w.createdAt)), mk("div", "msg-t", (w.items || []).map((x) => (x.includes(" | ") ? "• " + x : x)).join("\n")));
     a.append(pill("Répondre par e-mail", () => { location.href = "mailto:" + encodeURIComponent(w.email).replace("%40", "@") + "?subject=" + encodeURIComponent("Votre demande de renseignements"); }, "solid"),
       pill("Supprimer", () => { if (confirm("Supprimer cette demande ?")) deleteDoc(doc(db, "wishes", w.id)).catch((x) => say("Erreur : " + (x.code || ""))); }, "warn"));
     li.appendChild(a); wu.appendChild(li);
@@ -2551,10 +2559,11 @@ $("ad-form").addEventListener("submit", async (e) => {
 /* ---------- envoi d'une liste de souhaits ---------- */
 const isMember = () => !!user && !isAdmin && !!member && member.status === "approved";
 window.owWho = () => (isMember() ? "member" : "guest");
-window.owSendWish = async (list, who) => {
+window.owSendWish = async (list, who, kind) => {
+  const intro = kind === "info" ? "J’aimerais plus de renseignements sur cette montre :" : "J’ai ajouté ces montres à ma liste de souhaits et j’aimerais plus de renseignements :";
   if (isMember()) {
     /* membre connecté : la demande arrive dans ses messages */
-    let text = "Bonjour OpusWrist, je souhaite des renseignements sur ma liste de souhaits :";
+    let text = "Bonjour OpusWrist, " + intro.replace("J’", "j’");
     const parts = [];
     list.forEach((x) => { if ((text + "\n• " + x).length > 1900) { parts.push(text); text = "Suite de ma liste :"; } text += "\n• " + x; });
     parts.push(text);
@@ -2563,7 +2572,7 @@ window.owSendWish = async (list, who) => {
     return "member";
   }
   if (!who.nom || !who.prenom || !okMail(who.email)) { const e = new Error(); e.form = "Merci d’indiquer votre nom, votre prénom et une adresse e-mail valide."; throw e; }
-  await addDoc(collection(db, "wishes"), { nom: who.nom, prenom: who.prenom, email: who.email, items: list.slice(0, 330), createdAt: serverTimestamp() });
+  await addDoc(collection(db, "wishes"), { nom: who.nom, prenom: who.prenom, email: who.email, items: [intro].concat(list.slice(0, 329)), createdAt: serverTimestamp() });
 };
 
 /* ---------- état de connexion ---------- */
