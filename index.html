@@ -892,6 +892,7 @@ header nav{align-items:center}
       </div>
       <div class="err" id="ws-err" role="alert"></div>
       <button class="btn solid" type="submit" id="ws-go">Envoyer le message</button>
+      <p class="note" id="ws-ok" role="status" hidden></p>
     </form>
     <div id="send" class="panel" style="padding:0">
       <textarea id="msg" aria-label="Votre message"></textarea>
@@ -1572,6 +1573,7 @@ function fill() {
   $('wsend').hidden = !mine.length;
   $('wguest').hidden = !!(window.owWho && window.owWho() === 'member');
   $('ws-err').textContent = ''; $('ws-go').disabled = false; $('ws-go').textContent = 'Envoyer le message';
+  $('ws-go').hidden = false; $('ws-ok').hidden = true;
 }
 $('wsend').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1581,8 +1583,9 @@ $('wsend').addEventListener('submit', async (e) => {
   if (!window.owSendWish) { err.textContent = 'Envoi indisponible. Vérifiez votre connexion.'; return; }
   go.disabled = true;
   try {
-    await window.owSendWish(list, { nom: $('ws-nom').value.trim(), prenom: $('ws-prenom').value.trim(), email: $('ws-mail').value.trim().toLowerCase() });
-    go.textContent = 'Message envoyé ✓';
+    const by = await window.owSendWish(list, { nom: $('ws-nom').value.trim(), prenom: $('ws-prenom').value.trim(), email: $('ws-mail').value.trim().toLowerCase() });
+    $('ws-ok').textContent = 'Votre message a bien été envoyé, vous recevrez une réponse ' + (by === 'member' ? 'dans votre espace membre.' : 'par mail.');
+    $('ws-ok').hidden = false; go.hidden = true; $('wguest').hidden = true;
   } catch (x) { err.textContent = x.form || 'Envoi impossible (' + (x.code || 'erreur') + ').'; go.disabled = false; }
 });
 function show() { if (!$('dlg').open) $('dlg').showModal(); bar(); }
@@ -1650,12 +1653,38 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   $('w-more').onclick = () => { const w = cur; if (!w) return; $('wsend').hidden = true; $('dlg-title').textContent = 'Ma demande'; $('picked').textContent = ''; $('send').hidden = false; $('msg').value = 'Bonjour OpusWrist,\n\nJe souhaite des renseignements sur : ' + w.b + ' ' + w.m + '.\n\nMerci.'; setMail(); show(); };
   const paintAdd = () => { const on = picked.has(cur.id), b = $('w-add'); b.textContent = on ? '✓ Dans ma liste de souhaits' : 'Ajouter à ma liste de souhaits'; b.setAttribute('aria-pressed', on); };
   $('w-add').onclick = () => { if (!cur) return; picked.has(cur.id) ? picked.delete(cur.id) : picked.add(cur.id); paintAdd(); save(); };
+  const sharpCache = new Map();
+  function sharpen(img, src) {
+    img.dataset.src = src;
+    if (sharpCache.has(src)) { img.src = sharpCache.get(src); return; }
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const k = Math.max(1, Math.min(2.5, 1200 / im.naturalWidth)), W = Math.round(im.naturalWidth * k), H = Math.round(im.naturalHeight * k);
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, W, H);
+        const px = g.getImageData(0, 0, W, H), a = px.data, s = a.slice(), r = Math.max(1, Math.round(k * .8)), row = W * 4;
+        for (let y = r; y < H - r; y++) for (let x = r; x < W - r; x++) {
+          const i = y * row + x * 4;
+          for (let j = i; j < i + 3; j++) {
+            const diff = s[j] - (s[j - r * 4] + s[j + r * 4] + s[j - r * row] + s[j + r * row]) / 4;
+            if (diff > 2 || diff < -2) a[j] = s[j] + diff * .55;
+          }
+        }
+        g.putImageData(px, 0, 0);
+        const out = c.toDataURL('image/jpeg', .94);
+        sharpCache.set(src, out);
+        if (img.dataset.src === src) img.src = out;
+      } catch (e) {}
+    };
+    im.src = src;
+  }
   window.owWatch = (name) => {
     const k = parseInt(name.slice(7), 10) - 1, w = all[k];
     if (!w) { setTimeout(() => open('envies'), 0); return; }
     cur = w; inWatch = true; paintAdd();
     $('w-back').textContent = '← ' + (from === 'accueil' ? 'Accueil' : 'Sélection');
-    const img = $('w-img'); img.src = w.i; img.alt = w.b + ' ' + w.m;
+    const img = $('w-img'); img.src = w.i; sharpen(img, w.i); img.alt = w.b + ' ' + w.m;
     $('w-brand').textContent = w.b; $('w-model').textContent = w.m; $('w-ref').textContent = w.r; $('w-price').textContent = 'Prix sur demande';
     const box = $('w-dl'); box.textContent = '';
     const [det, mat, fon] = FICHES[k] || [[], [], ''];
@@ -2531,7 +2560,7 @@ window.owSendWish = async (list, who) => {
     parts.push(text);
     for (const t of parts) await addDoc(collection(db, "chats", user.uid, "messages"), { from: "member", text: t, createdAt: serverTimestamp() });
     await setDoc(doc(db, "chats", user.uid), { lastAt: serverTimestamp(), lastFrom: "member" }, { merge: true });
-    return;
+    return "member";
   }
   if (!who.nom || !who.prenom || !okMail(who.email)) { const e = new Error(); e.form = "Merci d’indiquer votre nom, votre prénom et une adresse e-mail valide."; throw e; }
   await addDoc(collection(db, "wishes"), { nom: who.nom, prenom: who.prenom, email: who.email, items: list.slice(0, 330), createdAt: serverTimestamp() });
