@@ -566,6 +566,14 @@ header nav{align-items:center}
 .picked~#wsend{flex:none}
 #dlg .panel{max-height:92dvh;overflow:auto}
 </style>
+<link rel="preload" as="image" href="img/w036.jpg">
+<link rel="preload" as="image" href="img/w018.jpg">
+<link rel="preload" as="image" href="img/w040.jpg">
+<link rel="preload" as="image" href="img/w052.jpg">
+<link rel="preload" as="image" href="img/w054.jpg">
+<link rel="preload" as="image" href="img/w031.jpg">
+<link rel="preload" as="image" href="img/w116.jpg">
+<link rel="preload" as="image" href="img/w142.jpg">
 </head>
 <body>
 <header>
@@ -1654,15 +1662,19 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   });
   $('cnt').dataset.n = all.length; /* références = montres de la sélection */
   /* accueil : 8 pièces de la sélection, toutes avec une estimation marché (n° de la liste) */
-  { const hu = document.querySelector('.picks-grid:not(.wish)'); hu.textContent = '';
+  { const hu = document.querySelector('.picks-grid:not(.wish)'); hu.textContent = ''; const imgs = [];
     [36, 18, 40, 52, 54, 31, 116, 142].forEach((num, j) => {
       const n = num - 1, w = all[n], li = el('li', 'pick'), a = el('a'); a.href = '#montre-' + num;
       const ph = el('div', 'ph'); ph.appendChild(el('span', 'n', pad(j + 1)));
-      const img = el('img'); img.src = w.i; img.alt = w.b + ' ' + w.m; img.loading = 'lazy'; img.width = 400; img.height = 500; ph.appendChild(img);
+      const img = el('img'); img.src = w.i; img.alt = w.b + ' ' + w.m; img.loading = 'eager'; img.decoding = 'async'; img.fetchPriority = 'high'; img.width = 400; img.height = 500; ph.appendChild(img); imgs.push(img);
       const tx = el('div', 'txt'); tx.append(el('span', 'eyebrow', w.b), el('span', 'm', w.m), el('span', 'r', w.r));
       const p = priceTag(n); p.appendChild(addBtn(n)); tx.append(p);
       a.append(ph, tx); li.appendChild(a); hu.appendChild(li);
-    }); }
+    });
+    /* les 8 images apparaissent ensemble, une fois toutes chargées (secours : 2,5 s) */
+    hu.style.opacity = '0'; hu.style.transition = 'opacity .6s';
+    const show = () => { hu.style.opacity = '1'; };
+    Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]).then(show); }
   /* page montre : image, descriptif, bouton « en savoir plus » */
   let from = 'envies', y0 = 0, inWatch = false, cur = null;
   const restore = () => { if (!inWatch) return; inWatch = false; const y = y0; setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 0); };
