@@ -653,6 +653,19 @@ body .hs h4{margin-top:32px;font-size:11px;font-weight:400;letter-spacing:.2em;t
 body .hs h4+p{margin-top:8px}
 body .hs .hs-cards{margin-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 body .hs-go{margin-top:96px}
+/* bas de page toujours en bas + connexion plus aérée */
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main>section{width:100%;flex:none}
+main>footer{margin-top:auto;width:100%}
+body .acc form{gap:22px;margin-top:32px}
+body .acc form .btn{margin-top:24px}
+body .acc form .link{margin-top:32px!important}
+/* boutons : texte + trait fin, exactement à la largeur des lettres */
+html body .btn,html body .more .link,html body main a.lk.lk,html body .btn:hover,html body .more .link:hover,html body main a.lk.lk:hover,html body .btn.solid,html body .btn.solid:hover{position:relative;display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--ink);border:0;border-radius:0;padding:10px 0 10px .2em;margin-right:0;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;text-align:center}
+html body .btn::before,html body .more .link::before,html body main a.lk.lk::before{display:none}
+html body .btn::after,html body .more .link::after,html body main a.lk.lk::after{content:"";display:block;position:absolute;left:.2em;right:.2em;bottom:2px;height:1px;background:currentColor;opacity:1;transform:scaleY(.6);transition:opacity .3s}
+html body .btn:hover::after,html body .more .link:hover::after,html body main a.lk.lk:hover::after{opacity:.3}
+html body .btn:disabled{opacity:.35}
 </style>
 </head>
 <body>
