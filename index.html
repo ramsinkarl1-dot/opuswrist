@@ -666,6 +666,28 @@ html body .btn::before,html body .more .link::before,html body main a.lk.lk::bef
 html body .btn::after,html body .more .link::after,html body main a.lk.lk::after{content:"";display:block;position:absolute;left:.2em;right:.2em;bottom:2px;height:1px;background:currentColor;opacity:1;transform:scaleY(.6);transition:opacity .3s}
 html body .btn:hover::after,html body .more .link:hover::after,html body main a.lk.lk:hover::after{opacity:.3}
 html body .btn:disabled{opacity:.35}
+/* accueil : titre, espace membre, montres */
+html body #hero-acc,html body #menu,html body #menu-btn{display:none}
+html body .hero{min-height:0;padding-bottom:40px;gap:14px}
+html body .hero h1{order:-1;margin-bottom:8px}
+html body header .brand,html body header nav{opacity:1;visibility:visible}
+html body .mbs{margin-top:72px;text-align:center}
+html body .mbs h3{font-size:var(--t2);font-weight:300;letter-spacing:.24em;text-transform:uppercase;margin-bottom:24px}
+html body .mbs p{font-size:15px;line-height:1.9;color:var(--txt);margin-top:16px}
+/* accueil : titre, horloge, montres, avec le même rythme */
+html body .hero{gap:0;padding-bottom:64px}
+html body .hero h1{margin-bottom:48px}
+html body .hero .dial{margin:0 auto}
+/* écart horloge / montres */
+html body .hero{padding-bottom:0}
+html body .picks{padding-top:44px}
+/* connexion / inscription : sélecteur distinct, sans soulignement */
+html body .acc-tabs{gap:0;margin-bottom:8px;align-items:center}
+html body .acc-tabs button{font-size:15px;font-weight:300;letter-spacing:.2em;border:0;padding:6px 24px;color:#999}
+html body .acc-tabs button+button{border-left:1px solid var(--ink)}
+html body .acc-tabs button[aria-selected=true]{color:var(--ink)}
+/* mot de passe oublié : lien discret */
+html body #go-fg{text-transform:none;text-decoration:none;letter-spacing:.02em;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -675,7 +697,7 @@ html body .btn:disabled{opacity:.35}
   <nav><a id="acc-badge" href="#compte" aria-label="Espace membre">EM</a></nav>
 </header>
 <div id="menu" aria-label="Navigation">
-  <a href="#envies">Sélection</a><a href="#maison">The House</a><a href="#compte" id="menu-acc">Espace membre</a>
+  <a href="#envies">Sélection</a><a href="#compte" id="menu-acc">Espace membre</a>
     <small>@OpusWrist · Paris</small>
 </div>
 <main>
@@ -690,7 +712,6 @@ html body .btn:disabled{opacity:.35}
       <h1>The House of OpusWrist</h1>
     </div>
     <div class="picks">
-      <div class="picks-head sel-head"><h2>La sélection</h2></div>
       <ul class="picks-grid">
       <li class="pick"><a href="#montre-1"><div class="ph"><span class="n">01</span><img data-src="img/w001.jpg" alt="Royal Oak Concept Tourbillon Spider-Man, boîtier titane et lunette céramique noire" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Audemars Piguet</span><span class="m">Royal Oak Concept Tourbillon «&nbsp;Spider-Man&nbsp;»</span><span class="r">Réf.&nbsp;26631IO.OO.D002CA.01</span></div></a></li>
       <li class="pick"><a href="#montre-2"><div class="ph"><span class="n">02</span><img data-src="img/w002.jpg" alt="Royal Oak 37 mm or rose, cadran bleu clair, lunette saphirs et diamants" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Audemars Piguet</span><span class="m">Royal Oak Selfwinding 37 mm</span><span class="r">Réf.&nbsp;15551OR.ZS.D344CR.01</span></div></a></li>
@@ -703,35 +724,6 @@ html body .btn:disabled{opacity:.35}
       </ul>
       <div class="more"><a class="link up" href="#envies">Voir plus</a></div>
     </div>
-  </section>
-
-  <section class="page view hs" data-view="maison" hidden>
-    <h2 class="pt">The House</h2>
-    <p class="hs-intro">Une approche indépendante du marché horloger.</p>
-    <div class="hs-b">
-      <h3>La maison</h3>
-      <p>OpusWrist observe et analyse le marché horloger contemporain, avec rigueur et méthode.</p>
-      <p>Nous suivons l’évolution des prix, de la demande et des préférences des collectionneurs, pour distinguer les phénomènes ponctuels des tendances de fond.</p>
-    </div>
-    <div class="hs-b">
-      <h3>Notre conviction</h3>
-      <p>Comprendre l’horlogerie, ce n’est pas seulement connaître les modèles ou leur prix. C’est comprendre les acteurs et les comportements qui façonnent son marché.</p>
-    </div>
-    <div class="hs-b">
-      <h3>Le Membership</h3>
-      <p>Une carte qui ne s’achète pas. Aucun abonnement, aucun achat : elle évolue avec votre participation à la vie de notre maison.</p>
-      <p class="hs-cards">White · Gold · Silver · Black</p>
-    </div>
-    <div class="hs-b">
-      <h3>Les privilèges</h3>
-      <h4>Rencontres privées</h4>
-      <p>Présentations, dîners confidentiels et événements d’exception.</p>
-      <h4>Au quotidien</h4>
-      <p>Conciergerie, voyages, traitement prioritaire et services de nos partenaires.</p>
-      <h4>Dans le monde</h4>
-      <p>Établissements partenaires et événements exclusifs.</p>
-    </div>
-    <div class="hs-go"><a class="btn" href="#compte">Espace membre</a></div>
   </section>
 
   <section class="page view" data-view="envies" hidden>
@@ -781,7 +773,14 @@ html body .btn:disabled{opacity:.35}
         <input class="f" id="in-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Code" aria-label="Code">
         <div class="err" id="e-in" role="alert"></div>
         <button class="btn solid" type="submit">Se connecter <span>→</span></button>
-        <button type="button" class="link up" id="go-fg" style="justify-self:start;margin-top:20px">Mot de passe oublié ?</button>
+        <button type="button" class="link up" id="go-fg" style="justify-self:start;margin-top:20px">Mot de passe oublié</button>
+      <div class="mbs">
+          <h3>Le Membership OpusWrist</h3>
+          <p>Une carte qui ne s’achète pas.</p>
+          <p>Le Membership est un programme de reconnaissance destiné aux personnes qui prennent part à la vie de notre maison : un réseau de membres qui partagent un intérêt pour les belles choses, les rencontres et les expériences privilégiées.</p>
+          <p>Quatre cartes : White, Gold, Silver et Black. Chaque niveau possède ses propres conditions et ouvre un ensemble de privilèges plus étendu. Elles sont attribuées par OpusWrist, au fil de la relation.</p>
+          <p>Comment ? Par votre engagement. Aucun abonnement, aucun achat : votre carte évolue avec votre participation à la vie d’OpusWrist et vos échanges avec notre maison. Sa valeur ne se détermine pas par son prix, mais par ce qu’elle représente : une appartenance, une relation et une reconnaissance qui se construisent dans le temps.</p>
+        </div>
       </form>
       <form id="f-up" hidden novalidate>
         <input class="f" id="up-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="Choisissez un code (6 caractères minimum)" aria-label="Code">
@@ -1570,7 +1569,7 @@ const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Aoû
 /* navigation */
 function route(name) {
   const nname = /^montre-\d+$/.test(name) ? 'montre' : name;
-  const view = ['maison', 'envies', 'montre', 'contact', 'compte', 'membre', 'admin'].includes(nname) ? nname : 'accueil';
+  const view = ['envies', 'montre', 'contact', 'compte', 'membre', 'admin'].includes(nname) ? nname : 'accueil';
   if (view === 'montre' && window.owWatch) window.owWatch(name);
   document.querySelectorAll('[data-view]').forEach((s) => { const on = s.dataset.view === view; s.hidden = !on; if (on) { s.classList.remove('view'); void s.offsetWidth; s.classList.add('view'); } });
   document.body.dataset.page = view; closeMenu(); window.scrollTo({ top: 0, behavior: 'instant' }); bar();
