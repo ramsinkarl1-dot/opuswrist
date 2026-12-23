@@ -589,6 +589,71 @@ header nav{grid-column:3;justify-self:end}
 <link rel="preload" as="image" href="img/w031.jpg">
 <link rel="preload" as="image" href="img%202/w116.jpg">
 <link rel="preload" as="image" href="img%202/w142.jpg">
+<style id="titres-css">
+/* ===== système unique : blanc, noir, centré ===== */
+:root{--t2:clamp(14px,2.2vw,18px);--txt:#444;--col:560px}
+body .page{max-width:1100px;min-height:0;padding-bottom:72px}
+body .page>h2.pt{font-size:clamp(16px,4vw,36px);letter-spacing:.3em;padding-left:.3em;text-align:center;margin-bottom:40px}
+/* titres secondaires : un seul style */
+body .house-sec h3,body .house-members h3,body .mb-sec h3,body .mine h3,body .cal-m h4,body .w-desc h3,body .w-head h2,body #mb-hello{font-size:var(--t2);font-weight:300;letter-spacing:.24em;text-transform:uppercase;line-height:1.6;text-align:center;color:var(--ink)}
+/* paragraphes : un seul style */
+body .story .lead,body .story .lead+.lead,body .house-sec .lead,body .mb-sec .note,body .acc .note,body .gains span{font-size:15px!important;font-weight:300;line-height:1.8;color:var(--txt);text-align:center;max-width:var(--col);margin:16px auto 0!important}
+/* The House : sans numéros, sans lignes, sans cadres */
+body .story .eyebrow,body .pick .n{display:none}
+body .house-sec,body .prog .house-members,body .house-members{margin-top:64px;padding:0;border:0;text-align:center}
+body .gains{margin:40px auto 0;max-width:var(--col);gap:32px}
+body .gains li{border:0;padding:0;gap:0;text-align:center}
+body .more{text-align:center}
+/* boutons : une seule taille */
+body .btn,body .f-btn,body .pill{padding:13px 26px;font-size:11px;letter-spacing:.18em;justify-content:center;text-align:center}
+body form .btn span{display:none}
+/* formulaires centrés */
+body form:not(.composer):not(.ad-form){max-width:420px;margin:40px auto 0;gap:12px;text-align:center}
+body form:not(.composer) .btn{justify-self:center;margin-top:12px}
+body form .link{justify-self:center!important;margin-top:8px!important}
+body form .f,body form:not(.composer) input,body #req textarea{text-align:center}
+body .err:empty{display:none}
+body .acc{margin:0 auto;max-width:420px}
+body .acc-tabs{justify-content:center;margin:0}
+body .acc form{margin-top:16px}
+/* contact */
+body .ways{border:0;margin:0 auto;max-width:var(--col)}
+body .ways>div{flex-direction:column;justify-content:center;border:0;padding:16px 0;gap:8px;text-align:center}
+body .ways strong{font-size:16px;font-weight:300;letter-spacing:.08em}
+body #req .up{text-align:center}
+/* fiche montre */
+body .w-head,body .w-desc{text-align:center}
+body .w-desc{border:0;padding:0}
+body .w-desc dl>div{display:block;border:0;padding:10px 0}
+body .w-desc dd{font-size:15px;color:var(--txt)}
+/* espace membre : onglets fins au lieu de grands boutons */
+body .mb-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;max-width:720px;margin:0 auto;padding:0;border:0;border-radius:0}
+body .mb-tabs button{flex:none;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;color:var(--soft);padding:10px 2px}
+body .mb-tabs button[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+body #mb-tabs button small{display:none}
+body .mb-tabs .dot{top:6px;right:-9px}
+body .page .mb-sub{display:none}
+body #mb-hello{margin:0 0 24px}
+body .pts{flex-direction:column;justify-content:center;border:0;padding:0;text-align:center;gap:12px}
+body .pts-n,body .pts-a{align-items:center;width:auto}
+body .pts-n b{font-size:32px}
+body .mine{border:0;padding:0;text-align:center;max-width:var(--col);margin:32px auto 0}
+body .center{text-align:center}
+/* pied de page */
+body footer{flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;text-align:left}
+body footer>span:last-child{text-align:right}
+/* The House : un bloc par idée, beaucoup d'air */
+body .hs{text-align:center}
+body .hs p{max-width:30em;margin:18px auto 0;font-size:15px;line-height:1.9;color:var(--txt)}
+body .hs .hs-intro{margin-top:0;font-size:18px;color:var(--ink)}
+body .hs-b{margin-top:96px}
+body .hs-b::before{content:"";display:block;width:32px;height:1px;background:var(--ink);margin:0 auto 40px}
+body .hs h3{font-size:var(--t2);font-weight:300;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;margin-bottom:28px}
+body .hs h4{margin-top:32px;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+body .hs h4+p{margin-top:8px}
+body .hs .hs-cards{margin-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+body .hs-go{margin-top:96px}
+</style>
 </head>
 <body>
 <header>
@@ -627,40 +692,37 @@ header nav{grid-column:3;justify-self:end}
     </div>
   </section>
 
-  <section class="page story view" data-view="maison" hidden>
-    <span class="eyebrow">Depuis Paris</span><h2>The House</h2>
-    <p class="lead">Une approche indépendante du marché horloger.</p>
-    <p class="lead">OpusWrist est une plateforme indépendante d’analyse et d’observation du marché horloger contemporain. Elle apporte une compréhension rigoureuse et méthodique d’un secteur dont les mécanismes et les dynamiques restent parfois difficiles à appréhender.</p>
-    <p class="lead">Dans un marché où les prix évoluent, où les tendances se succèdent et où les comportements d’achat se transforment, nous prenons du recul : confronter les évolutions, les replacer dans un contexte plus large et distinguer les phénomènes ponctuels des évolutions structurelles.</p>
-    <section class="house-sec">
-      <span class="eyebrow">01</span><h3>Observer, documenter, décrypter</h3>
-      <p class="lead">Nos contributeurs documentent en continu l’évolution des prix, les mouvements observés sur les différentes catégories de montres et les transformations qui influencent leur positionnement. Ils en recherchent les causes et mesurent les conséquences sur chaque segment du secteur.</p>
-      <p class="lead">Nous portons aussi une attention particulière aux comportements collectifs : évolution de la demande, intérêt pour certaines références, préférences des collectionneurs et habitudes d’acquisition.</p>
-    </section>
-    <section class="house-sec">
-      <span class="eyebrow">02</span><h3>Une compréhension plus approfondie</h3>
-      <p class="lead">Des références les plus accessibles aux pièces les plus recherchées, chaque segment possède ses propres mécanismes. Nos analyses mettent en perspective les informations disponibles, documentent les tendances et proposent une lecture claire des mouvements du marché.</p>
-      <p class="lead">Notre conviction est simple : comprendre l’horlogerie contemporaine, ce n’est pas seulement connaître les modèles ou suivre leur prix, c’est comprendre l’environnement, les acteurs et les comportements qui façonnent sa dynamique.</p>
-    </section>
-    <section class="house-members">
-      <span class="eyebrow">Accès membres</span>
-      <h3>Le Membership OpusWrist</h3>
-      <p class="lead">Une carte qui ne s’achète pas.</p>
-      <p class="lead">Le Membership est un programme de reconnaissance destiné aux personnes qui prennent part à la vie de notre maison : un réseau de membres qui partagent un intérêt pour les belles choses, les rencontres et les expériences privilégiées.</p>
-      <ul class="gains">
-        <li><b>Soirées et rencontres privées</b><span>Présentations privées, rencontres entre membres, dîners confidentiels et événements autour de l’horlogerie et d’autres univers d’exception.</span></li>
-        <li><b>Des avantages au quotidien</b><span>Conciergerie, attentions particulières lors de certaines demandes, avantages liés aux voyages, traitement prioritaire et services de nos partenaires.</span></li>
-        <li><b>Des privilèges partout dans le monde</b><span>Voyages, établissements partenaires, événements exclusifs : de nouvelles opportunités au fil du développement du réseau OpusWrist.</span></li>
-      </ul>
-      <p class="lead">Quatre cartes : White, Gold, Silver et Black. Chaque niveau possède ses propres conditions et ouvre un ensemble de privilèges plus étendu. Elles sont attribuées par OpusWrist, au fil de la relation.</p>
-      <p class="lead">Comment ? Par votre engagement. Aucun abonnement, aucun achat : votre carte évolue avec votre participation à la vie d’OpusWrist et vos échanges avec notre maison. Sa valeur ne se détermine pas par son prix, mais par ce qu’elle représente : une appartenance, une relation et une reconnaissance qui se construisent dans le temps.</p>
-      <div class="more"><a class="lk" href="#compte">Accéder à l’espace membre</a></div>
-    </section>
+  <section class="page view hs" data-view="maison" hidden>
+    <h2 class="pt">The House</h2>
+    <p class="hs-intro">Une approche indépendante du marché horloger.</p>
+    <div class="hs-b">
+      <h3>La maison</h3>
+      <p>OpusWrist observe et analyse le marché horloger contemporain, avec rigueur et méthode.</p>
+      <p>Nous suivons l’évolution des prix, de la demande et des préférences des collectionneurs, pour distinguer les phénomènes ponctuels des tendances de fond.</p>
+    </div>
+    <div class="hs-b">
+      <h3>Notre conviction</h3>
+      <p>Comprendre l’horlogerie, ce n’est pas seulement connaître les modèles ou leur prix. C’est comprendre les acteurs et les comportements qui façonnent son marché.</p>
+    </div>
+    <div class="hs-b">
+      <h3>Le Membership</h3>
+      <p>Une carte qui ne s’achète pas. Aucun abonnement, aucun achat : elle évolue avec votre participation à la vie de notre maison.</p>
+      <p class="hs-cards">White · Gold · Silver · Black</p>
+    </div>
+    <div class="hs-b">
+      <h3>Les privilèges</h3>
+      <h4>Rencontres privées</h4>
+      <p>Présentations, dîners confidentiels et événements d’exception.</p>
+      <h4>Au quotidien</h4>
+      <p>Conciergerie, voyages, traitement prioritaire et services de nos partenaires.</p>
+      <h4>Dans le monde</h4>
+      <p>Établissements partenaires et événements exclusifs.</p>
+    </div>
+    <div class="hs-go"><a class="btn" href="#compte">Espace membre</a></div>
   </section>
 
   <section class="page view" data-view="envies" hidden>
-    <span class="eyebrow">Les montres que nous avons choisies</span><h2>La sélection OpusWrist</h2>
-    <p class="lead">Des pièces choisies une à une, qui vont vous plaire.</p>
+    <h2 class="pt">La sélection OpusWrist</h2>
     <div class="findbar"><input class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Rechercher" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
     <div id="filters" hidden></div>
     <p class="f-count" id="f-count" role="status" hidden><span></span><button type="button" class="link up" id="f-reset">Effacer</button></p>
@@ -685,7 +747,7 @@ header nav{grid-column:3;justify-self:end}
   </section>
 
   <section class="page view" data-view="contact" hidden>
-    <span class="eyebrow">Échangeons</span><h2>Contact</h2>
+    <h2 class="pt">Contact</h2>
     <div class="ways">
       <div><strong>@OPUSWRIST</strong><div class="actions"><a class="link" href="https://www.instagram.com/OPUSWRIST/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
       <div><strong>opuswrist.contact@gmail.com</strong><div class="actions"><a class="link" href="mailto:opuswrist.contact@gmail.com" target="_top">Écrire</a><button type="button" class="link up" id="copy-mail">Copier</button></div></div>
@@ -698,7 +760,7 @@ header nav{grid-column:3;justify-self:end}
     </form>
   </section>
   <section class="page view" data-view="compte" hidden>
-    <span class="eyebrow">Membres</span><h2>Espace membre</h2>
+    <h2 class="pt">Espace membre</h2>
     <div class="acc">
       <div class="acc-tabs" role="tablist"><button type="button" id="tab-in" role="tab" aria-selected="true">Connexion</button><button type="button" id="tab-up" role="tab" aria-selected="false">Inscription</button></div>
       <form id="f-in" novalidate>
@@ -730,7 +792,7 @@ header nav{grid-column:3;justify-self:end}
   </section>
 
   <section class="page view mb" data-view="membre" hidden>
-    <span class="eyebrow">Membres</span><h2>Espace membre</h2>
+    <h2 class="pt">Espace membre</h2>
     <p class="lead" id="mb-hello"></p>
     <p class="mb-sub" id="mb-sub" hidden>Annonces, avantages, messages et cartes, au même endroit.</p>
     <div id="mb-card-wrap" class="mb-cardwrap" hidden>
@@ -791,7 +853,7 @@ header nav{grid-column:3;justify-self:end}
   </section>
 
   <section class="page view mb ad" data-view="admin" hidden>
-    <span class="eyebrow">Administration</span><h2>Gestion</h2>
+    <h2 class="pt">Gestion</h2>
     <p class="mb-sub">Demandes, membres, messages et envois, au même endroit.</p>
     <p class="err" id="ad-err" role="alert" hidden></p>
     <div class="mb-ok">
