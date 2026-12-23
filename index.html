@@ -696,11 +696,69 @@ html body .w-desc dl{max-width:560px;margin:24px auto 0;border-top:1px solid #e6
 html body .w-desc dl>div{display:grid;grid-template-columns:minmax(96px,36%) 1fr;gap:16px;align-items:baseline;padding:14px 0;border:0;border-bottom:1px solid #e6e6e6}
 html body .w-desc dt{margin:0;text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 html body .w-desc dd{margin:0;text-align:right;font-size:14px;line-height:1.6;color:var(--ink)}
+/* bouton sélection en haut à gauche */
+html body header #col-btn{grid-column:1;grid-row:1;justify-self:start;align-self:center;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px}
+/* pas de bouton sélection sur la page sélection */
+body:has(section[data-view="envies"]:not([hidden])) #col-btn{visibility:hidden}
+/* chiffres en bas de l'accueil : un trait, puis une seule ligne */
+html body .stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:10px clamp(18px,5vw,48px);max-width:560px;margin:48px auto 0;padding:32px 0 0;border-top:1px solid var(--ink);list-style:none;text-align:center}
+html body .stats li{display:flex;align-items:baseline;gap:7px;border:0;white-space:nowrap}
+html body .stats b{font-size:17px;font-weight:300;letter-spacing:.04em}
+html body .stats span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+/* trait entre la connexion et le Membership */
+html body .mbs{margin-top:28px;padding-top:40px;border-top:1px solid var(--ink)}
+/* connexion : champs sans traits, juste le texte à toucher */
+html body .acc .f,html body .acc .f:focus{border:0;border-radius:0;background:none;box-shadow:none;outline:0;min-height:44px;text-align:center;caret-color:var(--ink)}
+html body .acc .f::placeholder{color:var(--soft);opacity:1}
+html body .acc .f:focus::placeholder{color:transparent}
+html body .acc form{gap:10px}
+/* connexion sur deux colonnes : champs puis actions */
+html body #f-in:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:end}
+html body #f-in>.f,html body #f-in>.f:focus{grid-row:1;width:100%;min-width:0;border-bottom:1px solid var(--ink);padding:8px 0}
+html body #f-in>.err,html body #f-in>.mbs{grid-column:1/-1}
+html body #f-in>.err:not(:empty){margin-top:14px}
+html body #f-in>.btn,html body #f-in>#go-fg{position:relative;justify-self:center!important;min-width:0;margin:32px 0 0!important;padding:10px 0 10px .14em;font-family:var(--font);font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+html body #f-in>#go-fg::after{content:"";position:absolute;left:.14em;right:.14em;bottom:2px;height:1px;background:currentColor;transform:scaleY(.6)}
+html body #f-in>.btn::after{left:.14em;right:.14em}
+html body #f-in>.mbs{margin-top:40px}
+/* se connecter, puis mot de passe oublié discret en dessous */
+html body #f-in>.btn,html body #f-in>#go-fg{grid-column:1/-1}
+html body #f-in>#go-fg{margin-top:20px!important;padding:6px 0;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--soft)}
+html body #f-in>#go-fg::after{display:none}
+/* contact : traits plus courts, centrés */
+html body #req input,html body #req textarea{width:100%;max-width:240px;min-height:44px;justify-self:center;margin-left:auto;margin-right:auto;text-align:center;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;cursor:text}
+html body #req textarea{resize:none}
+/* fiche montre : plus compacte */
+html body section[data-view="montre"]{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+html body #w-back{margin:0 0 4px;padding:6px 0;font-size:10px}
+html body .w-img{border:0;width:min(78%,340px)}
+html body .w-head{margin-top:16px}
+html body .w-head .eyebrow{font-size:10px;margin:0}
+html body .w-head h2{font-size:17px;letter-spacing:.14em;margin-top:8px;line-height:1.5}
+html body .w-ref{margin-top:6px;font-size:10px}
+html body .w-price{margin-top:14px}
+html body .w-price .pv.est{font-size:19px;font-weight:300}
+html body .w-desc{max-width:420px;margin:36px auto 0;padding-top:28px;border-top:1px solid var(--ink)}
+html body .w-desc>h3{display:none}
+html body .w-desc #w-dl h3{margin:28px 0 8px;font-size:11px;letter-spacing:.22em;text-align:center}
+html body .w-desc dl{margin:0;border:0}
+html body .w-desc dl>div{padding:6px 0;border:0;grid-template-columns:38% 1fr}
+html body .w-desc dt{font-size:10px;font-weight:300}
+html body .w-desc dd{font-size:13px;font-weight:300}
+html body .w-fn{font-size:13px;font-weight:300;text-align:center;line-height:1.8}
+html body .watch .center{margin-top:32px}
+html body .watch .center+.center{margin-top:8px!important}
+html body .watch .center .btn{min-width:0;font-size:10px;letter-spacing:.16em;padding:8px 0 8px .16em}
+html body .watch .center .btn::after{left:.16em;right:.16em}
+/* fiche montre : photo à la même taille que dans la sélection */
+html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - clamp(12px,2.4vw,32px)) / 2);max-width:100%}
+@media(min-width:900px){html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - 3 * clamp(12px,2.4vw,32px)) / 4)}}
 </style>
 </head>
 <body>
 <header>
   <button type="button" id="menu-btn" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a id="col-btn" href="#envies" aria-label="La sélection"><svg viewBox="325 245 554 618" width="22" height="24" fill="currentColor" aria-hidden="true"><circle cx="602" cy="313" r="68"/><circle cx="810" cy="433" r="68"/><circle cx="810" cy="674" r="68"/><circle cx="602" cy="794" r="68"/><circle cx="394" cy="674" r="68"/><circle cx="394" cy="433" r="68"/></svg></a>
   <a class="brand" href="#accueil" aria-label="Accueil OpusWrist"><i class="mark" aria-hidden="true"></i></a>
   <nav><a id="acc-badge" href="#compte" aria-label="Espace membre">EM</a></nav>
 </header>
@@ -732,6 +790,7 @@ html body .w-desc dd{margin:0;text-align:right;font-size:14px;line-height:1.6;co
       <li class="pick"><a href="#montre-8"><div class="ph"><span class="n">08</span><img data-src="img/w008.jpg" alt="Richard Mille RM 056 Tourbillon Chronographe, saphir bleu" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Richard Mille</span><span class="m">RM 056 Tourbillon Chronographe, saphir bleu</span><span class="r">Réf.&nbsp;RM 056</span></div></a></li>
       </ul>
       <div class="more"><a class="link up" href="#envies">Voir plus</a></div>
+      <ul class="stats"><li><b>7</b><span>Pays</span></li><li><b>9</b><span>Villes</span></li><li><b>330</b><span>Références</span></li></ul>
     </div>
   </section>
 
@@ -755,8 +814,8 @@ html body .w-desc dd{margin:0;text-align:right;font-size:14px;line-height:1.6;co
         <div class="w-price"><span class="pl" id="w-pl" hidden>Estimation marché</span><span class="pv" id="w-price">Prix sur demande</span></div>
       </div>
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
-      <div class="center"><button class="btn" type="button" id="w-more">Avoir plus de renseignements sur la montre</button></div>
-      <div class="center" style="margin-top:14px"><button class="btn" type="button" id="w-add" aria-pressed="false">Ajouter à ma liste de souhaits</button></div>
+      <div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div>
+      <div class="center" style="margin-top:14px"><button class="btn" type="button" id="w-add" aria-pressed="false">Ajouter à ma liste</button></div>
     </article>
   </section>
 
@@ -779,16 +838,13 @@ html body .w-desc dd{margin:0;text-align:right;font-size:14px;line-height:1.6;co
       <div class="acc-tabs" role="tablist"><button type="button" id="tab-in" role="tab" aria-selected="true">Connexion</button><button type="button" id="tab-up" role="tab" aria-selected="false">Inscription</button></div>
       <form id="f-in" novalidate>
         <input class="f" id="in-mail" type="email" autocomplete="username" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
-        <input class="f" id="in-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Code" aria-label="Code">
+        <input class="f" id="in-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
         <div class="err" id="e-in" role="alert"></div>
         <button class="btn solid" type="submit">Se connecter <span>→</span></button>
         <button type="button" class="link up" id="go-fg" style="justify-self:start;margin-top:20px">Mot de passe oublié</button>
       <div class="mbs">
           <h3>Le Membership OpusWrist</h3>
-          <p>Une carte qui ne s’achète pas.</p>
-          <p>Le Membership est un programme de reconnaissance destiné aux personnes qui prennent part à la vie de notre maison : un réseau de membres qui partagent un intérêt pour les belles choses, les rencontres et les expériences privilégiées.</p>
           <p>Quatre cartes : White, Gold, Silver et Black. Chaque niveau possède ses propres conditions et ouvre un ensemble de privilèges plus étendu. Elles sont attribuées par OpusWrist, au fil de la relation.</p>
-          <p>Comment ? Par votre engagement. Aucun abonnement, aucun achat : votre carte évolue avec votre participation à la vie d’OpusWrist et vos échanges avec notre maison. Sa valeur ne se détermine pas par son prix, mais par ce qu’elle représente : une appartenance, une relation et une reconnaissance qui se construisent dans le temps.</p>
         </div>
       </form>
       <form id="f-up" hidden novalidate>
@@ -1706,7 +1762,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     const ul = $('picked'); ul.textContent = '';
     const li = el('li'), t = el('div', '', w.m); t.appendChild(el('small', '', w.b + ', ' + w.r)); li.appendChild(t); ul.appendChild(li);
     resetAsk('Demander des renseignements sur cette montre'); $('wsend').hidden = false; show(); };
-  const paintAdd = () => { const on = picked.has(cur.id), b = $('w-add'); b.textContent = on ? '✓ Dans ma liste de souhaits' : 'Ajouter à ma liste de souhaits'; b.setAttribute('aria-pressed', on); };
+  const paintAdd = () => { const on = picked.has(cur.id), b = $('w-add'); b.textContent = on ? '✓ Dans ma liste de souhaits' : 'Ajouter à ma liste'; b.setAttribute('aria-pressed', on); };
   $('w-add').onclick = () => { if (!cur) return; picked.has(cur.id) ? picked.delete(cur.id) : picked.add(cur.id); paintAdd(); save(); };
   const sharpCache = new Map();
   function sharpen(img, src) {
