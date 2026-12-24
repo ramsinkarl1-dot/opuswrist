@@ -658,6 +658,15 @@ main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 main>section{width:100%;flex:none}
 main>footer{margin-top:auto;width:100%}
 /* pied de page : toujours sous le premier écran, tout au bout de la page */
+#pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:48px}
+#pager button{background:none;border:0;padding:10px 0;min-height:44px;font:300 12px var(--font);color:var(--ink);cursor:pointer}
+#pager>button:first-child{justify-self:start;text-align:left}
+#pager>button:last-child{justify-self:end;text-align:right}
+#pager button:disabled{opacity:.25;cursor:default}
+#pager .pg-n{display:flex;align-items:center}
+#pager .pg-n button{min-width:28px;color:var(--soft)}
+#pager .pg-n button[aria-current]{color:var(--ink);font-weight:500}
+#pager .pg-n button.next{font-size:10px;min-width:22px}
 html body main>section[data-view]{min-height:100vh;min-height:100lvh}
 body .acc form{gap:22px;margin-top:32px}
 body .acc form .btn{margin-top:24px}
@@ -842,6 +851,7 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
     <p class="f-count" id="f-count" role="status" hidden><span></span><button type="button" class="link up" id="f-reset">Effacer</button></p>
     <p class="lead" id="wish-none" hidden>Aucune pièce ne correspond à cette recherche.</p>
     <ul class="picks-grid wish" id="wish"></ul>
+    <nav id="pager" aria-label="Pages de la sélection" hidden></nav>
   </section>
 
   <section class="page view" data-view="montre" hidden>
@@ -1873,22 +1883,41 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     opts.forEach(([t], i) => s.append(new Option(t, i)));
     label.appendChild(s); panel.appendChild(label); return s;
   });
+  const PER = 32, pager = $('pager'); let pg = 1;
+  const goPage = (p) => { pg = p; apply(); ul.closest('section').scrollIntoView({ block: 'start' }); };
+  const pgBtn = (text, p, label) => { const b = el('button', '', text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.onclick = () => goPage(p); return b; };
+  const drawPager = (total) => {
+    pager.textContent = ''; pager.hidden = total < 2;
+    const prev = pgBtn('Page précédente', pg - 1), next = pgBtn('Page suivante', pg + 1), mid = el('span', 'pg-n');
+    prev.disabled = pg === 1; next.disabled = pg === total;
+    const start = Math.max(2, Math.min(pg, total - 2)), nums = [1];
+    for (let p = start; p <= Math.min(start + 2, total); p++) nums.push(p);
+    nums.forEach((p) => {
+      const b = pgBtn(String(p), p, 'Page ' + p);
+      if (p === pg) b.setAttribute('aria-current', 'page'); else if (start > 2 && p > pg) b.className = 'next';
+      mid.append(b);
+    });
+    pager.append(prev, mid, next);
+  };
   const apply = () => {
     const k = norm(q.value).split(' ').filter(Boolean); let c = 0;
     cards.forEach((o, n) => {
       const ok = k.every((x) => o.t.includes(x)) && selects.every((s, i) => s.value === '' || FILTERS[i][1][s.value][1](FILT[n] || [], all[n]));
-      o.li.hidden = !ok; if (ok) c++;
+      o.li.hidden = !ok || c < (pg - 1) * PER || c >= pg * PER; if (ok) c++;
     });
+    drawPager(Math.ceil(c / PER));
     selects.forEach((s) => s.parentNode.classList.toggle('on', s.value !== ''));
     const active = selects.filter((s) => s.value !== '').length;
     btn.textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
     count.hidden = !active; count.firstChild.textContent = c + (c > 1 ? ' pièces' : ' pièce');
     none.hidden = c > 0;
   };
-  q.addEventListener('input', apply);
-  selects.forEach((s) => s.addEventListener('change', apply));
+  const refilter = () => { pg = 1; apply(); };
+  q.addEventListener('input', refilter);
+  selects.forEach((s) => s.addEventListener('change', refilter));
   btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); };
-  $('f-reset').onclick = () => { selects.forEach((s) => { s.value = ''; }); apply(); };
+  $('f-reset').onclick = () => { selects.forEach((s) => { s.value = ''; }); refilter(); };
+  apply();
 })();
 try { JSON.parse(localStorage.getItem('ow-sel') || '[]').forEach((k) => { const w = items.find((x) => key(x) === k); if (w) picked.add(w.id); }); } catch (e) {}
 save();
