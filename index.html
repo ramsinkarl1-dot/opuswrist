@@ -692,6 +692,9 @@ html body #f-up>.f,html body #f-up>.f:focus{justify-self:center;width:calc(50% -
 #ventes li b{font-weight:500;font-size:13px}
 #ventes em{font-style:normal;white-space:nowrap;font-size:13px}
 #ventes[hidden]{display:none}
+#ventes .v-sim{margin-top:40px;font-weight:200;text-align:center;font-size:9px;color:var(--soft);opacity:.75}
+#ventes .v-add{margin-top:56px;text-align:center}
+#ventes .v-add summary{cursor:pointer;list-style:none;color:var(--soft);font-size:11px;padding:12px}
 #ventes .v-form{display:grid;gap:14px;margin:36px auto 12px;max-width:360px}
 #ventes .v-form .f{width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;padding:8px 0}
 #ventes li em{display:block;text-align:right}
@@ -1027,6 +1030,9 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
       <div class="ad-panel" data-p="ventes" id="ventes" hidden>
         <div class="v-top"><p id="v-label"></p><p class="v-ca" id="v-ca">…</p><p id="v-range"></p></div>
         <div class="v-k"><div><b id="v-n">–</b><span>montres vendues</span></div><div><b id="v-avg">–</b><span>vente moyenne</span></div><div><b id="v-best">–</b><span>meilleur mois</span></div></div>
+        <div class="v-bars" id="v-bars"></div>
+        <div id="v-list"></div>
+        <details class="v-add"><summary>Ajouter une vente</summary>
         <form class="v-form" id="v-form">
           <input class="f" id="v-date" type="date" required aria-label="Date de la vente">
           <input class="f" id="v-brand" required maxlength="60" placeholder="Marque" aria-label="Marque">
@@ -1035,7 +1041,8 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
           <button class="pill" type="submit">Ajouter la vente</button>
         </form>
         <p class="note" id="v-msg" role="status"></p>
-        <div id="v-list"></div>
+        </details>
+        <p class="v-sim" id="v-sim" hidden>Simulation</p>
       </div>
       <div class="ad-panel" data-p="wish" hidden>
         <div class="mb-sec"><h3>Souhaits</h3><p class="note">Les demandes de renseignements des visiteurs : liste de souhaits ou fiche d’une montre.</p></div>
@@ -2561,6 +2568,8 @@ function markSeen(uid) {
 
 /* ventes réelles de l'année (collection « sales », réservée à l'administrateur) */
 let sales = [], salesOk = false;
+/* chiffres inventés, affichés tant qu'aucune vente réelle n'est saisie */
+const DEMO = [{"date":"2026-01-05","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":6145050},{"date":"2026-01-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3779050},{"date":"2026-01-21","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":6015000},{"date":"2026-01-24","brand":"Audemars Piguet","model":"Royal Oak Offshore 26420SO","cents":4438000},{"date":"2026-02-03","brand":"Rolex","model":"Daytona 126500LN","cents":3193000},{"date":"2026-02-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1447000},{"date":"2026-02-16","brand":"Rolex","model":"Submariner Date 126610LN","cents":1498000},{"date":"2026-02-21","brand":"Rolex","model":"Submariner Date 126610LN","cents":1393050},{"date":"2026-03-03","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3772000},{"date":"2026-03-05","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3826050},{"date":"2026-03-08","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":4529000},{"date":"2026-03-13","brand":"Rolex","model":"Daytona 126500LN","cents":3054000},{"date":"2026-03-18","brand":"Rolex","model":"Daytona 126500LN","cents":3150050},{"date":"2026-04-05","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2281000},{"date":"2026-04-06","brand":"Omega","model":"Speedmaster Professional","cents":735000},{"date":"2026-04-13","brand":"IWC","model":"Portugieser Chronographe","cents":926050},{"date":"2026-04-16","brand":"A. Lange & Söhne","model":"Lange 1","cents":4605000},{"date":"2026-05-06","brand":"Rolex","model":"Submariner Date 126610LN","cents":1436050},{"date":"2026-05-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1487000},{"date":"2026-05-16","brand":"A. Lange & Söhne","model":"Lange 1","cents":4557050},{"date":"2026-05-21","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11822050},{"date":"2026-05-23","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3585050},{"date":"2026-06-10","brand":"Rolex","model":"Datejust 41 126334","cents":1309000},{"date":"2026-06-20","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11963000},{"date":"2026-06-22","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3923000},{"date":"2026-06-23","brand":"Rolex","model":"Day-Date 40 228238","cents":4814000},{"date":"2026-07-13","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":5037050},{"date":"2026-07-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1386000},{"date":"2026-07-18","brand":"Audemars Piguet","model":"Royal Oak Offshore 26420SO","cents":4367050},{"date":"2026-07-25","brand":"Omega","model":"Speedmaster Professional","cents":777000},{"date":"2026-07-26","brand":"Rolex","model":"Daytona 126500LN","cents":3020000},{"date":"2026-08-06","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11653050},{"date":"2026-08-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3450000},{"date":"2026-08-11","brand":"Rolex","model":"Day-Date 40 228238","cents":4524000},{"date":"2026-08-25","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2220000},{"date":"2026-09-05","brand":"Rolex","model":"Daytona 126500LN","cents":2966050},{"date":"2026-09-11","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3734000},{"date":"2026-09-17","brand":"Rolex","model":"Submariner Date 126610LN","cents":1527000},{"date":"2026-09-18","brand":"Cartier","model":"Santos de Cartier Large","cents":857050},{"date":"2026-10-10","brand":"Omega","model":"Speedmaster Professional","cents":758050},{"date":"2026-10-13","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3814000},{"date":"2026-10-18","brand":"Cartier","model":"Santos de Cartier Large","cents":858000},{"date":"2026-10-21","brand":"Audemars Piguet","model":"Royal Oak Chrono 26240ST","cents":6874000},{"date":"2026-10-27","brand":"Rolex","model":"Day-Date 40 228238","cents":4751000},{"date":"2026-11-10","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":4948050},{"date":"2026-11-20","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":5617000},{"date":"2026-11-21","brand":"IWC","model":"Portugieser Chronographe","cents":893000},{"date":"2026-11-23","brand":"Omega","model":"Speedmaster Professional","cents":779000},{"date":"2026-11-25","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2139000},{"date":"2026-12-08","brand":"Cartier","model":"Santos de Cartier Large","cents":892050},{"date":"2026-12-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3493000},{"date":"2026-12-10","brand":"Richard Mille","model":"RM 011","cents":17615050},{"date":"2026-12-20","brand":"Omega","model":"Speedmaster Professional","cents":730000},{"date":"2026-12-22","brand":"Rolex","model":"Day-Date 40 228238","cents":4676697}];
 const vEur = (c) => (c / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 const vToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const vNode = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
@@ -2571,7 +2580,9 @@ function renderSales() {
   $("v-range").textContent = "Du 1er janvier au " + (day === 1 ? "1er" : day) + " " + month(+today.slice(5, 7) - 1) + " " + year;
   $("v-date").max = today;
   if (!salesOk) return;
-  const list = sales.filter((x) => x.date >= year + "-01-01" && x.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+  const demo = !sales.length;
+  $("v-sim").hidden = !demo;
+  const list = (demo ? DEMO : sales).filter((x) => x.date >= year + "-01-01" && x.date <= today).sort((a, b) => b.date.localeCompare(a.date));
   const total = list.reduce((t, x) => t + x.cents, 0), by = {};
   list.forEach((x) => { (by[x.date.slice(5, 7)] ||= []).push(x); });
   const sum = (m) => by[m].reduce((t, x) => t + x.cents, 0);
@@ -2582,8 +2593,18 @@ function renderSales() {
   $("v-best").textContent = keys.length ? month(+keys.reduce((a, b) => (sum(b) > sum(a) ? b : a)) - 1) : "–";
   const box = $("v-list"); box.textContent = "";
   if (!list.length) box.append(vNode("p", "Aucune vente enregistrée cette année."));
+  const bars = $("v-bars"); bars.textContent = "";
+  const max = Math.max(1, ...keys.map(sum));
+  [...keys].reverse().forEach((m) => {
+    const b = vNode("button"), i = vNode("i"); b.type = "button"; b.setAttribute("aria-label", month(+m - 1) + " : " + vEur(sum(m)));
+    i.style.height = (sum(m) / max * 100) + "%";
+    b.append(i, vNode("span", month(+m - 1)[0].toUpperCase()));
+    b.onclick = () => $("v-m" + m).scrollIntoView({ behavior: "smooth" });
+    bars.append(b);
+  });
+  keys.reverse();
   keys.forEach((m) => {
-    const block = vNode("div"), head = vNode("div"), ul = vNode("ul"); block.className = "v-m"; head.className = "v-h";
+    const block = vNode("div"), head = vNode("div"), ul = vNode("ul"); block.className = "v-m"; block.id = "v-m" + m; head.className = "v-h";
     head.append(vNode("h4", month(+m - 1)), vNode("p", vEur(sum(m))));
     by[m].forEach((x) => {
       const li = vNode("li"), mid = vNode("div"), right = vNode("div"), del = vNode("button", "Supprimer");
@@ -2594,6 +2615,7 @@ function renderSales() {
         else { del.dataset.sure = "1"; del.textContent = "Confirmer ?"; }
       };
       right.append(vNode("em", vEur(x.cents)), del);
+      if (demo) del.remove();
       li.append(vNode("time", x.date.slice(8) + "." + m), mid, right); ul.append(li);
     });
     block.append(head, ul); box.append(block);
