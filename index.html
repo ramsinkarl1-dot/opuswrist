@@ -758,6 +758,20 @@ html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - clamp(12px,2.4
 html body .mbs p,html body .tier .d,html body .tier li,html body .tier li span,html body .tier .cond,html body .tier-note p,html body #mb-mine p,html body #mb-mine span{font-family:var(--font);font-weight:300;color:var(--txt);font-size:13px!important;line-height:1.7}
 /* harmonisation : textes explicatifs de tout le site */
 html body .story .lead,html body .house-sec .lead,html body .mb-sec .note,html body .acc .note,html body .gains span,html body .w-desc dd,html body .w-fn{font-family:var(--font);font-size:13px!important;font-weight:300;line-height:1.8;color:var(--txt)}
+/* montres sans cadre */
+html body .pick .ph,html body .pick a:hover .ph,html body .pick a:active .ph,html body .wish .pick button:hover .ph,html body .wish .pick button:active .ph,html body .w-img{border:0!important;box-shadow:none;outline:0}
+/* fiche : les deux montres suivantes */
+html body #w-next{max-width:700px;margin:48px auto 0;padding-top:32px;border-top:1px solid var(--ink);text-align:left}
+/* sélection : loupe à gauche, filtres à droite */
+html body .findbar{flex-wrap:wrap;justify-content:space-between;align-items:center}
+html body #s-btn{width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+html body #q-wish{order:3;flex:1 0 100%;margin:0;padding:10px 0;font-size:16px}
+html body #q-wish[hidden]{display:none}
+html body #f-btn{padding:8px 16px;font-size:9.5px;margin:0}
+/* petit rond autour du + */
+html body .pick .add{flex:none;width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;padding:0;margin:0 14px 0 0;display:grid;place-items:center;border:1px solid #cfcfcf;color:var(--soft);border-radius:50%;font-size:11px!important;line-height:1;position:relative}
+html body .pick .add::before{content:"";position:absolute;inset:-9px}
+html body .pick .add[aria-pressed=true]{background:#9a9a9a;border-color:#9a9a9a;color:#fff;font-size:9px!important}
 /* page contact */
 html body .ways strong,html body #req .up{font-family:var(--font);font-size:13px;font-weight:300;letter-spacing:.08em;text-transform:none;color:var(--txt);line-height:1.8}
 html body .ways .link,html body #req .btn{font-family:var(--font);font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
@@ -807,7 +821,7 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
 
   <section class="page view" data-view="envies" hidden>
     <h2 class="pt">La sélection OpusWrist</h2>
-    <div class="findbar"><input class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Rechercher" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
+    <div class="findbar"><button type="button" id="s-btn" aria-label="Rechercher" aria-expanded="false" aria-controls="q-wish"><svg width="20" height="20" viewBox="143 121 346 346" fill="none" stroke="currentColor" stroke-width="43" stroke-linecap="round" aria-hidden="true"><circle cx="273" cy="251" r="106.5"/><path d="M350 328L465 443"/></svg></button><input hidden class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Rechercher" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
     <div id="filters" hidden></div>
     <p class="f-count" id="f-count" role="status" hidden><span></span><button type="button" class="link up" id="f-reset">Effacer</button></p>
     <p class="lead" id="wish-none" hidden>Aucune pièce ne correspond à cette recherche.</p>
@@ -827,6 +841,7 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
       <div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div>
       <div class="center" style="margin-top:14px"><button class="btn" type="button" id="w-add" aria-pressed="false">Ajouter à ma liste</button></div>
+      <ul class="picks-grid" id="w-next" aria-label="Montres suivantes"></ul>
     </article>
   </section>
 
@@ -1764,7 +1779,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   /* page montre : image, descriptif, bouton « en savoir plus » */
   let from = 'envies', y0 = 0, inWatch = false, cur = null;
   const restore = () => { if (!inWatch) return; inWatch = false; const y = y0; setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 0); };
-  document.addEventListener('click', (e) => { const a = e.target.closest('.pick a[href^="#montre-"]'); if (a) { from = a.closest('.wish') ? 'envies' : 'accueil'; y0 = window.scrollY; } }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest('.pick a[href^="#montre-"]'); if (a && !a.closest('#w-next')) { from = a.closest('.wish') ? 'envies' : 'accueil'; y0 = window.scrollY; } }, true);
   window.addEventListener('hashchange', () => { if (inWatch && document.body.dataset.page !== 'montre') restore(); });
   $('w-back').onclick = () => { open(from); restore(); };
   $('w-more').onclick = () => { const w = cur; if (!w) return;
@@ -1805,6 +1820,13 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     const k = parseInt(name.slice(7), 10) - 1, w = all[k];
     if (!w) { setTimeout(() => open('envies'), 0); return; }
     cur = w; inWatch = true; paintAdd();
+    { const nx = $('w-next'); nx.textContent = '';
+      [1, 2].forEach((d) => { const n = (k + d) % all.length, x = all[n], li = el('li', 'pick'), a = el('a'); a.href = '#montre-' + (n + 1);
+        const ph = el('div', 'ph'); ph.appendChild(el('span', 'n', pad(n + 1)));
+        const im = el('img'); im.src = x.i; im.alt = x.b + ' ' + x.m; im.width = 400; im.height = 500; ph.appendChild(im);
+        const tx = el('div', 'txt'); tx.append(el('span', 'eyebrow', x.b), el('span', 'm', x.m), el('span', 'r', x.r));
+        const p = priceTag(n); p.appendChild(addBtn(n)); tx.append(p); a.append(ph, tx); li.appendChild(a); nx.appendChild(li); });
+      paintWish(); }
     $('w-back').textContent = '← ' + (from === 'accueil' ? 'Accueil' : 'Sélection');
     const img = $('w-img'); img.src = w.i; sharpen(img, w.i); img.alt = w.b + ' ' + w.m;
     $('w-brand').textContent = w.b; $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
@@ -2697,6 +2719,13 @@ onAuthStateChanged(auth, (u) => {
   updateMenu();
   if (u) { if (isAdmin) startAdmin(); else startMember(u); }
   enforce(); renderMember(); renderAdmin();
+});
+</script>
+<script>
+document.getElementById('s-btn').addEventListener('click', () => {
+  const q = document.getElementById('q-wish'), b = document.getElementById('s-btn');
+  q.hidden = !q.hidden; b.setAttribute('aria-expanded', !q.hidden);
+  if (!q.hidden) q.focus(); else { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
 });
 </script>
 </body>
