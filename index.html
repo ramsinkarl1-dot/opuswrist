@@ -667,6 +667,8 @@ main>footer{margin-top:auto;width:100%}
 #pager .pg-n button{min-width:28px;color:var(--soft)}
 #pager .pg-n button[aria-current]{color:var(--ink);font-weight:500}
 #pager .pg-n button.next{font-size:10px;min-width:22px}
+/* inscription : mêmes petits traits qu'à la connexion */
+html body #f-up>.f,html body #f-up>.f:focus{justify-self:center;width:calc(50% - 12px);min-width:0;border-bottom:1px solid var(--ink);padding:8px 0}
 html body main>section[data-view]{min-height:100vh;min-height:100lvh}
 body .acc form{gap:22px;margin-top:32px}
 body .acc form .btn{margin-top:24px}
@@ -900,7 +902,7 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
         </div>
       </form>
       <form id="f-up" hidden novalidate>
-        <input class="f" id="up-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="Choisissez un code (6 caractères minimum)" aria-label="Code">
+        <input class="f" id="up-code" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="Mot de passe (6 min.)" aria-label="Code">
         <input class="f" id="up-nom" autocomplete="family-name" placeholder="Nom" aria-label="Nom">
         <input class="f" id="up-prenom" autocomplete="given-name" placeholder="Prénom" aria-label="Prénom">
         <input class="f" id="up-mail" type="email" autocomplete="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
