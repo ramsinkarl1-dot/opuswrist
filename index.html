@@ -2546,7 +2546,7 @@ wireComposer("mb-form", "mb-text"); wireComposer("ad-chat-form", "ad-chat-text")
 
 /* ---------- administration ---------- */
 function startAdmin() {
-  unsubs.push(onSnapshot(collection(db, "sales"), (q) => { sales = q.docs.map((d) => ({ id: d.id, ...d.data() })); salesOk = true; renderSales(); }, (x) => { salesOk = false; $("v-ca").textContent = "…"; $("v-msg").textContent = "Lecture des ventes impossible (" + (x.code || "erreur") + "). Vérifiez les règles Firestore."; }));
+  unsubs.push(onSnapshot(collection(db, "sales"), (q) => { sales = q.docs.map((d) => ({ id: d.id, ...d.data() })); salesOk = true; renderSales(); }, (x) => { salesOk = false; $("v-msg").textContent = "Lecture des ventes impossible (" + (x.code || "erreur") + "). Vérifiez les règles Firestore."; }));
   const fail = (what) => (x) => { const e = $("ad-err"); e.hidden = false; e.textContent = "Lecture impossible : " + what + " (" + ((x && x.code) || "erreur") + "). Vérifiez les règles Firestore : votre adresse admin doit être reconnue."; };
   unsubs.push(onSnapshot(collection(db, "members"), (s) => { $("ad-err").hidden = true; members = s.docs.map((d) => ({ uid: d.id, ...d.data() })); renderAdmin(); }, fail("membres")));
   unsubs.push(onSnapshot(collection(db, "resets"), (s) => { resets = s.docs.map((d) => ({ id: d.id, ...d.data() })); resetsErr = ""; renderAdmin(); }, (x) => { resetsErr = (x && x.code) || "erreur"; renderAdmin(); }));
@@ -2579,7 +2579,6 @@ function renderSales() {
   $("v-label").textContent = "Chiffre d’affaires depuis janvier " + year;
   $("v-range").textContent = "Du 1er janvier au " + (day === 1 ? "1er" : day) + " " + month(+today.slice(5, 7) - 1) + " " + year;
   $("v-date").max = today;
-  if (!salesOk) return;
   const demo = !sales.length;
   $("v-sim").hidden = !demo;
   const list = (demo ? DEMO : sales).filter((x) => x.date >= year + "-01-01" && x.date <= today).sort((a, b) => b.date.localeCompare(a.date));
