@@ -754,6 +754,16 @@ html body .watch .center .btn::after{left:.16em;right:.16em}
 html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - clamp(12px,2.4vw,32px)) / 2);max-width:100%}
 @media(min-width:900px){html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - 3 * clamp(12px,2.4vw,32px)) / 4)}}
 </style>
+<style>/* explications du Membership : même police, même couleur */
+html body .mbs p,html body .tier .d,html body .tier li,html body .tier li span,html body .tier .cond,html body .tier-note p,html body #mb-mine p,html body #mb-mine span{font-family:var(--font);font-weight:300;color:var(--txt);font-size:13px!important;line-height:1.7}
+/* harmonisation : textes explicatifs de tout le site */
+html body .story .lead,html body .house-sec .lead,html body .mb-sec .note,html body .acc .note,html body .gains span,html body .w-desc dd,html body .w-fn{font-family:var(--font);font-size:13px!important;font-weight:300;line-height:1.8;color:var(--txt)}
+/* page contact */
+html body .ways strong,html body #req .up{font-family:var(--font);font-size:13px;font-weight:300;letter-spacing:.08em;text-transform:none;color:var(--txt);line-height:1.8}
+html body .ways .link,html body #req .btn{font-family:var(--font);font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+html body #req input,html body #req textarea{font-family:var(--font);font-size:16px;font-weight:300;color:var(--txt)}
+html body #req input::placeholder,html body #req textarea::placeholder{font-size:13px}
+</style>
 </head>
 <body>
 <header>
@@ -790,6 +800,7 @@ html body .w-img{width:calc((min(100vw,1100px) - 2 * var(--gut) - clamp(12px,2.4
       <li class="pick"><a href="#montre-8"><div class="ph"><span class="n">08</span><img data-src="img/w008.jpg" alt="Richard Mille RM 056 Tourbillon Chronographe, saphir bleu" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Richard Mille</span><span class="m">RM 056 Tourbillon Chronographe, saphir bleu</span><span class="r">Réf.&nbsp;RM 056</span></div></a></li>
       </ul>
       <div class="more"><a class="link up" href="#envies">Voir plus</a></div>
+      <p style="max-width:560px;margin:48px auto 0;padding:0 var(--gut);text-align:center;font-size:13px;line-height:1.8;color:var(--soft)">Maison privée spécialisée dans l’intelligence des marchés horlogers. Basée à Paris, France.</p>
       <ul class="stats"><li><b>7</b><span>Pays</span></li><li><b>9</b><span>Villes</span></li><li><b>330</b><span>Références</span></li></ul>
     </div>
   </section>
