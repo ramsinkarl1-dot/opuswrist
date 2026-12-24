@@ -692,6 +692,10 @@ html body #f-up>.f,html body #f-up>.f:focus{justify-self:center;width:calc(50% -
 #ventes li b{font-weight:500;font-size:13px}
 #ventes em{font-style:normal;white-space:nowrap;font-size:13px}
 #ventes[hidden]{display:none}
+#ventes .v-form{display:grid;gap:14px;margin:36px auto 12px;max-width:360px}
+#ventes .v-form .f{width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;padding:8px 0}
+#ventes li em{display:block;text-align:right}
+#ventes .v-del{display:block;margin-left:auto;background:none;border:0;padding:6px 0;font:300 11px var(--font);color:var(--soft);cursor:pointer}
 html body main>section[data-view]{min-height:100vh;min-height:100lvh}
 body .acc form{gap:22px;margin-top:32px}
 body .acc form .btn{margin-top:24px}
@@ -1018,13 +1022,20 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
         <button type="button" role="tab" data-t="wish" aria-selected="false"><b>Souhaits</b><small id="an-wish"></small><i class="dot" id="ad-dot-wish" hidden></i></button>
         <button type="button" role="tab" data-t="pub" aria-selected="false"><b>Publier</b><small id="an-pub"></small></button>
         <button type="button" role="tab" data-t="reset" aria-selected="false"><b>Mot de passe oublié</b><small id="an-reset"></small><i class="dot" id="ad-dot-reset" hidden></i></button>
-        <button type="button" role="tab" data-t="ventes" aria-selected="false"><b>Ventes</b><small>2026</small></button>
+        <button type="button" role="tab" data-t="ventes" aria-selected="false"><b>Ventes</b><small>Année</small></button>
       </div>
       <div class="ad-panel" data-p="ventes" id="ventes" hidden>
-<div class="v-top"><p>Chiffre d’affaires depuis janvier 2026</p><p class="v-ca">2 040 386,47 €</p><p>Du 1er janvier au 24 décembre · données d’exemple</p></div>
-<div class="v-k"><div><b>54</b><span>montres vendues</span></div><div><b>37 785 €</b><span>vente moyenne</span></div><div><b>Décembre</b><span>meilleur mois</span></div></div>
-<nav class="v-bars" aria-label="Chiffre d’affaires par mois"><button type="button" data-m="v-m0" aria-label="Janvier : 203 771,00 €"><i style="height:74%"></i><span>J</span></button><button type="button" data-m="v-m1" aria-label="Février : 75 310,50 €"><i style="height:27%"></i><span>F</span></button><button type="button" data-m="v-m2" aria-label="Mars : 183 311,00 €"><i style="height:67%"></i><span>M</span></button><button type="button" data-m="v-m3" aria-label="Avril : 85 470,50 €"><i style="height:31%"></i><span>A</span></button><button type="button" data-m="v-m4" aria-label="Mai : 228 872,00 €"><i style="height:84%"></i><span>M</span></button><button type="button" data-m="v-m5" aria-label="Juin : 220 090,00 €"><i style="height:80%"></i><span>J</span></button><button type="button" data-m="v-m6" aria-label="Juillet : 145 871,00 €"><i style="height:53%"></i><span>J</span></button><button type="button" data-m="v-m7" aria-label="Août : 218 470,50 €"><i style="height:80%"></i><span>A</span></button><button type="button" data-m="v-m8" aria-label="Septembre : 90 841,00 €"><i style="height:33%"></i><span>S</span></button><button type="button" data-m="v-m9" aria-label="Octobre : 170 550,50 €"><i style="height:62%"></i><span>O</span></button><button type="button" data-m="v-m10" aria-label="Novembre : 143 760,50 €"><i style="height:52%"></i><span>N</span></button><button type="button" data-m="v-m11" aria-label="Décembre : 274 067,97 €"><i style="height:100%"></i><span>D</span></button></nav><div class="v-m" id="v-m0"><div class="v-h"><h4>Janvier</h4><p>4 ventes · <strong>203 771,00 €</strong></p></div><ul><li><time>05.01</time><div><b>Patek Philippe</b><span>Aquanaut 5167A</span></div><em>61 450,50 €</em></li><li><time>09.01</time><div><b>Vacheron Constantin</b><span>Overseas 4500V</span></div><em>37 790,50 €</em></li><li><time>21.01</time><div><b>Patek Philippe</b><span>Aquanaut 5167A</span></div><em>60 150,00 €</em></li><li><time>24.01</time><div><b>Audemars Piguet</b><span>Royal Oak Offshore 26420SO</span></div><em>44 380,00 €</em></li></ul></div><div class="v-m" id="v-m1"><div class="v-h"><h4>Février</h4><p>4 ventes · <strong>75 310,50 €</strong></p></div><ul><li><time>03.02</time><div><b>Rolex</b><span>Daytona 126500LN</span></div><em>31 930,00 €</em></li><li><time>15.02</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>14 470,00 €</em></li><li><time>16.02</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>14 980,00 €</em></li><li><time>21.02</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>13 930,50 €</em></li></ul></div><div class="v-m" id="v-m2"><div class="v-h"><h4>Mars</h4><p>5 ventes · <strong>183 311,00 €</strong></p></div><ul><li><time>03.03</time><div><b>Patek Philippe</b><span>Calatrava 5227G</span></div><em>37 720,00 €</em></li><li><time>05.03</time><div><b>Patek Philippe</b><span>Calatrava 5227G</span></div><em>38 260,50 €</em></li><li><time>08.03</time><div><b>Audemars Piguet</b><span>Royal Oak 15500ST</span></div><em>45 290,00 €</em></li><li><time>13.03</time><div><b>Rolex</b><span>Daytona 126500LN</span></div><em>30 540,00 €</em></li><li><time>18.03</time><div><b>Rolex</b><span>Daytona 126500LN</span></div><em>31 500,50 €</em></li></ul></div><div class="v-m" id="v-m3"><div class="v-h"><h4>Avril</h4><p>4 ventes · <strong>85 470,50 €</strong></p></div><ul><li><time>05.04</time><div><b>Rolex</b><span>GMT-Master II 126710BLRO</span></div><em>22 810,00 €</em></li><li><time>06.04</time><div><b>Omega</b><span>Speedmaster Professional</span></div><em>7 350,00 €</em></li><li><time>13.04</time><div><b>IWC</b><span>Portugieser Chronographe</span></div><em>9 260,50 €</em></li><li><time>16.04</time><div><b>A. Lange & Söhne</b><span>Lange 1</span></div><em>46 050,00 €</em></li></ul></div><div class="v-m" id="v-m4"><div class="v-h"><h4>Mai</h4><p>5 ventes · <strong>228 872,00 €</strong></p></div><ul><li><time>06.05</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>14 360,50 €</em></li><li><time>15.05</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>14 870,00 €</em></li><li><time>16.05</time><div><b>A. Lange & Söhne</b><span>Lange 1</span></div><em>45 570,50 €</em></li><li><time>21.05</time><div><b>Patek Philippe</b><span>Nautilus 5711/1A</span></div><em>118 220,50 €</em></li><li><time>23.05</time><div><b>Vacheron Constantin</b><span>Overseas 4500V</span></div><em>35 850,50 €</em></li></ul></div><div class="v-m" id="v-m5"><div class="v-h"><h4>Juin</h4><p>4 ventes · <strong>220 090,00 €</strong></p></div><ul><li><time>10.06</time><div><b>Rolex</b><span>Datejust 41 126334</span></div><em>13 090,00 €</em></li><li><time>20.06</time><div><b>Patek Philippe</b><span>Nautilus 5711/1A</span></div><em>119 630,00 €</em></li><li><time>22.06</time><div><b>Patek Philippe</b><span>Calatrava 5227G</span></div><em>39 230,00 €</em></li><li><time>23.06</time><div><b>Rolex</b><span>Day-Date 40 228238</span></div><em>48 140,00 €</em></li></ul></div><div class="v-m" id="v-m6"><div class="v-h"><h4>Juillet</h4><p>5 ventes · <strong>145 871,00 €</strong></p></div><ul><li><time>13.07</time><div><b>Audemars Piguet</b><span>Royal Oak 15500ST</span></div><em>50 370,50 €</em></li><li><time>15.07</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>13 860,00 €</em></li><li><time>18.07</time><div><b>Audemars Piguet</b><span>Royal Oak Offshore 26420SO</span></div><em>43 670,50 €</em></li><li><time>25.07</time><div><b>Omega</b><span>Speedmaster Professional</span></div><em>7 770,00 €</em></li><li><time>26.07</time><div><b>Rolex</b><span>Daytona 126500LN</span></div><em>30 200,00 €</em></li></ul></div><div class="v-m" id="v-m7"><div class="v-h"><h4>Août</h4><p>4 ventes · <strong>218 470,50 €</strong></p></div><ul><li><time>06.08</time><div><b>Patek Philippe</b><span>Nautilus 5711/1A</span></div><em>116 530,50 €</em></li><li><time>09.08</time><div><b>Vacheron Constantin</b><span>Overseas 4500V</span></div><em>34 500,00 €</em></li><li><time>11.08</time><div><b>Rolex</b><span>Day-Date 40 228238</span></div><em>45 240,00 €</em></li><li><time>25.08</time><div><b>Rolex</b><span>GMT-Master II 126710BLRO</span></div><em>22 200,00 €</em></li></ul></div><div class="v-m" id="v-m8"><div class="v-h"><h4>Septembre</h4><p>4 ventes · <strong>90 841,00 €</strong></p></div><ul><li><time>05.09</time><div><b>Rolex</b><span>Daytona 126500LN</span></div><em>29 660,50 €</em></li><li><time>11.09</time><div><b>Patek Philippe</b><span>Calatrava 5227G</span></div><em>37 340,00 €</em></li><li><time>17.09</time><div><b>Rolex</b><span>Submariner Date 126610LN</span></div><em>15 270,00 €</em></li><li><time>18.09</time><div><b>Cartier</b><span>Santos de Cartier Large</span></div><em>8 570,50 €</em></li></ul></div><div class="v-m" id="v-m9"><div class="v-h"><h4>Octobre</h4><p>5 ventes · <strong>170 550,50 €</strong></p></div><ul><li><time>10.10</time><div><b>Omega</b><span>Speedmaster Professional</span></div><em>7 580,50 €</em></li><li><time>13.10</time><div><b>Vacheron Constantin</b><span>Overseas 4500V</span></div><em>38 140,00 €</em></li><li><time>18.10</time><div><b>Cartier</b><span>Santos de Cartier Large</span></div><em>8 580,00 €</em></li><li><time>21.10</time><div><b>Audemars Piguet</b><span>Royal Oak Chrono 26240ST</span></div><em>68 740,00 €</em></li><li><time>27.10</time><div><b>Rolex</b><span>Day-Date 40 228238</span></div><em>47 510,00 €</em></li></ul></div><div class="v-m" id="v-m10"><div class="v-h"><h4>Novembre</h4><p>5 ventes · <strong>143 760,50 €</strong></p></div><ul><li><time>10.11</time><div><b>Audemars Piguet</b><span>Royal Oak 15500ST</span></div><em>49 480,50 €</em></li><li><time>20.11</time><div><b>Patek Philippe</b><span>Aquanaut 5167A</span></div><em>56 170,00 €</em></li><li><time>21.11</time><div><b>IWC</b><span>Portugieser Chronographe</span></div><em>8 930,00 €</em></li><li><time>23.11</time><div><b>Omega</b><span>Speedmaster Professional</span></div><em>7 790,00 €</em></li><li><time>25.11</time><div><b>Rolex</b><span>GMT-Master II 126710BLRO</span></div><em>21 390,00 €</em></li></ul></div><div class="v-m" id="v-m11"><div class="v-h"><h4>Décembre</h4><p>5 ventes · <strong>274 067,97 €</strong></p></div><ul><li><time>08.12</time><div><b>Cartier</b><span>Santos de Cartier Large</span></div><em>8 920,50 €</em></li><li><time>09.12</time><div><b>Vacheron Constantin</b><span>Overseas 4500V</span></div><em>34 930,00 €</em></li><li><time>10.12</time><div><b>Richard Mille</b><span>RM 011</span></div><em>176 150,50 €</em></li><li><time>20.12</time><div><b>Omega</b><span>Speedmaster Professional</span></div><em>7 300,00 €</em></li><li><time>22.12</time><div><b>Rolex</b><span>Day-Date 40 228238</span></div><em>46 766,97 €</em></li></ul></div>
-
+        <div class="v-top"><p id="v-label"></p><p class="v-ca" id="v-ca">…</p><p id="v-range"></p></div>
+        <div class="v-k"><div><b id="v-n">–</b><span>montres vendues</span></div><div><b id="v-avg">–</b><span>vente moyenne</span></div><div><b id="v-best">–</b><span>meilleur mois</span></div></div>
+        <form class="v-form" id="v-form">
+          <input class="f" id="v-date" type="date" required aria-label="Date de la vente">
+          <input class="f" id="v-brand" required maxlength="60" placeholder="Marque" aria-label="Marque">
+          <input class="f" id="v-model" required maxlength="120" placeholder="Modèle" aria-label="Modèle">
+          <input class="f" id="v-price" required inputmode="decimal" placeholder="Montant en €" aria-label="Montant en euros">
+          <button class="pill" type="submit">Ajouter la vente</button>
+        </form>
+        <p class="note" id="v-msg" role="status"></p>
+        <div id="v-list"></div>
       </div>
       <div class="ad-panel" data-p="wish" hidden>
         <div class="mb-sec"><h3>Souhaits</h3><p class="note">Les demandes de renseignements des visiteurs : liste de souhaits ou fiche d’une montre.</p></div>
@@ -2528,6 +2539,7 @@ wireComposer("mb-form", "mb-text"); wireComposer("ad-chat-form", "ad-chat-text")
 
 /* ---------- administration ---------- */
 function startAdmin() {
+  unsubs.push(onSnapshot(collection(db, "sales"), (q) => { sales = q.docs.map((d) => ({ id: d.id, ...d.data() })); salesOk = true; renderSales(); }, (x) => { salesOk = false; $("v-ca").textContent = "…"; $("v-msg").textContent = "Lecture des ventes impossible (" + (x.code || "erreur") + "). Vérifiez les règles Firestore."; }));
   const fail = (what) => (x) => { const e = $("ad-err"); e.hidden = false; e.textContent = "Lecture impossible : " + what + " (" + ((x && x.code) || "erreur") + "). Vérifiez les règles Firestore : votre adresse admin doit être reconnue."; };
   unsubs.push(onSnapshot(collection(db, "members"), (s) => { $("ad-err").hidden = true; members = s.docs.map((d) => ({ uid: d.id, ...d.data() })); renderAdmin(); }, fail("membres")));
   unsubs.push(onSnapshot(collection(db, "resets"), (s) => { resets = s.docs.map((d) => ({ id: d.id, ...d.data() })); resetsErr = ""; renderAdmin(); }, (x) => { resetsErr = (x && x.code) || "erreur"; renderAdmin(); }));
@@ -2547,6 +2559,57 @@ function markSeen(uid) {
   if (c && c.lastFrom === "member" && tm(c.lastAt) > tm(c.adminSeenAt)) setDoc(doc(db, "chats", uid), { adminSeenAt: serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
+/* ventes réelles de l'année (collection « sales », réservée à l'administrateur) */
+let sales = [], salesOk = false;
+const vEur = (c) => (c / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const vToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const vNode = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+function renderSales() {
+  const today = vToday(), year = today.slice(0, 4), day = +today.slice(8);
+  const month = (i) => new Date(2000, i, 1).toLocaleDateString("fr-FR", { month: "long" });
+  $("v-label").textContent = "Chiffre d’affaires depuis janvier " + year;
+  $("v-range").textContent = "Du 1er janvier au " + (day === 1 ? "1er" : day) + " " + month(+today.slice(5, 7) - 1) + " " + year;
+  $("v-date").max = today;
+  if (!salesOk) return;
+  const list = sales.filter((x) => x.date >= year + "-01-01" && x.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+  const total = list.reduce((t, x) => t + x.cents, 0), by = {};
+  list.forEach((x) => { (by[x.date.slice(5, 7)] ||= []).push(x); });
+  const sum = (m) => by[m].reduce((t, x) => t + x.cents, 0);
+  const keys = Object.keys(by).sort().reverse();
+  $("v-ca").textContent = vEur(total);
+  $("v-n").textContent = list.length;
+  $("v-avg").textContent = list.length ? vEur(Math.round(total / list.length)) : "–";
+  $("v-best").textContent = keys.length ? month(+keys.reduce((a, b) => (sum(b) > sum(a) ? b : a)) - 1) : "–";
+  const box = $("v-list"); box.textContent = "";
+  if (!list.length) box.append(vNode("p", "Aucune vente enregistrée cette année."));
+  keys.forEach((m) => {
+    const block = vNode("div"), head = vNode("div"), ul = vNode("ul"); block.className = "v-m"; head.className = "v-h";
+    head.append(vNode("h4", month(+m - 1)), vNode("p", vEur(sum(m))));
+    by[m].forEach((x) => {
+      const li = vNode("li"), mid = vNode("div"), right = vNode("div"), del = vNode("button", "Supprimer");
+      mid.append(vNode("b", x.brand), vNode("span", x.model));
+      del.type = "button"; del.className = "v-del";
+      del.onclick = () => {
+        if (del.dataset.sure) deleteDoc(doc(db, "sales", x.id)).catch(() => { $("v-msg").textContent = "Suppression impossible."; });
+        else { del.dataset.sure = "1"; del.textContent = "Confirmer ?"; }
+      };
+      right.append(vNode("em", vEur(x.cents)), del);
+      li.append(vNode("time", x.date.slice(8) + "." + m), mid, right); ul.append(li);
+    });
+    block.append(head, ul); box.append(block);
+  });
+}
+$("v-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const raw = $("v-price").value.replace(/[\s€]/g, "").replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) { $("v-msg").textContent = "Montant non valide (exemple : 13900,50)."; return; }
+  const sale = { date: $("v-date").value, brand: $("v-brand").value.trim(), model: $("v-model").value.trim(), cents: Math.round(parseFloat(raw) * 100) };
+  try { await addDoc(collection(db, "sales"), sale); $("v-form").reset(); $("v-msg").textContent = "Vente enregistrée."; }
+  catch (x) { $("v-msg").textContent = "Enregistrement refusé (" + (x.code || "erreur") + ")."; }
+};
+renderSales();
+setInterval(() => { if ($("v-range").dataset.d !== vToday()) { $("v-range").dataset.d = vToday(); renderSales(); } }, 60000);
+
 /* onglets de l'administration */
 let adTab = "pending", adQuery = "";
 function setAdTab(n) {
@@ -2556,7 +2619,6 @@ function setAdTab(n) {
   if (n === "chat" && openChat) { const c = $("ad-chat-list"); c.scrollTop = c.scrollHeight; }
 }
 document.querySelectorAll("#ad-tabs button").forEach((x) => { x.onclick = () => setAdTab(x.dataset.t); });
-document.querySelectorAll("#ventes .v-bars button").forEach((x) => { x.onclick = () => $(x.dataset.m).scrollIntoView({ behavior: "smooth" }); });
 $("ad-tf").addEventListener("change", (e) => { adTierFilter = e.target.value; renderAdmin(); });
 $("ad-search").addEventListener("input", (e) => { adQuery = e.target.value.trim().toLowerCase(); renderAdmin(); });
 
