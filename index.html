@@ -1187,6 +1187,56 @@ html body .dock #w-add[aria-pressed=true]:is(#_,.btn):is(#_,.btn):is(#_,.btn){ba
 @media(prefers-reduced-transparency:reduce){html body .btn.btn,html body #toast,html body dialog#dlg{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media(max-width:380px){html body main .hero h1{font-size:14px;letter-spacing:.2em;white-space:nowrap}}
 </style>
+<style id="salon-css">
+/* ===== verre plus clair ===== */
+:root{--fill:#fafafb;--fill2:#f5f5f7;--field:#fafafb;
+ --v-bg:linear-gradient(145deg,rgba(10,10,10,.022),rgba(255,255,255,.2) 34%,rgba(255,255,255,.4) 66%,rgba(10,10,10,.012));
+ --v-sh:inset 0 0 0 .5px rgba(10,10,10,.045),inset 0 2px 3px -1px #fff,inset 0 -7px 12px -9px rgba(10,10,10,.07),0 10px 26px -12px rgba(10,10,10,.1),0 1px 2px rgba(10,10,10,.025);
+ --v-rim:linear-gradient(160deg,rgba(10,10,10,.09),#fff 30%,rgba(10,10,10,.03) 55%,#fff 72%,rgba(10,10,10,.13))}
+
+/* ===== le salon : la collection sur un blanc sans fin ===== */
+body[data-page=accueil]{overflow:hidden;overscroll-behavior:none}
+body[data-page=accueil] footer,html body main .hero~*{display:none!important}
+body[data-page=accueil] header{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body main .hero{position:relative;display:block;height:100vh;height:100dvh;overflow:hidden;padding:0}
+.salon{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.salon.held{cursor:grabbing}
+.salon a{position:absolute;left:0;top:0;width:var(--iw);height:calc(var(--iw)*1.25);margin:calc(var(--iw)*-.625) 0 0 calc(var(--iw)*-.5);will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.salon.held a{cursor:grabbing}
+.salon img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s;pointer-events:none}.salon img.ok{opacity:1}
+.salon a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+/* le blanc reprend le dessus en haut et en bas */
+.voile{position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.voile.h{top:0;height:calc(var(--top) + 46px);background:linear-gradient(#fff calc(100% - 42px),rgba(255,255,255,0))}
+.voile.b{bottom:0;height:calc(var(--bas) + 54px);background:linear-gradient(rgba(255,255,255,0),#fff 64px)}
+/* en haut : le nom, puis la petite horloge */
+.enseigne{position:absolute;z-index:2;left:0;right:0;top:calc(80px + env(safe-area-inset-top,0px));display:grid;justify-items:center;pointer-events:none}
+html body main .hero .enseigne h1{position:static;margin:0;padding-left:.3em;font-size:clamp(14px,2.2vw,26px);line-height:1.2;letter-spacing:.3em;white-space:nowrap;text-align:center;opacity:1;animation:none}
+html body main .hero .enseigne .dial{width:var(--dial);margin:clamp(16px,2.6svh,26px) 0 0;transform:none;opacity:1}
+.enseigne .dial::before,.enseigne .dial::after{display:none}
+.enseigne .dial .t{stroke:var(--ink);stroke-width:.9}
+.enseigne .hand,.enseigne .hand.s::after{background:var(--ink)}.enseigne #hs{background:#8a8a8a}
+.enseigne .core{background:#fff}
+/* en bas : la pièce regardée */
+.presente{position:absolute;z-index:2;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;padding:0 var(--gut);text-align:center;pointer-events:none}
+.presente .txt{display:grid;gap:3px;justify-items:center}
+.presente .txt.dit>*{animation:parle .6s var(--ease) both}.presente .txt.dit>:nth-child(2){animation-delay:.05s}.presente .txt.dit>:nth-child(3){animation-delay:.1s}
+@keyframes parle{from{opacity:0;transform:translateY(7px)}}
+.presente small{font-size:13px;color:var(--soft)}
+.presente b{font-size:clamp(18px,2vw,23px);font-weight:300;line-height:1.3;max-width:min(90vw,24em);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+.presente em{font-style:normal;font-size:16px}
+.presente nav{display:flex;gap:10px;margin-top:18px;pointer-events:auto}
+html body .presente .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn){width:auto;min-height:48px;margin:0!important;padding:0 26px;font-size:15px;white-space:nowrap}
+/* l'arrivée */
+.arrive .enseigne h1{animation:parle 1.2s var(--ease) .1s both!important}.arrive .enseigne .dial{animation:parle 1.2s var(--ease) .25s both}
+.arrive .presente{animation:parle 1s var(--ease) 1.7s both}
+:root{--dial:92px;--top:calc(214px + env(safe-area-inset-top,0px));--bas:calc(184px + env(safe-area-inset-bottom,0px));--iw:150px}
+@media(min-width:700px){:root{--dial:100px;--top:238px;--iw:180px}}
+@media(max-height:640px){:root{--dial:62px;--top:166px;--iw:112px}.enseigne{top:70px}}
+@media(max-height:480px){:root{--dial:0px;--top:84px;--bas:112px;--iw:96px}html body main .hero .enseigne{top:22px;left:auto;right:auto;margin-left:76px}html body main .hero .enseigne .dial{display:none}body[data-page=accueil] header .brand{opacity:1!important}.presente{bottom:10px}.presente nav{margin-top:8px}html body .presente .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn){min-height:40px}.presente .txt{grid-auto-flow:column;align-items:baseline;gap:12px}}
+@media(max-width:380px){html body main .hero .enseigne h1{font-size:13px;letter-spacing:.22em}html body .presente .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn){padding:0 20px}}
+@media(max-height:480px){html body main .hero .enseigne h1{font-size:12px;letter-spacing:.18em}}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><i></i></div>
@@ -1211,24 +1261,23 @@ html body .dock #w-add[aria-pressed=true]:is(#_,.btn):is(#_,.btn):is(#_,.btn){ba
   <nav><button type="button" id="wl-btn" aria-label="Ma liste de souhaits"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.5h13.6l1 12H4.200z"/><path d="M8.700 8.500V7.300a3.300 3.300 0 0 1 6.600 0v1.200" stroke-linecap="round"/></svg><b id="wl-n" hidden></b></button><a id="acc-badge" href="#compte" aria-label="Espace membre"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.300" r="3.700"/><path d="M4.800 20.200c.7-3.700 3.600-5.700 7.200-5.700s6.500 2 7.200 5.700"/></svg></a></nav>
 </header>
 <div id="menu" aria-label="Navigation">
-  <a href="#envies">Sélection</a><a href="#compte" id="menu-acc">Espace membre</a>
+  <a href="#envies">Sélection</a><a href="#compte" id="menu-acc">Espace membre</a><a href="#contact">Contact</a>
     <small>@OpusWrist · Paris</small>
 </div>
 <main>
   <section class="view" data-view="accueil">
     <div class="hero" id="hero">
-     <div class="gate">
-     <div class="room">
+     <div class="salon" id="salon" aria-label="La collection"></div>
+     <i class="voile h"></i><i class="voile b"></i>
+     <div class="enseigne"><h1>The House of OpusWrist</h1>
       <div class="dial" id="dial">
         <svg viewBox="-100 -100 200 200" id="ticks" aria-hidden="true"></svg>
         <div class="hand" id="hh"></div><div class="hand" id="hm"></div><div class="hand s" id="hs"></div>
         <div class="core"><i class="mark" role="img" aria-label="Logo OpusWrist"></i></div>
       </div>
-      <a class="lk" id="hero-acc" href="#compte">Espace membre</a>
-      <h1>The House of OpusWrist</h1>
-      <button type="button" class="enter" id="enter" aria-label="Entrer"></button>
      </div>
-     </div>
+     <div class="presente"><div class="txt" id="cartel-t" aria-live="polite"></div>
+      <nav><a class="btn" id="cartel-go" href="#envies">Découvrir</a><a class="btn" href="#envies">Tout voir</a></nav></div>
     </div>
     <div class="picks">
       <div class="picks-head sel-head"><h2>La sélection</h2></div>
@@ -2221,6 +2270,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   const ORD = [0, 1, 3, 2, 6, 11, 12, 4, 16, 17, 5, 20, 21, 7, 22, 23, 8, 25, 28, 29, 30, 9, 35, 38, 39, 40, 42, 10, 45, 47, 13, 50, 51, 14, 52, 53, 15, 54, 58, 59, 61, 62, 64, 18, 66, 68, 19, 69, 70, 71, 72, 24, 75, 79, 26, 80, 82, 83, 84, 27, 85, 86, 31, 87, 88, 32, 91, 92, 33, 93, 96, 97, 99, 34, 100, 101, 36, 102, 104, 105, 106, 108, 37, 109, 110, 111, 113, 41, 114, 115, 43, 116, 118, 44, 119, 120, 46, 121, 122, 124, 125, 126, 127, 48, 130, 131, 49, 132, 133, 137, 138, 55, 140, 141, 56, 142, 143, 57, 144, 145, 60, 147, 150, 151, 152, 153, 162, 63, 163, 164, 65, 165, 166, 67, 167, 168, 73, 169, 170, 171, 172, 173, 174, 74, 175, 176, 76, 177, 178, 77, 179, 180, 78, 181, 182, 183, 184, 81, 185, 186, 89, 187, 189, 190, 191, 90, 192, 194, 94, 195, 196, 197, 198, 199, 200, 95, 201, 202, 98, 203, 204, 205, 206, 103, 207, 208, 107, 209, 210, 211, 212, 112, 213, 214, 117, 215, 216, 123, 217, 218, 128, 219, 220, 222, 223, 226, 227, 129, 228, 229, 134, 230, 231, 135, 232, 233, 136, 234, 235, 236, 237, 239, 241, 139, 244, 245, 146, 246, 247, 148, 248, 249, 149, 250, 251, 252, 255, 256, 257, 154, 258, 259, 155, 260, 263, 156, 264, 265, 157, 267, 268, 269, 270, 158, 271, 272, 159, 273, 274, 275, 276, 160, 277, 278, 280, 281, 282, 161, 283, 284, 188, 285, 286, 287, 288, 193, 289, 290, 221, 291, 292, 293, 294, 224, 295, 296, 225, 297, 298, 238, 299, 300, 240, 301, 302, 303, 304, 305, 306, 242, 307, 308, 243, 309, 310, 253, 311, 312, 254, 313, 314, 315, 316, 261, 317, 318, 262, 319, 320, 321, 322, 266, 323, 324, 279, 325, 326, 327, 328, 329]; /* ordre d'affichage : prix et « prix sur demande » répartis */
   const all0 = base.concat(WISH.slice(base.length - 4).map((w) => ({ ...w, r: w.r || 'Réf. sur demande' })));
   const all = ORD.map((i) => ({ ...all0[i], o: i + 1 }));
+  window.owPieces = all.map((w, i) => ({ b: w.b, m: w.m, i: w.i, get p() { return MKT[i + 1]; } }));
   all.forEach((w, n) => {
     const li = el('li', 'pick');
     const b = el('a'); b.href = '#montre-' + (n + 1);
@@ -2235,7 +2285,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   });
   /* accueil : 12 pièces de la sélection, toutes avec une estimation marché (n° de la liste) */
   { const hu = document.querySelector('.picks-grid:not(.wish)'); hu.textContent = ''; const imgs = [];
-    [23, 10, 25, 33, 36, 21, 90, 114, 1, 4, 6, 19].forEach((num, j) => {
+    [].forEach((num, j) => {
       const n = num - 1, w = all[n], li = el('li', 'pick'), a = el('a'); a.href = '#montre-' + num;
       const ph = el('div', 'ph'); ph.appendChild(el('span', 'n', pad(j + 1)));
       const img = el('img'); img.src = w.i; img.alt = w.b + ' ' + w.m; img.loading = 'eager'; img.decoding = 'async'; img.fetchPriority = 'high'; img.width = 400; img.height = 500; ph.appendChild(img); imgs.push(img);
@@ -2250,7 +2300,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   /* page montre : image, descriptif, bouton « en savoir plus » */
   let from = 'envies', y0 = 0, inWatch = false, cur = null;
   const restore = () => { if (!inWatch) return; inWatch = false; const y = y0; setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 0); };
-  document.addEventListener('click', (e) => { const a = e.target.closest('.pick a[href^="#montre-"], a.opening'); if (a && !a.closest('#w-next')) { from = a.closest('.wish') ? 'envies' : 'accueil'; y0 = window.scrollY; } }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest('.pick a[href^="#montre-"], #hero a'); if (a && !a.closest('#w-next')) { from = a.closest('.wish') ? 'envies' : 'accueil'; y0 = window.scrollY; } }, true);
   window.addEventListener('hashchange', () => { if (inWatch && document.body.dataset.page !== 'montre') restore(); });
   $('w-back').onclick = () => { open(from); restore(); };
   $('w-more').onclick = () => { const w = cur; if (!w) return;
@@ -3299,16 +3349,7 @@ onAuthStateChanged(auth, (u) => {
 <script>
 /* l'entrée : le défilement ouvre la porte */
 (function () {
-  /* écran d'accueil simple : l'en-tête devient verre une fois l'horloge passée */
-  const hero = document.getElementById('hero');
-  function paint() {
-    const top = document.body.dataset.page === 'accueil' && scrollY < hero.offsetHeight * .5;
-    document.body.classList.toggle('gated', top); document.body.classList.toggle('glass', !top);
-  }
-  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
-  new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ['data-page'] });
-  document.getElementById('enter').onclick = () => hero.nextElementSibling.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  paint();
+  document.body.classList.add('glass');
 
   /* les photos de la sélection apparaissent en fondu une fois chargées */
   document.querySelectorAll('#wish .ph img').forEach((im) => {
@@ -3325,6 +3366,86 @@ onAuthStateChanged(auth, (u) => {
     see.textContent = show ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
     see.setAttribute('aria-pressed', show);
   };
+})();
+</script>
+<script>
+/* ===== le salon : la collection flotte sur un blanc sans fin, on la déplace du doigt ===== */
+(function () {
+  const P = window.owPieces, hero = document.getElementById('hero'), box = document.getElementById('salon'), txt = document.getElementById('cartel-t'), go = document.getElementById('cartel-go');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, here = () => document.body.dataset.page === 'accueil';
+  const FIRST = [23, 10, 33, 36, 21, 90, 114, 1, 4, 6, 19, 25, 2, 7, 8, 3, 5].map((n) => n - 1).filter((n) => P[n]);
+  const REST = P.map((_, i) => i).filter((i) => !FIRST.includes(i));
+  const mod = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), soft = (k) => k * k * (3 - 2 * k);
+  let W, H, cx, cy, half, iw, CW, RH, raf = 0, last = 0, x = 0, y = 0, vx = 0, vy = 0, aim = null, hold = null, moved = false, idle = 0, t0 = 0, now = null;
+  const cells = new Map(), pos = (c, r) => [(c + (mod(r, 2) ? .5 : 0)) * CW, r * RH];
+  /* les pièces choisies entourent le centre, le reste de la collection s'étend au-delà */
+  const near = new Map();
+  { const l = []; for (let r = -4; r <= 4; r++) for (let c = -4; c <= 4; c++) l.push([c, r, Math.hypot(c + (mod(r, 2) ? .5 : 0), r * 1.2)]);
+    l.sort((a, b) => a[2] - b[2]); FIRST.forEach((n, i) => near.set(l[i][0] + ',' + l[i][1], n)); }
+  const piece = (c, r) => { const k = near.get(c + ',' + r); return k != null ? k : REST[mod(c + r * 37, REST.length)]; };
+  function size() {
+    const px = (n) => { const d = document.createElement('i'); d.style.cssText = 'position:absolute;height:var(' + n + ')'; hero.append(d); const v = d.offsetHeight; d.remove(); return v; };
+    if (!here()) return;
+    W = hero.clientWidth; H = hero.clientHeight; const a = px('--top'), b = px('--bas'); cx = W / 2; half = (H - a - b) / 2; cy = a + half;
+    /* trois rangées tiennent toujours entre l'horloge et la légende */
+    iw = Math.round(clamp(half * .61, 88, 150)); CW = iw * (W > 700 ? 1.25 : 1.08); RH = iw * 1.3; box.style.setProperty('--iw', iw + 'px');
+  }
+  function node(c, r) {
+    const n = piece(c, r), w = P[n], a = document.createElement('a'), im = document.createElement('img');
+    a.href = '#montre-' + (n + 1); a.draggable = false; a.tabIndex = -1; a.setAttribute('aria-label', w.b + ' ' + w.m); a.n = n;
+    im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => im.classList.add('ok'); im.src = w.i; a.append(im); box.append(a); return a;
+  }
+  function draw(t) {
+    const mx = W / 2 + iw * .6, r0 = Math.ceil((y - half * 1.15) / RH), r1 = Math.floor((y + half * 1.15) / RH), keep = new Set();
+    const age = t0 ? (t - t0) / 1000 : 9, reach = Math.min(W, 1100) * .56, tall = half * 1.9;
+    let best = null, bd = 1e9;
+    for (let r = r0; r <= r1; r++) { const off = mod(r, 2) ? .5 : 0;
+      for (let c = Math.floor((x - mx) / CW - off); c <= Math.ceil((x + mx) / CW - off); c++) {
+        const k = c + ',' + r, dx = (c + off) * CW - x, dy = r * RH - y; keep.add(k);
+        let a = cells.get(k); if (!a) cells.set(k, a = node(c, r));
+        const d = Math.hypot(dx / reach, dy / tall), f = soft(clamp(d, 0, 1)), px = Math.hypot(dx, dy); if (px < bd) { bd = px; best = a; best.c = c; best.r = r; }
+        const born = t0 ? soft(clamp((age - .35 - d * .9) / .9, 0, 1)) : 1;
+        a.style.transform = `translate3d(${(cx + dx).toFixed(1)}px,${(cy + dy).toFixed(1)}px,0) scale(${((1 - f * .42) * (.8 + born * .2)).toFixed(3)})`;
+        a.style.opacity = ((1 - f * .72) * born * clamp((half * 1.15 - Math.abs(dy)) / (half * .28), 0, 1)).toFixed(3);
+      } }
+    cells.forEach((a, k) => { if (!keep.has(k)) { a.remove(); cells.delete(k); } });
+    if (best && best !== now) { if (now) now.tabIndex = -1; now = best; now.tabIndex = 0; tell(P[now.n], now.n); }
+  }
+  function tell(w, n) {
+    txt.textContent = ''; [['small', w.b], ['b', w.m.replace(/\u00a0/g, ' ')], ['em', w.p || 'Prix sur demande']].forEach(([t, v]) => { const e = document.createElement(t); e.textContent = v; txt.append(e); });
+    txt.classList.remove('dit'); void txt.offsetWidth; txt.classList.add('dit'); go.setAttribute('href', '#montre-' + (n + 1));
+  }
+  const snap = () => { const r = Math.round(y / RH), o = [r - 1, r, r + 1].map((q) => { const c = Math.round(x / CW - (mod(q, 2) ? .5 : 0)), [a, b] = pos(c, q); return [a, b, Math.hypot(a - x, b - y)]; }).sort((a, b) => a[2] - b[2])[0]; aim = [o[0], o[1]]; };
+  function tick(t) {
+    raf = 0; if (!here()) { last = 0; return; }
+    const dt = Math.min(40, last ? t - last : 16) / 16.7; last = t; let live = false;
+    if (t0 && t - t0 > 2800) { t0 = 0; }
+    if (hold) live = true;
+    else if (aim) { const k = 1 - Math.pow(t0 ? .95 : .87, dt); x += (aim[0] - x) * k; y += (aim[1] - y) * k; if (Math.hypot(aim[0] - x, aim[1] - y) < .3) { x = aim[0]; y = aim[1]; aim = null; } else live = true; }
+    else if (Math.hypot(vx, vy) > .9) { x += vx * dt; y += vy * dt; const f = Math.pow(.945, dt); vx *= f; vy *= f; live = true; if (Math.hypot(vx, vy) <= .9) { vx = vy = 0; snap(); } }
+    draw(t); if (live || t0) ask(); else last = 0;
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  box.addEventListener('pointerdown', (e) => { if (e.button) return; hold = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp }; moved = false; vx = vy = 0; });
+  addEventListener('pointermove', (e) => {
+    if (!hold || e.pointerId !== hold.id) return;
+    if (!moved) { if (Math.hypot(e.clientX - hold.sx, e.clientY - hold.sy) < 7) return; moved = true; aim = null; t0 = 0; box.classList.add('held'); try { box.setPointerCapture(e.pointerId); } catch (x) {} }
+    const dx = hold.x - e.clientX, dy = hold.y - e.clientY, dt = Math.max(1, e.timeStamp - hold.t) / 16.7;
+    x += dx; y += dy; vx = vx * .6 + dx / dt * .4; vy = vy * .6 + dy / dt * .4; hold.x = e.clientX; hold.y = e.clientY; hold.t = e.timeStamp; ask();
+  });
+  const drop = (e) => { if (!hold || e.pointerId !== hold.id) return; const still = e.timeStamp - hold.t > 90; hold = null; box.classList.remove('held'); if (!moved) return; const v = Math.hypot(vx, vy); if (v > 45) { vx *= 45 / v; vy *= 45 / v; } if (still || calm || v < .9) { vx = vy = 0; snap(); } ask(); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  box.addEventListener('dragstart', (e) => e.preventDefault());
+  box.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  box.addEventListener('wheel', (e) => { e.preventDefault(); const m = e.deltaMode ? 24 : 1; aim = null; t0 = 0; vx = vy = 0; x += (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * m; y += (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * m; clearTimeout(idle); idle = setTimeout(() => { snap(); ask(); }, 130); ask(); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !here() || !now || document.querySelector('dialog[open]')) return;
+    e.preventDefault(); t0 = 0; const [a, b] = pos(now.c, now.r); aim = d[0] ? [a + d[0] * CW, b] : [a + (mod(now.r, 2) ? -.5 : .5) * CW, b + d[1] * RH]; ask();
+  });
+  const back = () => { if (!here()) return; const o = CW, q = RH; size(); if (o && (o !== CW)) { x = x / o * CW; y = y / q * RH; if (aim) aim = null; snap(); } ask(); };
+  addEventListener('resize', back); new MutationObserver(back).observe(document.body, { attributes: true, attributeFilter: ['data-page'] });
+  size();
+  if (here()) { if (!calm) { x = -CW * .9; y = RH * .7; aim = [0, 0]; t0 = performance.now(); hero.classList.add('arrive'); } ask(); }
 })();
 </script>
 </body>
