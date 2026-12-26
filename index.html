@@ -1540,6 +1540,13 @@ html body .v-form .pill:not(#_):not(#_a){justify-self:center;margin-top:10px}
 @media(min-width:760px){html body #mb-home #mb-pts:not(#_a){display:grid;grid-template-columns:1fr auto;align-items:center}html body #mb-home #mb-pts:not(#_a)>*{margin:0}html body #mb-home #mb-pts #pts-b:not(#_a):not(#_b){justify-self:center}}
 
 /* la main de la maison */
+html body .page>h2.pt.eclat:not(#_):not(#_a):not(#_b):not(#_c){--t:min(112px,calc((100vw - 2*var(--gut))/6.1));font-size:var(--t);max-width:6.1em;margin:0 auto 30px;letter-spacing:-.062em;line-height:.9;white-space:nowrap;text-align:left}
+.page>h2.pt.eclat span+span{padding-bottom:.25em}
+.picks-grid>.toile{grid-column:1/-1;list-style:none;margin-top:6px;margin-bottom:26px}.picks-grid>.toile[hidden]{display:none}
+.t-envol .scene{height:calc(var(--photo)*2)}.t-envol .scene a{top:calc(var(--photo)*.395);left:25%}
+.t-cyclope .scene{height:calc(var(--photo)*2.84)}.t-cyclope .scene a{top:calc(var(--photo)*.715);left:25%}
+.t-bouquet .scene{height:calc(var(--photo)*2.3)}.t-bouquet .scene a{top:calc(var(--photo)*1.115);left:25%}
+.t-chat .scene{height:calc(var(--photo)*1.8)}.t-chat .scene a{top:calc(var(--photo)*.295);left:25%}
 .trait{position:absolute;display:block;pointer-events:none;z-index:2}
 .bille>.trait{left:50%;top:50%;width:390px;height:350px;margin:-175px 0 0 -195px;z-index:0}
 html body #hero.hero:not(#_a):not(#_b){overflow-x:clip}html body #hero .bille:not(#_){isolation:isolate;margin-top:62px;margin-bottom:34px}.bille>img{z-index:1}html body #hero .bille .dial:not(#_a){z-index:2}
@@ -1682,7 +1689,7 @@ html body img.net:not(#_):not(#_a):not(#_b){mix-blend-mode:normal!important}
   </section>
 
   <section class="page view" data-view="envies" hidden>
-    <h2 class="pt">La sélection OpusWrist</h2>
+    <h2 class="pt eclat"><span>La sélection </span><span>OpusWrist</span></h2>
     <nav class="glisse" aria-label="Montres ou sacs"><a href="#envies" aria-current="page">Montres</a><a href="#sacs">Sacs</a></nav>
     <div class="findbar"><button type="button" id="s-btn" tabindex="-1" aria-label="Rechercher" aria-expanded="false" aria-controls="q-wish"><svg width="20" height="20" viewBox="143 121 346 346" fill="none" stroke="currentColor" stroke-width="43" stroke-linecap="round" aria-hidden="true"><circle cx="273" cy="251" r="106.5"/><path d="M350 328L465 443"/></svg></button><input class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Marque ou référence" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
     <div id="filters" hidden></div>
@@ -1694,7 +1701,7 @@ html body img.net:not(#_):not(#_a):not(#_b){mix-blend-mode:normal!important}
   </section>
 
   <section class="page view" data-view="sacs" hidden>
-    <h2 class="pt">La sélection OpusWrist</h2>
+    <h2 class="pt eclat"><span>La sélection </span><span>OpusWrist</span></h2>
     <nav class="glisse g-sac" aria-label="Montres ou sacs"><a href="#envies">Montres</a><a href="#sacs" aria-current="page">Sacs</a></nav>
     <div class="findbar"><button type="button" id="sac-s-btn" tabindex="-1" aria-label="Rechercher" aria-expanded="false" aria-controls="sac-q-wish"><svg width="20" height="20" viewBox="143 121 346 346" fill="none" stroke="currentColor" stroke-width="43" stroke-linecap="round" aria-hidden="true"><circle cx="273" cy="251" r="106.5"/><path d="M350 328L465 443"/></svg></button><input class="search" id="sac-q-wish" type="search" aria-label="Rechercher dans les sacs" placeholder="Marque ou modèle" autocomplete="off"><button type="button" class="f-btn" id="sac-f-btn" aria-expanded="false">Filtres</button></div>
     <button type="button" id="sac-f-fly" data-off aria-haspopup="dialog">Filtres</button>
@@ -2886,6 +2893,28 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     new ResizeObserver(caler).observe(zone);
     caler(); addEventListener('resize', caler); if (document.fonts) document.fonts.ready.then(caler);
   }
+  /* deux dessins par page, entre les rangées ; ils s'effacent dès qu'on cherche ou qu'on filtre */
+  const dessins = (liste, prefixe, source, defs) => {
+    const ds = defs.map(([nom, titre, ns]) => {
+      const li = el('li', 'toile t-' + nom), sc = el('div', 'scene'), a = el('a', 'objet'), im = el('img'), cv = el('canvas', 'trait'), c = el('p', 'cartel'), t = el('a');
+      im.width = 400; im.height = 500; im.decoding = 'sync'; cv.dataset.trait = nom; cv.setAttribute('aria-hidden', 'true');
+      a.appendChild(im); sc.append(a, cv); c.append(el('b', '', titre), t); li.append(sc, c); li.hidden = true; liste.appendChild(li);
+      return { li, a, im, t, ns };
+    });
+    return (libre, page) => {
+      const vus = [...liste.children].filter((x) => !x.hidden && x.classList.contains('pick'));
+      ds.forEach((d, i) => {
+        const place = i ? 20 : 4; d.li.hidden = !libre || vus.length <= place; if (d.li.hidden) return;
+        const n = d.ns[(page - 1) % d.ns.length] - 1, w = source[n];
+        d.a.href = d.t.href = prefixe + (n + 1); d.t.textContent = w.b + ' ' + w.m; d.im.alt = w.b + ' ' + w.m;
+        if (prefixe === '#sac-') { d.im.className = 'net'; d.im.dataset.sac = n; }
+        if (d.im.getAttribute('src') !== w.i) d.im.src = w.i;
+        if (vus[place].previousElementSibling !== d.li) liste.insertBefore(d.li, vus[place]);
+        if (window.owAvance && prefixe !== '#sac-') { const suite = source[d.ns[page % d.ns.length] - 1]; new Image().src = suite.i; }
+      });
+    };
+  };
+  const dessinM = dessins(ul, '#montre-', all, [['envol', 'L’envol', [82, 101, 53, 50]], ['cyclope', 'Le cyclope', [122, 65, 51, 94]]]);
   const PER = 32, pager = $('pager'); let pg = 1;
   const goPage = (p) => { pg = p; apply(); ul.closest('section').scrollIntoView({ block: 'start' }); };
   const pgBtn = (text, p, label, go) => { const b = el('button', '', text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.onclick = () => go(p); return b; };
@@ -2913,6 +2942,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     const active = selects.filter((s) => s.value !== '').length;
     btn.textContent = fly.textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
     syncPanel(c, active);
+    dessinM(!k.length && !active, pg);
     count.hidden = !active; count.firstChild.textContent = c + (c > 1 ? ' pièces' : ' pièce');
     none.hidden = c > 0;
   };
@@ -2929,6 +2959,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     $('fp-b').appendChild(fs); return list;
   });
   let spg = 1;
+  const dessinS = dessins($('sacs-l'), '#sac-', SACS, [['bouquet', 'Le bouquet', [47, 20, 41]], ['chat', 'Le chat', [44, 12, 55]]]);
   const goSac = (p) => { spg = p; paintSac(); $('sacs-l').closest('section').scrollIntoView({ block: 'start' }); };
   const applySac = () => { spg = 1; paintSac(); };
   const paintSac = () => {
@@ -2939,6 +2970,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     $('sac-f-btn').textContent = $('sac-f-fly').textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
     sChips.forEach((list, i) => list.forEach((b) => b.setAttribute('aria-pressed', sel[i] === b.textContent)));
     if (modeSac) { $('fp-go').textContent = c === SACS.length ? 'Voir les sacs' : c ? 'Voir ' + c + (c > 1 ? ' sacs' : ' sac') : 'Aucun sac'; $('fp-clear').disabled = !active; }
+    dessinS(!k.length && !active, spg);
     const fc = $('sac-f-count'); fc.hidden = !active; fc.firstChild.textContent = c + (c > 1 ? ' pièces' : ' pièce');
     $('sac-wish-none').hidden = c > 0;
   };
@@ -3936,6 +3968,7 @@ onAuthStateChanged(auth, (u) => {
 (function () {
   var L = Math.PI * 2;
   function arc(cx, cy, rx, ry, a, b, n) { var o = []; for (var i = 0; i <= n; i++) { var t = a + (b - a) * i / n; o.push([cx + Math.cos(t) * rx, cy + Math.sin(t) * ry]); } return o; }
+  function fleur(cx, cy, r, n) { var o = []; for (var i = 0; i <= n * 8; i++) { var t = L * i / (n * 8), k = r * (.7 + .34 * Math.cos(n * t)); o.push([cx + Math.cos(t) * k, cy + Math.sin(t) * k]); } return o; }
   /* u : unité (px du dessin) ; o : origine ; t : traits {p points, w épaisseur, d coulures [position 0-1, longueur], a angles vifs} */
   var D = {
     cadran: { vb: [390, 350], t: [
@@ -3976,6 +4009,31 @@ onAuthStateChanged(auth, (u) => {
       { p: [[58, 106], [72, 94], [86, 91], [100, 94], [113, 105]], w: 8 }] },
     cle: { vb: [170, 84], t: [
       { p: arc(38, 40, 24, 24, .1, 6.5, 22), w: 10, d: [[.3, 14]] }, { p: [[62, 40], [104, 38], [152, 41]], w: 10 }, { p: [[128, 42], [128, 62]], w: 9 }, { p: [[149, 42], [149, 66]], w: 9, d: [[.95, 9]] }] },
+    envol: { vb: [2.56, 2.0], o: [1.28, 1.02], t: [
+      { p: [[.36, -.14], [.6, -.52], [.9, -.74], [1.2, -.8], [1.06, -.54], [1.19, -.42], [.98, -.28], [1.08, -.12], [.8, -.02], [.84, .14], [.38, .14]], w: .085, d: [[.62, .16], [.86, .26]] },
+      { p: [[-.36, -.14], [-.62, -.5], [-.92, -.75], [-1.21, -.78], [-1.05, -.55], [-1.2, -.4], [-.97, -.29], [-1.09, -.1], [-.79, -.03], [-.85, .15], [-.38, .14]], w: .085, d: [[.76, .3]] },
+      { p: [[.56, -.2], [.86, -.46]], w: .055 }, { p: [[.56, -.04], [.8, -.18]], w: .055 }, { p: [[-.56, -.2], [-.84, -.47]], w: .055 }, { p: [[-.56, -.04], [-.8, -.19]], w: .055 },
+      { p: arc(0, -.79, .29, .1, -.5, 5.7, 22), w: .07 },
+      { p: [[-.2, .68], [-.22, .84]], w: .065 }, { p: [[0, .7], [.01, .92]], w: .065 }, { p: [[.2, .67], [.23, .82]], w: .065 }] },
+    cyclope: { vb: [2.56, 2.84], o: [1.28, 1.34], t: [
+      { p: [[-1.12, 1.16], [-.9, .88], [-.94, .1], [-.86, -.5], [-.52, -.88], [0, -.98], [.5, -.89], [.85, -.52], [.95, .1], [.9, .86], [1.14, 1.14]], w: .095, d: [[.12, .3], [.84, .22]] },
+      { p: [[-.8, -.62], [-1.02, -.98], [-.92, -1.26], [-.7, -1.02], [-.5, -.88]], w: .085 }, { p: [[.8, -.64], [1.04, -.96], [.96, -1.26], [.72, -1.03], [.5, -.88]], w: .085 },
+      { p: arc(0, 0, .43, .44, -.8, 5.7, 28), w: .08, d: [[.4, .2]] }, { p: [[-.6, -.5], [-.2, -.63], [.24, -.62], [.62, -.46]], w: .1 },
+      { p: [[-.6, .7], [-.3, .84], [.04, .88], [.36, .83], [.64, .66]], w: .08, d: [[.7, .22]] }, { p: [[-.34, .84], [-.32, 1.04], [-.16, 1.05], [-.15, .88]], w: .055, a: 1 }, { p: [[.14, .88], [.17, 1.06], [.32, 1.03], [.34, .84]], w: .055, a: 1 }] },
+    bouquet: { vb: [2.56, 2.3], o: [1.28, 1.74], t: [
+      { p: [[-.24, -.24], [-.46, -.5], [-.76, -.66]], w: .06 }, { p: [[-.1, -.24], [-.24, -.7], [-.38, -.98]], w: .06 }, { p: [[.03, -.24], [.06, -.8], [.12, -1.1]], w: .06 }, { p: [[.14, -.24], [.34, -.62], [.62, -.88]], w: .06 }, { p: [[.25, -.22], [.52, -.4], [.84, -.46]], w: .06 },
+      { p: fleur(-.92, -.76, .2, 5), w: .065, d: [[.35, .2]] }, { p: [[-.93, -.76], [-.91, -.75]], w: .08 },
+      { p: [[-.56, -1.3], [-.55, -1.06], [-.4, -.98], [-.25, -1.06], [-.23, -1.32], [-.33, -1.2], [-.4, -1.36], [-.47, -1.2], [-.56, -1.3]], w: .065, a: 1 },
+      { p: fleur(.14, -1.36, .25, 6), w: .07, d: [[.3, .16]] }, { p: [[.13, -1.36], [.15, -1.35]], w: .09 },
+      { p: arc(0, 0, 1, 1, 0, 14, 60).map(function (q, i) { var r = .03 + i * .0033; return [.78 + q[0] * r, -1.0 + q[1] * r]; }), w: .055, d: [[.95, .18]] },
+      { p: [[.96, -.62], [.95, -.42], [1.05, -.34], [1.17, -.42], [1.18, -.63], [1.1, -.53], [1.06, -.66], [1.02, -.53], [.96, -.62]], w: .055, a: 1 },
+      { p: [[.42, -.36], [.5, -.18], [.72, -.16], [.62, -.32], [.44, -.36]], w: .055 }, { p: [[-.4, -.46], [-.58, -.28], [-.78, -.32], [-.62, -.46], [-.44, -.46]], w: .055 }] },
+    chat: { vb: [2.56, 1.8], o: [1.28, .92], t: [
+      { p: [[-.4, -.16], [-.45, -.68], [-.19, -.36]], w: .085, a: 1 }, { p: [[.4, -.16], [.45, -.7], [.19, -.36]], w: .085, a: 1 },
+      { p: [[-.52, .06], [-.98, -.06]], w: .055 }, { p: [[-.52, .18], [-1.04, .18]], w: .055 }, { p: [[-.52, .3], [-.96, .42]], w: .055, d: [[.9, .14]] },
+      { p: [[.52, .06], [.8, -.02]], w: .055 }, { p: [[.52, .18], [.82, .17]], w: .055 }, { p: [[.52, .3], [.76, .34]], w: .055 },
+      { p: [[.4, .54], [.78, .66], [1.06, .44], [1.02, .04], [.98, -.3], [1.14, -.56]], w: .095, d: [[.3, .16]] },
+      { p: [[-.36, .5], [-.35, .66], [-.2, .7], [-.07, .66], [-.06, .5]], w: .075 }, { p: [[.06, .5], [.07, .66], [.2, .7], [.33, .66], [.34, .5]], w: .075, d: [[.5, .12]] }] },
     seuil: { vb: [180, 200], t: [
       { p: [[60, 64], [50, 25], [74, 43], [90, 12], [107, 42], [131, 23], [120, 65], [90, 59], [58, 65]], w: 8, a: 1, d: [[.03, 11], [.7, 15]] },
       { p: [[52, 140], [88, 134], [130, 137], [96, 142], [66, 147], [112, 148]], w: 6, d: [[.45, 12]] }] },
