@@ -1376,6 +1376,51 @@ html body :is(#w-back,.link,.up,.pill,button.up):not(#_):not(#_a):not(#_b):not(.
 html body [data-view=membre] :is(button,a):not(#_):not(#_a):not(#_b):not(#_c):not(#_d){font-weight:400}
 /* « La sélection » : même voix que la phrase du bas */
 html body [data-view=accueil] .picks-head.sel-head h2:not(#_):not(#_a):not(#_b):not(#_c){font-size:13px;font-weight:400;line-height:1.65;letter-spacing:0;color:var(--soft)}
+/* photos : même taille sur l'accueil, dans la recherche et sous les fiches */
+@media(max-width:699px){
+ html body :is([data-view=accueil] .picks-grid,.wish.picks-grid,#w-next):is(#_,.picks-grid):is(#_,.picks-grid):is(#_,.picks-grid):is(#_,.picks-grid){column-gap:24px;row-gap:72px}
+ html body :is([data-view=accueil] .picks-grid,.wish.picks-grid,#w-next) .pick .ph:not(#_):not(#_a):not(#_b){width:min(152px,100%);margin-left:auto;margin-right:auto}
+}
+@media(min-width:700px) and (max-width:1023px){html body :is([data-view=accueil] .picks-grid,.wish.picks-grid,#w-next) .pick .ph:not(#_):not(#_a):not(#_b){width:min(240px,100%);margin-left:auto;margin-right:auto}}
+
+/* panneau des filtres */
+#filters:not(#_){display:none!important}
+html body dialog#fdlg{position:fixed;width:min(460px,calc(100% - 32px));max-width:none;height:calc(100% - 32px);max-height:none;margin:16px 16px 16px auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 24px 80px rgba(10,10,10,.14)}
+#fdlg .fp{display:flex;flex-direction:column;height:100%}
+#fdlg .fp-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:26px 24px 14px}
+html body #fdlg .fp-h h2:not(#_){margin:0;padding:0;font-size:20px;font-weight:500;line-height:1.2;letter-spacing:-.018em}
+#fdlg .fp-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 24px 20px}
+#fdlg fieldset{border:0;margin:0;padding:0;min-width:0}
+#fdlg fieldset+fieldset{margin-top:28px}
+html body #fdlg legend:not(#_){padding:0;margin:0 0 12px;font-size:13px;font-weight:400;color:var(--soft)}
+#fdlg .fp-o{display:flex;flex-wrap:wrap;gap:8px}
+html body #fdlg .fp-o button:not(#_){min-height:40px;padding:0 16px;border:0;border-radius:99px;background:var(--satin);color:var(--ink);font-size:15px;font-weight:400;letter-spacing:-.008em;cursor:pointer;transition:background .2s,color .2s}
+html body #fdlg .fp-o button[aria-pressed=true]:not(#_){background:var(--ink);color:#fff}
+#fdlg .fp-f{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px calc(20px + env(safe-area-inset-bottom,0px))}
+html body #fdlg #fp-clear:not(#_){border:0;background:none;padding:12px 0;font-size:15px;font-weight:400;color:var(--soft);cursor:pointer}
+html body #fdlg #fp-clear:not(#_):disabled{opacity:.45;cursor:default}
+html body #fdlg #fp-go:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){margin:0!important;min-width:180px;font-variant-numeric:tabular-nums}
+#fdlg :focus-visible,#f-fly:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:699px){
+ html body dialog#fdlg{width:100%;height:auto;max-height:88dvh;margin:auto 0 0;border-radius:28px 28px 0 0}
+ #fdlg .fp{height:auto;max-height:88dvh}
+ #fdlg .fp::before{content:"";flex:none;width:36px;height:4px;margin:8px auto -12px;border-radius:9px;background:#dcdce0}
+ #fdlg[open]{animation:fp .38s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes fp{from{transform:translateY(100%)}}
+/* rappel des filtres, en bas, dès que la barre du haut n'est plus visible */
+html body #f-fly:not(#_){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:20;transform:translateX(-50%);min-height:46px;padding:0 26px;border:0;border-radius:99px;background:rgba(240,240,243,.72);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),0 6px 22px -8px rgba(17,17,19,.22);color:var(--ink);font-size:15px;font-weight:400;letter-spacing:-.008em;cursor:pointer;transition:opacity .25s,visibility .25s}
+html body #f-fly[data-off]:not(#_){opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#fdlg[open]{animation:none}html body #f-fly:not(#_){transition:none}}
+html body #fdlg #fp-clear:not(#_){white-space:nowrap}
+@media(max-width:360px){html body #fdlg #fp-go:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f){min-width:0;padding-left:20px;padding-right:20px}}
+html body .f-count:not(#_):not([hidden]){margin-top:0;margin-bottom:24px;font-size:13px}
+html body .f-count #f-reset:not(#_):not(#_a):not(#_b):not(#_c):not(#_d){margin:0;padding-left:0;padding-right:0;font-size:13px}
+/* « + » et coche : même dessin, même place, sans rond ; seul le signe change */
+html body .pick .add:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):is([aria-pressed],.add){background:none!important;border:0;box-shadow:none;font-size:0!important;color:var(--soft);transform:none;transition:color .2s}
+html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){color:var(--ink)}
+html body .pick .add:not(#_):not(#_a):not(#_b):not(#_c)::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;margin-top:-7px;background:currentColor;--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1.5v11M1.5 7h11'/%3E%3C/svg%3E");-webkit-mask:var(--s) center/14px no-repeat;mask:var(--s) center/14px no-repeat}
+html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::after{--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 7.6l3.6 3.6 7.4-8'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -1442,6 +1487,7 @@ html body [data-view=accueil] .picks-head.sel-head h2:not(#_):not(#_a):not(#_b):
     <h2 class="pt">Trouver une montre</h2>
     <div class="findbar"><button type="button" id="s-btn" tabindex="-1" aria-label="Rechercher" aria-expanded="false" aria-controls="q-wish"><svg width="20" height="20" viewBox="143 121 346 346" fill="none" stroke="currentColor" stroke-width="43" stroke-linecap="round" aria-hidden="true"><circle cx="273" cy="251" r="106.5"/><path d="M350 328L465 443"/></svg></button><input class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Marque ou référence" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
     <div id="filters" hidden></div>
+    <button type="button" id="f-fly" data-off aria-haspopup="dialog">Filtres</button>
     <p class="f-count" id="f-count" role="status" hidden><span></span><button type="button" class="link up" id="f-reset">Effacer</button></p>
     <p class="lead" id="wish-none" hidden>Aucune pièce ne correspond à cette recherche.</p>
     <ul class="picks-grid wish" id="wish"></ul>
@@ -1658,6 +1704,13 @@ html body [data-view=accueil] .picks-head.sel-head h2:not(#_):not(#_a):not(#_b):
   </section>
   <footer><span class="ft-l"><span>© OpusWrist</span><a href="#contact">Contact</a></span><span>Indépendant des marques citées</span></footer>
 </main>
+<dialog id="fdlg" aria-labelledby="fp-title">
+  <div class="fp">
+    <div class="fp-h"><h2 id="fp-title">Filtres</h2><button type="button" class="x" id="fp-x" aria-label="Fermer"></button></div>
+    <div class="fp-b" id="fp-b"></div>
+    <div class="fp-f"><button type="button" id="fp-clear">Tout effacer</button><button type="button" class="btn" id="fp-go"></button></div>
+  </div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="panel">
     <div class="panel-head"><h2 id="dlg-title">Ma liste de souhaits</h2><button type="button" class="x" id="close" aria-label="Fermer"></button></div>
@@ -2268,7 +2321,7 @@ function toast(t, label, fn) {
   n.textContent = ''; n.append(el('span', '', t));
   if (label) { const b = el('button', '', label); b.type = 'button'; b.onclick = () => { n.hidden = true; fn(); }; n.append(b); }
   n.hidden = true; void n.offsetWidth; n.hidden = false;
-  clearTimeout(timer); timer = setTimeout(() => { n.hidden = true; }, label ? 4000 : 2400);
+  clearTimeout(timer); timer = setTimeout(() => { n.hidden = true; }, label ? 2200 : 1800);
 }
 function copy(text, done) { const fail = () => toast('Sélectionnez le texte pour le copier.'); try { navigator.clipboard.writeText(text).then(() => toast(done), fail); } catch (e) { fail(); } }
 function match(list, query) { const words = query.split(/\s+/).map(norm).filter(Boolean), whole = norm(query); return list.filter((w) => !whole || w.hay.includes(whole) || words.every((x) => w.hay.includes(x))); }
@@ -2518,6 +2571,18 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     opts.forEach(([t], i) => s.append(new Option(t, i)));
     label.appendChild(s); panel.appendChild(label); return s;
   });
+  /* panneau : chaque option est un bouton, relié au filtre correspondant */
+  const fly = $('f-fly'), fd = $('fdlg'); let touched = false;
+  const chips = FILTERS.map(([title, opts], i) => {
+    const fs = el('fieldset'), box = el('div', 'fp-o'); fs.append(el('legend', '', title), box);
+    const list = opts.map(([t], j) => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => { selects[i].value = selects[i].value === String(j) ? '' : String(j); touched = true; refilter(); }; box.appendChild(b); return b; });
+    $('fp-b').appendChild(fs); return list;
+  });
+  const syncPanel = (c, active) => {
+    chips.forEach((list, i) => list.forEach((b, j) => b.setAttribute('aria-pressed', selects[i].value === String(j))));
+    $('fp-go').textContent = c ? 'Voir ' + c + (c > 1 ? ' montres' : ' montre') : 'Aucune montre';
+    $('fp-clear').disabled = !active;
+  };
   const PER = 32, pager = $('pager'); let pg = 1;
   const goPage = (p) => { pg = p; apply(); ul.closest('section').scrollIntoView({ block: 'start' }); };
   const pgBtn = (text, p, label) => { const b = el('button', '', text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.onclick = () => goPage(p); return b; };
@@ -2543,14 +2608,26 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     drawPager(Math.ceil(c / PER));
     selects.forEach((s) => s.parentNode.classList.toggle('on', s.value !== ''));
     const active = selects.filter((s) => s.value !== '').length;
-    btn.textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
+    btn.textContent = fly.textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
+    syncPanel(c, active);
     count.hidden = !active; count.firstChild.textContent = c + (c > 1 ? ' pièces' : ' pièce');
     none.hidden = c > 0;
   };
   const refilter = () => { pg = 1; apply(); };
   q.addEventListener('input', refilter);
   selects.forEach((s) => s.addEventListener('change', refilter));
-  btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); };
+  const openPanel = () => { touched = false; fd.showModal(); $('fp-b').scrollTop = 0; };
+  btn.onclick = fly.onclick = openPanel;
+  $('fp-x').onclick = $('fp-go').onclick = () => fd.close();
+  $('fp-clear').onclick = () => { selects.forEach((s) => { s.value = ''; }); touched = true; refilter(); };
+  fd.addEventListener('click', (e) => { if (e.target === fd) fd.close(); });
+  fd.addEventListener('close', () => { if (touched) window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { if (fd.open) { touched = false; fd.close(); } });
+  if ('IntersectionObserver' in window) {
+    let bar = true, end = false; const set = () => fly.toggleAttribute('data-off', bar || end);
+    new IntersectionObserver(([e]) => { bar = e.isIntersecting || e.boundingClientRect.top > 0; set(); }, { rootMargin: '-70px 0px 0px 0px' }).observe(btn);
+    new IntersectionObserver(([e]) => { end = e.isIntersecting; set(); }).observe(document.querySelector('footer'));
+  }
   $('f-reset').onclick = () => { selects.forEach((s) => { s.value = ''; }); refilter(); };
   apply();
 })();
