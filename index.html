@@ -1640,13 +1640,18 @@ html body .mb-tabs button[aria-selected=true]:not(#_):not(#_a):not(#_b):not(#_c)
 /* sacs détourés : le mot reste derrière */
 html body img.net:not(#_):not(#_a):not(#_b){mix-blend-mode:normal!important}
 </style>
+<style>
+html,body{background:#fff}
+#splash{position:fixed;inset:0;z-index:2147483647;background:#fff;box-shadow:0 0 0 100vmax #fff;display:grid;place-items:center;touch-action:none}
+#splash i{display:block;width:72px;aspect-ratio:640/633;background:#0a0a0a;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+#splash b{transition:opacity .25s}#splash.part b{opacity:0}#splash.off{display:none}
+html:not(.pret) body>:not(#splash){visibility:hidden!important;opacity:0!important;transition:none!important}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><b class="couronne"><i></i></b></div>
 <style>
-#splash{position:fixed;inset:0;z-index:2147483647;background:#fff;display:grid;place-items:center;touch-action:none;transition:opacity .4s,visibility .4s}
-#splash i{display:block;width:72px;aspect-ratio:640/633;background:#0a0a0a;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
-#splash.off{opacity:0;visibility:hidden}
+
 
 /* tableau de bord et espace membre */
 html body .ad-panel.labo:not(#_):not([hidden]){width:100%;max-width:1040px;margin:0 auto;font-variant-numeric:tabular-nums;text-align:left}
@@ -1735,7 +1740,7 @@ html body .watch #w-fin:not(#_){position:static;order:4;align-self:center;displa
 <script>
 (function () {
   var sp = document.getElementById('splash');
-  function off() { sp.classList.add('off'); }
+  function off() { sp.classList.add('part'); setTimeout(function () { document.documentElement.classList.add('pret'); sp.classList.add('off'); }, 260); }
   var parti = false;
   function ouvre() { if (parti) return; parti = true; requestAnimationFrame(function () { requestAnimationFrame(function () { off(); setTimeout(function () { if (window.owSuite) owSuite(); }, 500); }); }); }
   /* le site s'ouvre quand tout est là : écriture, dessins et toutes les photos de la page demandée */
@@ -1818,7 +1823,7 @@ html body .watch #w-fin:not(#_){position:static;order:4;align-self:center;displa
   <section class="page view" data-view="montre" hidden>
     <button class="back up" type="button" id="w-back">← Sélection</button>
     <article class="watch">
-      <div class="w-img"><div id="w-bg" aria-hidden="true"></div><canvas class="trait" id="w-geste" aria-hidden="true"></canvas><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
+      <div class="w-img"><canvas class="trait" id="w-geste" aria-hidden="true"></canvas><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
       <div class="w-head">
         <span class="eyebrow" id="w-brand"></span>
         <h2 id="w-model"></h2>
@@ -2923,7 +2928,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     $('w-back').textContent = '← ' + (from === 'accueil' ? 'Accueil' : from === 'sacs' ? 'Sacs' : 'Sélection');
     const img = $('w-img'); img.classList.toggle('net', sac); if (sac) img.dataset.sac = i0; else delete img.dataset.sac; img.dataset.src = w.i; img.src = w.i; if (!sac) sharpen(img, w.i); img.alt = w.b + ' ' + w.m;
     { const g = $('w-geste'), t = 'p_' + ((i0 * 5 + (sac ? 2 : 0)) % 6 + 1); if (g.dataset.trait !== t) { g.dataset.trait = t; g.fait = 0; if (window.owPeint) window.owPeint(g); } }
-    $('w-brand').textContent = w.b; marque(w.b); $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
+    $('w-brand').textContent = w.b; $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
     const box = $('w-dl'); box.textContent = '';
     const [det, mat, fon] = FICHES[k] || [[], [], ''];
     const table = (title, rows) => { if (!rows.length) return; if (title) box.appendChild(el('h3', '', title)); const dl = el('dl'); rows.forEach(([a, v]) => { const row = el('div'); row.append(el('dt', '', a), el('dd', '', v)); dl.appendChild(row); }); box.appendChild(dl); };
