@@ -1726,6 +1726,11 @@ html body .feed li.p-plus:not(#_):not(#_a){padding:0;background:none;text-align:
 html body #mb-choix-z .p-choix>.pill:not(#_):not(#_a):not(#_b){display:flex;width:max-content;margin:28px auto 0}
 html body #v-form label:not(#_):not(#_a),html body #v-form label span:not(#_):not(#_a){text-align:left;justify-items:stretch}
 .l-hero p,.l-obj p{text-wrap:balance}
+
+/* une touche de peinture sur chaque fiche */
+html body [data-view=montre]:not(#_){overflow-x:clip}
+#w-geste{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--photo)*2.5);height:calc(var(--photo)*1.7);margin:calc(var(--photo)*-.82) 0 0 calc(var(--photo)*-1.25);pointer-events:none}
+html body .watch #w-fin:not(#_){position:static;order:4;align-self:center;display:block;width:150px;height:18px;margin:72px auto 0;pointer-events:none}
 </style>
 <script>
 (function () {
@@ -1813,7 +1818,7 @@ html body #v-form label:not(#_):not(#_a),html body #v-form label span:not(#_):no
   <section class="page view" data-view="montre" hidden>
     <button class="back up" type="button" id="w-back">← Sélection</button>
     <article class="watch">
-      <div class="w-img"><div id="w-bg" aria-hidden="true"></div><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
+      <div class="w-img"><div id="w-bg" aria-hidden="true"></div><canvas class="trait" id="w-geste" aria-hidden="true"></canvas><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
       <div class="w-head">
         <span class="eyebrow" id="w-brand"></span>
         <h2 id="w-model"></h2>
@@ -1822,6 +1827,7 @@ html body #v-form label:not(#_):not(#_a),html body #v-form label span:not(#_):no
       </div>
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
       <div class="dock"><div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div><svg class="pont" viewBox="0 0 30 46" aria-hidden="true"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop stop-color="#fafafb"/><stop offset=".55" stop-color="#f3f3f6"/><stop offset="1" stop-color="#fdfdfe"/></linearGradient></defs><path d="M9.62 12.81A6 6 0 0 0 20.38 12.81V33.19A6 6 0 0 0 9.62 33.19Z"/></svg><div class="center"><button class="btn" type="button" id="w-add" aria-pressed="false">+</button></div></div>
+      <canvas class="trait" id="w-fin" data-trait="p_fin" aria-hidden="true"></canvas>
       <ul class="picks-grid" id="w-next" aria-label="Montres suivantes"></ul>
     </article>
   </section>
@@ -1961,7 +1967,6 @@ html body #v-form label:not(#_):not(#_a),html body #v-form label span:not(#_):no
           <div class="l-hero">
             <p id="l-titre"></p><p class="l-ca" id="v-ca">…</p><p id="l-delta" hidden></p>
             <p class="l-sim" id="v-sim" hidden>Exemple, en attendant votre première vente</p>
-            <button type="button" class="btn" id="l-add">Ajouter une vente</button>
           </div>
           <div class="l-per" id="l-per" role="group" aria-label="Période"><button type="button" data-k="mois">Ce mois</button><button type="button" data-k="annee">Cette année</button><button type="button" data-k="tout">Tout</button></div>
         </div>
@@ -2917,6 +2922,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
       paintWish(); }
     $('w-back').textContent = '← ' + (from === 'accueil' ? 'Accueil' : from === 'sacs' ? 'Sacs' : 'Sélection');
     const img = $('w-img'); img.classList.toggle('net', sac); if (sac) img.dataset.sac = i0; else delete img.dataset.sac; img.dataset.src = w.i; img.src = w.i; if (!sac) sharpen(img, w.i); img.alt = w.b + ' ' + w.m;
+    { const g = $('w-geste'), t = 'p_' + ((i0 * 5 + (sac ? 2 : 0)) % 6 + 1); if (g.dataset.trait !== t) { g.dataset.trait = t; g.fait = 0; if (window.owPeint) window.owPeint(g); } }
     $('w-brand').textContent = w.b; marque(w.b); $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
     const box = $('w-dl'); box.textContent = '';
     const [det, mat, fon] = FICHES[k] || [[], [], ''];
@@ -3866,7 +3872,7 @@ function vJournal(L, demo) {
       if (p) { const g = mk("img"); g.src = p.i; g.alt = ""; g.loading = "lazy"; im.appendChild(g); } else im.textContent = (x.brand || "").charAt(0);
       mid.append(mk("b", "", x.model), mk("small", "", [x.brand, +x.date.slice(8) + " " + vMois(m).split(" ")[0], x.client].filter(Boolean).join(", ")));
       dr.append(mk("b", "", vEur(x.cents))); if (x.paid === false) dr.append(mk("small", "l-du", "À encaisser")); else if (x.cost > 0) dr.append(mk("small", "", (x.cents >= x.cost ? "+" : "−") + vRond(Math.abs(x.cents - x.cost))));
-      b.append(im, mid, dr); b.onclick = () => (demo ? say("Exemple : ajoutez votre première vente pour commencer") : vOuvre(x)); li.appendChild(b); ul.appendChild(li);
+      b.append(im, mid, dr); b.onclick = () => (demo ? say("Exemple : enregistrez une vente depuis la fiche d’un client") : vOuvre(x)); li.appendChild(b); ul.appendChild(li);
     });
     det.append(sum, ul); box.appendChild(det);
   });
@@ -3889,7 +3895,6 @@ function vOuvre(x, client) {
   if (client) $("v-client").value = client;
   vPrevoit(); $("vdlg").showModal(); $("vdlg").scrollTop = 0; if (!x) $("v-model").focus();
 }
-$("l-add").onclick = () => vOuvre();
 $("v-x").onclick = () => $("vdlg").close();
 $("vdlg").addEventListener("click", (e) => { if (e.target === $("vdlg")) $("vdlg").close(); });
 $("v-model").addEventListener("input", () => { const p = pieces().find((q) => q.m === $("v-model").value); if (p) { $("v-brand").value = p.b; if (!$("v-price").value) $("v-price").value = p.prix || ""; } vPrevoit(); });
@@ -4279,9 +4284,9 @@ onAuthStateChanged(auth, (u) => {
     var g = cv.getContext('2d'), ex = W * dpr / def.vb[0], ey = def.fit ? H * dpr / def.vb[1] : ex, o = def.o || [0, 0], m = Math.min(ex, ey), graine = 7; cv.dataset.trait.split('').forEach(function (c) { graine = graine * 31 + c.charCodeAt(0) | 0; }); var h = alea(graine);
     function place(q) { return [(q[0] + o[0]) * ex, (q[1] + o[1]) * ey]; }
     function pose(l, r, t, blanc) { /* la pression varie le long du geste */
-      var bs = buse(r, h, blanc), st = [], reste = 0, i, e = Math.max(.7, r * .22), ph = h() * 9;
+      var bs = buse(r, h, blanc), st = [], reste = 0, i, e = Math.max(.7, r * (def.brut ? .3 : .22)), ph = h() * 9;
       for (i = 1; i < l.length; i++) { var dx = l[i][0] - l[i - 1][0], dy = l[i][1] - l[i - 1][1], s = Math.hypot(dx, dy); for (; reste < s; reste += e) st.push([l[i - 1][0] + dx * reste / s, l[i - 1][1] + dy * reste / s, dx / s, dy / s]); reste -= s; }
-      st.forEach(function (q, n) { var f = n / Math.max(1, st.length - 1), k = force(t.v, f) * (1 + .09 * Math.sin(n * e / r * .5 + ph) + (h() - .5) * .1), c = bs[h() * 5 | 0], z = c.width * k; q[4] = r * k; g.drawImage(c, q[0] - z / 2, q[1] - z / 2, z, z); });
+      st.forEach(function (q, n) { var f = n / Math.max(1, st.length - 1), k = def.brut ? .93 + h() * .12 : force(t.v, f) * (1 + .09 * Math.sin(n * e / r * .5 + ph) + (h() - .5) * .1), c = bs[h() * 5 | 0], z = c.width * k; q[4] = r * k; g.drawImage(c, q[0] - z / 2, q[1] - z / 2, z, z); });
       /* poils secs du pinceau */
       for (i = 0; i < (t.s || 0) && r > 3; i++) { var a = (.25 + h() * .55) * st.length | 0, z = Math.min(st.length, a + (.12 + h() * .3) * st.length | 0), off = (h() - .5) * 1.5; g.strokeStyle = 'rgba(255,255,255,' + (.55 + h() * .45) + ')'; g.lineWidth = Math.max(.6, r * (.03 + h() * .06)); g.beginPath(); for (var n = a; n < z; n += 2) { var q = st[n], x = q[0] - q[3] * q[4] * off, y = q[1] + q[2] * q[4] * off; n === a ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
       return st;
@@ -4381,13 +4386,16 @@ onAuthStateChanged(auth, (u) => {
         S([[.54, 1.26], [.4, 1.54], [.18, 1.7], [0, 1.73]], .06, { v: [.4, 1.1, 1, .8], s: 2 }), S([[.17, 1.7], [.18, 1.94], [.5, 2.1]], .08, { v: [.8, 1, .3], s: 2 })]),
       [S([[.05, 1.0], [.09, 1.22], [-.04, 1.25]], .035, { v: [.3, 1, .8] }), M([[-.21, 1.43], [-.07, 1.36], [0, 1.385], [.08, 1.355], [.22, 1.42], [.09, 1.53], [-.08, 1.535]], { w: .02, n: 5, d: [[.8, .24]] }), b([[-.16, 1.44], [0, 1.455], [.17, 1.43]], .018)]) },
     /* accueil, repris au même pinceau */
-    regard: { vb: [2.56, 3.02], o: [1.28, 1.51], t: [].concat(
-      [M([[-.82, -.74], [-1.0, -1.26], [-.48, -.99], [-.03, -1.42], [.44, -.99], [.98, -1.28], [.8, -.72], [0, -.82]], { a: 1, w: .06, n: 40, d: [[.02, .1]] }), b([[-.74, -.88], [0, -.96], [.72, -.88]], .026, { v: [.4, 1.2, .4] }), b([[-.86, -1.12], [-.72, -.98]], .02), b([[-.04, -1.28], [-.02, -1.04]], .024), b([[.86, -1.14], [.7, -.98]], .02),
-        S(arc(-.5, .0, .4, .41, -.6, 5.75, 26), .085, { v: [.5, 1.2, .9, 1.15, .6], s: 6, d: [[.36, .24]] }), S(arc(.5, .0, .41, .4, 3.7, -2.6, 26), .085, { v: [.5, 1.1, 1.2, .9, .6], s: 6, d: [[.33, .16], [.42, .3]] }),
-        S([[-1.1, -.64], [-.62, -.56], [-.09, -.18]], .15, { v: [.3, 1.2, .8], s: 6 }), S([[1.12, -.68], [.6, -.55], [.1, -.19]], .15, { v: [.3, 1.2, .8], s: 6 }), S([[-.13, .42], [-.07, .53], [.08, .54], [.14, .41]], .08, { v: [.5, 1.2, 1, .5] }),
-        M([[-.78, .9], [-.42, .74], [0, .7], [.42, .73], [.8, .93], [.6, 1.2], [.2, 1.27], [-.24, 1.27], [-.6, 1.17]], { w: .06, n: 24, d: [[.52, .2], [.6, .1], [.46, .13]] })],
-      dents(-.6, .62, function (x) { return .79 + x * x * .22; }, .2, 7), dents(-.5, .52, function (x) { return 1.2 - x * x * .3; }, -.14, 6),
-      volee(0, .28, 1.04, 1.15, -.24, .3, 3, .075, 2), volee(0, .28, 1.04, 1.15, 2.84, 3.38, 3, .075)) },
+    regard: { brut: 1, vb: [2.56, 3.02], o: [1.28, 1.51], t: [
+      { p: [[-.82, -.76], [-1.0, -1.24], [-.48, -.98], [-.03, -1.42], [.44, -.98], [.98, -1.27], [.8, -.74]], w: .085, a: 1, d: [[.02, .1]] },
+      { p: arc(-.5, .0, .4, .41, -.6, 5.75, 26), w: .078, d: [[.36, .24]] },
+      { p: arc(.5, .0, .41, .4, 3.7, -2.6, 26), w: .078, d: [[.33, .16], [.42, .3]] },
+      { p: [[-1.06, -.62], [-.62, -.55], [-.09, -.2]], w: .1 }, { p: [[1.08, -.66], [.6, -.54], [.1, -.21]], w: .1 },
+      { p: [[-.13, .42], [-.07, .53], [.08, .54], [.14, .41]], w: .07 },
+      { p: [[-.78, .9], [-.42, .74], [0, .7], [.42, .73], [.8, .93], [.6, 1.2], [.2, 1.27], [-.24, 1.27], [-.6, 1.17], [-.78, .9]], w: .085, d: [[.62, .2], [.7, .1], [.55, .13]] },
+      { p: [[-.55, .82], [-.44, 1.08], [-.3, .78], [-.17, 1.1], [-.01, .75], [.15, 1.1], [.29, .77], [.44, 1.08], [.56, .82]], w: .05, a: 1 },
+      { p: [[-1.08, .1], [-1.2, .06]], w: .08 }, { p: [[-1.08, .3], [-1.19, .33]], w: .08 }, { p: [[-1.03, .5], [-1.13, .59]], w: .08 },
+      { p: [[1.09, .08], [1.2, .04]], w: .08 }, { p: [[1.08, .28], [1.19, .31]], w: .08 }, { p: [[1.03, .48], [1.13, .57]], w: .08, d: [[.5, .16]] }] },
     allure: { vb: [2.56, 2.78], o: [1.28, 1.2], t: [
       M([[-.25, -.6], [-.3, -1.05], [-.06, -1.0], [.22, -1.09], [.26, -.64]], { a: 1, w: .05, n: 18 }), b([[-.26, -.74], [.0, -.75], [.25, -.79]], .032), b([[-.14, -.96], [-.12, -.82]], .018), S([[-.56, -.5], [-.1, -.6], [.54, -.66]], .12, { v: [.3, 1.2, .4], s: 5, d: [[.84, .14]] }),
       S([[-.43, .02], [-.78, .12], [-.8, .34], [-.45, .34]], .1, { v: [.7, 1.2, 1, .6], s: 4 }), S([[.43, .02], [.74, .02], [.92, -.36]], .1, { v: [.7, 1.2, .8], s: 4 }), S([[.92, -.34], [.8, -.55]], .065, { v: [1.2, .4] }), S([[.92, -.36], [.95, -.62]], .065, { v: [1.2, .4] }), S([[.92, -.36], [1.1, -.54]], .065, { v: [1.2, .4] }), S([[.9, -.3], [1.08, -.32]], .06, { v: [1.2, .4] }),
@@ -4421,6 +4429,16 @@ onAuthStateChanged(auth, (u) => {
     g_7: { vb: [200, 72], t: [S([[8, 24], [90, 20], [176, 26], [186, 34], [130, 40], [50, 44], [110, 50], [160, 54]], 12, { v: [.5, 1.1, 1.2, .9, 1.1, 1, .8, .2], s: 34, d: [[.7, 14]] })] }
   };
   for (var n in N) D[n] = N[n];
+  /* un geste léger autour de la photo de chaque fiche ; unité : la largeur de la photo */
+  var G = { vb: [2.5, 1.7], o: [1.25, .82] };
+  [[S([[-.74, .705], [-.3, .68], [.2, .695], [.78, .67]], .06, { v: [.5, 1.2, 1.05, .4], s: 7, d: [[.86, .07]] })],
+   [S(arc(0, 0, .86, .74, -.5, 1.75, 24), .055, { v: [.2, 1.1, 1.25, .8, .2], s: 8, d: [[.3, .1]] })],
+   [S([[-.62, .695], [-.1, .665], [.6, .67]], .055, { v: [.5, 1.2, .6], s: 6 }), S([[.5, .725], [.1, .72], [-.34, .735]], .03, { v: [.5, 1, .4], s: 2 })],
+   [S(arc(0, 0, .88, .74, 2.2, 4.3, 24), .055, { v: [.2, 1, 1.25, .9, .2], s: 8, d: [[.2, .12]] })],
+   [S([[-.86, .28], [-.84, .66], [-.44, .74]], .055, { v: [.25, 1.25, .25], s: 6 }), S([[.86, -.3], [.85, -.66], [.44, -.74]], .055, { v: [.25, 1.25, .25], s: 6, d: [[.05, .1]] })],
+   [S([[-.56, .695], [.1, .68], [.7, .695]], .055, { v: [.45, 1.2, .45], s: 6 })].concat(volee(0, 0, .82, .97, -.78, -.42, 3, .05))
+  ].forEach(function (t, i) { D['p_' + (i + 1)] = { vb: G.vb, o: G.o, t: t }; });
+  D.p_fin = { vb: [2.5, .3], o: [1.25, .12], t: [S([[-1, .02], [-.3, -.02], [.4, .01], [1.05, -.03]], .07, { v: [.25, 1.2, .9, .2], s: 5, d: [[.66, .12]] })] };
   /* tout est peint d'un coup, avant l'ouverture ; une page cachée est peinte à l'instant où elle s'ouvre, avant d'être vue */
   var tm, ro = new ResizeObserver(function (l) {
     var tard = l.filter(function (e) { var c = e.target; if (!c.clientWidth) return false; if (!c.fait) { peindre(c); return false; } return c.fait !== c.clientWidth; });
