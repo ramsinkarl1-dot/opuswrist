@@ -815,7 +815,7 @@ html body #req input::placeholder,html body #req textarea::placeholder{font-size
 </style>
 <style id="maison-css">
 /* ===== l'entrée : une salle noire, le cadran, puis l'ouverture ===== */
-#splash.dark{background:#0a0a0a}#splash.dark i{background:#fff}
+
 html body main .hero{display:block;place-items:normal;height:220vh;height:220lvh;padding:0;background:var(--ink);color:#fff;overflow:visible;--p:0}
 .gate{width:100%;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ink)}
 .room{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(36px,6svh,64px);padding:72px var(--gut) 40px}
@@ -1433,7 +1433,6 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
 <script>
 (function () {
   var sp = document.getElementById('splash');
-  if (!location.hash || location.hash === '#accueil') sp.classList.add('dark');
   function off() { sp.classList.add('off'); }
   window.addEventListener('load', off);
   setTimeout(off, 6000);
