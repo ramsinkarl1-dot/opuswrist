@@ -1735,7 +1735,6 @@ html body #v-form label:not(#_):not(#_a),html body #v-form label span:not(#_):no
 /* une touche de peinture sur chaque fiche */
 html body [data-view=montre]:not(#_){overflow-x:clip}
 #w-geste{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--photo)*2.5);height:calc(var(--photo)*1.7);margin:calc(var(--photo)*-.82) 0 0 calc(var(--photo)*-1.25);pointer-events:none}
-html body .watch #w-fin:not(#_){position:static;order:4;align-self:center;display:block;width:150px;height:18px;margin:72px auto 0;pointer-events:none}
 </style>
 <script>
 (function () {
@@ -1832,7 +1831,6 @@ html body .watch #w-fin:not(#_){position:static;order:4;align-self:center;displa
       </div>
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
       <div class="dock"><div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div><svg class="pont" viewBox="0 0 30 46" aria-hidden="true"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop stop-color="#fafafb"/><stop offset=".55" stop-color="#f3f3f6"/><stop offset="1" stop-color="#fdfdfe"/></linearGradient></defs><path d="M9.62 12.81A6 6 0 0 0 20.38 12.81V33.19A6 6 0 0 0 9.62 33.19Z"/></svg><div class="center"><button class="btn" type="button" id="w-add" aria-pressed="false">+</button></div></div>
-      <canvas class="trait" id="w-fin" data-trait="p_fin" aria-hidden="true"></canvas>
       <ul class="picks-grid" id="w-next" aria-label="Montres suivantes"></ul>
     </article>
   </section>
@@ -4443,7 +4441,6 @@ onAuthStateChanged(auth, (u) => {
    [S([[-.86, .28], [-.84, .66], [-.44, .74]], .055, { v: [.25, 1.25, .25], s: 6 }), S([[.86, -.3], [.85, -.66], [.44, -.74]], .055, { v: [.25, 1.25, .25], s: 6, d: [[.05, .1]] })],
    [S([[-.56, .695], [.1, .68], [.7, .695]], .055, { v: [.45, 1.2, .45], s: 6 })].concat(volee(0, 0, .82, .97, -.78, -.42, 3, .05))
   ].forEach(function (t, i) { D['p_' + (i + 1)] = { vb: G.vb, o: G.o, t: t }; });
-  D.p_fin = { vb: [2.5, .3], o: [1.25, .12], t: [S([[-1, .02], [-.3, -.02], [.4, .01], [1.05, -.03]], .07, { v: [.25, 1.2, .9, .2], s: 5, d: [[.66, .12]] })] };
   /* tout est peint d'un coup, avant l'ouverture ; une page cachée est peinte à l'instant où elle s'ouvre, avant d'être vue */
   var tm, ro = new ResizeObserver(function (l) {
     var tard = l.filter(function (e) { var c = e.target; if (!c.clientWidth) return false; if (!c.fait) { peindre(c); return false; } return c.fait !== c.clientWidth; });
