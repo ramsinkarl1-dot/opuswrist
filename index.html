@@ -1271,11 +1271,11 @@ html body .picks-grid .pick .p{padding-top:6px}
 html body .page>h2.pt+.sel-note{margin:-10px 0 40px}
 html body .wish.picks-grid{row-gap:clamp(56px,8vh,88px)}
 /* ===== boutons : gris satiné, lisses ===== */
-html body .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not(#w-add),html body .more .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link),html body #f-btn:is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn),html body .ways .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link),.pill:is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):not(.warn),html body .dock #w-add:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not([aria-pressed=true]){background:var(--satin);box-shadow:none;color:var(--ink);font-weight:400;font-size:15px;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s}
+html body .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not(#w-add),html body .more .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link),html body #f-btn:is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn),html body .ways .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link),.pill:is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):not(.warn),html body .dock #w-add:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not([aria-pressed=true]){background:var(--bouton);box-shadow:var(--relief);color:var(--ink);font-weight:400;font-size:15px;-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);transition:filter .3s}
 html body .dock #w-add:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn){font-size:20px;font-weight:300}
 html body .btn:not(#_z):not(#_y):is(#_,.btn):is(#_,.btn)::before,html body .more .link:is(#_,.link):is(#_,.link):is(#_,.link)::before,html body #f-btn:is(#_,.f-btn):is(#_,.f-btn)::before,html body .ways .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link)::before,.pill:is(#_,.pill):is(#_,.pill)::before,#toast:not(#_)::before{display:none}
-@media(hover:hover){html body .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not(#w-add):hover,html body .more .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link):hover,html body #f-btn:is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):hover{background:var(--satin2);filter:none}}
-.mb .mlist .pill:is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):not(.warn),html body #pts-b:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn){background:#ececef}
+@media(hover:hover){html body .btn:is(#_,.btn):is(#_,.btn):is(#_,.btn):is(#_,.btn):not(#w-add):hover,html body .more .link:is(#_,.link):is(#_,.link):is(#_,.link):is(#_,.link):hover,html body #f-btn:is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):is(#_,.f-btn):hover{filter:brightness(.97)}}
+.mb .mlist .pill:is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):is(#_,.pill):not(.warn),#_{color:inherit}
 html body #toast:not([hidden]):not(#_){background:rgba(243,243,245,.96);box-shadow:none}
 
 /* ===== fiche ===== */
@@ -1421,6 +1421,124 @@ html body .pick .add:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):is([aria-presse
 html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){color:var(--ink)}
 html body .pick .add:not(#_):not(#_a):not(#_b):not(#_c)::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;margin-top:-7px;background:currentColor;--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1.5v11M1.5 7h11'/%3E%3C/svg%3E");-webkit-mask:var(--s) center/14px no-repeat;mask:var(--s) center/14px no-repeat}
 html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::after{--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 7.6l3.6 3.6 7.4-8'/%3E%3C/svg%3E")}
+/* ===== un objet au centre, une ligne de texte, du vide ===== */
+:root{--photo:min(152px,calc((100vw - 64px)/2));
+ --bouton:linear-gradient(180deg,#fafafb 0%,#f3f3f6 55%,#fdfdfe 100%);
+ --relief:inset 0 1.5px 1px #fff,inset 0 -2px 1px #fff,inset 0 0 11px rgba(90,96,112,.13),0 0 0 .75px rgba(60,64,74,.15),0 1px 2px rgba(60,64,74,.1),0 10px 16px -9px rgba(60,64,74,.24);
+ --bord:inset 0 1px .5px #fff,0 0 0 .75px rgba(17,17,19,.1);
+ --flou:blur(20px) saturate(1.5)}
+@media(min-width:760px){:root{--photo:220px}}
+
+/* ouverture : le nom, puis l'heure dans une bille de verre */
+html body #hero.hero:not(#_a){display:flex;flex-direction:column;align-items:center;height:auto;min-height:0;padding:calc(104px + env(safe-area-inset-top,0px)) var(--gut) 0;opacity:1;transform:none;background:none;overflow:visible}
+html body main #hero h1:not(#_):not(#_a):not(#_b){position:static;margin:0;font-size:clamp(21px,5.7vw,30px);font-weight:500;letter-spacing:-.024em;line-height:1.15;color:var(--ink);text-align:center;white-space:nowrap}
+.bille{position:relative;width:196px;height:196px;margin-top:34px}
+.bille::after{content:"";position:absolute;left:16%;right:16%;bottom:-15px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(17,17,19,.17),rgba(17,17,19,0));z-index:-1}
+.bille>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+html body #hero .bille .dial:not(#_a){position:absolute;inset:0;margin:auto;width:92px;height:92px;transform:none;opacity:1}
+html body #hero .bille .core{display:none}
+html body [data-view=accueil] .picks:not(#_){padding-top:64px}
+@media(min-width:760px){.bille{width:228px;height:228px;margin-top:40px}html body #hero .bille .dial:not(#_a){width:106px;height:106px}}
+
+/* titres : présents, jamais gros */
+html body .page>h2.pt:not(#_):not(#_a):not(#_b),html body #mb-hello:not(#_):not(#_a):not(#_b){font-size:clamp(30px,8vw,46px);font-weight:500;letter-spacing:-.036em;line-height:1.06;text-align:center;text-wrap:balance}
+html body .page>h2.pt sup{font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft);vertical-align:top;position:relative;top:.1em;margin-left:.4em;width:0;white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}
+
+/* une seule taille de photo : accueil, recherche et fiche */
+html body .picks-grid .pick .ph:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){width:var(--photo);max-width:100%;margin-left:auto;margin-right:auto}
+html body .w-img:is(#_,.w-img):is(#_,.w-img):is(#_,.w-img):is(#_,.w-img){position:relative;isolation:isolate;margin-top:14px;display:grid;place-items:center;overflow:visible;width:var(--photo)}
+.w-img img:not(#_){mix-blend-mode:multiply}
+#w-bg{position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);padding:40px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;letter-spacing:-.055em;line-height:.9;white-space:nowrap;pointer-events:none;color:transparent;background:linear-gradient(180deg,#dfdfe3,#f3f3f5);-webkit-background-clip:text;background-clip:text}
+#w-bg span{display:block}
+
+/* boutons : verre */
+html body #f-fly:not(#_):not(#_a),html body #toast:not([hidden]):not(#_):not(#_a){background:linear-gradient(180deg,rgba(236,236,240,.55),rgba(255,255,255,.62));-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);box-shadow:var(--relief)}
+html body .x:not(#_):not(#_a),html body #acc-badge.on:not(#_a){background:var(--bouton);box-shadow:var(--relief)}
+html body #fdlg .fp-o button:not(#_):not(#_a){background:var(--bouton);box-shadow:inset 0 1px .5px #fff,inset 0 -1px .5px #fff,0 0 0 .75px rgba(17,17,19,.1)}
+html body #fdlg .fp-o button[aria-pressed=true]:not(#_):not(#_a){background:var(--ink);color:#fff;box-shadow:inset 0 1px .5px rgba(255,255,255,.4)}
+html body dialog:is(#dlg,#fdlg):not(#_){background:rgba(252,252,253,.84);-webkit-backdrop-filter:blur(34px) saturate(1.5);backdrop-filter:blur(34px) saturate(1.5);box-shadow:var(--bord),0 24px 80px rgba(17,17,19,.16)}
+dialog:not(#_)::backdrop{background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+
+/* fiche : les deux boutons ne font qu'une seule pièce */
+html body .watch .dock:not(#_):not(#_a){display:flex;align-items:center;justify-content:center;gap:0;filter:drop-shadow(0 0 .7px rgba(60,64,74,.55)) drop-shadow(0 10px 10px rgba(60,64,74,.18))}
+html body .dock .btn:not(#_z):not(#_y):not(#_x):not(#_w):not(#_v):not(#_u):not(#_t){height:46px;min-height:46px;margin:0;background:var(--bouton);box-shadow:inset 0 2px 1px -.25px #fff,inset 0 -2px 1px -.25px #fff;color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .dock #w-add:not(#_z):not(#_y):not(#_x):not(#_w):not(#_v):not(#_u):not(#_t){width:46px;min-width:46px;padding:0}
+.watch .dock:not(#_)>*{order:0!important}
+.pont{flex:none;width:30px;height:46px;margin:0 -12px;position:relative;z-index:1;fill:url(#gl);pointer-events:none}
+
+html body [data-view=accueil] .stats:not(#_):not(#_a){border-top:0;padding-top:0}
+@media(prefers-reduced-transparency:reduce){html body dialog:is(#dlg,#fdlg):not(#_){background:#fcfcfd;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* glace : la recherche est creusée, l'onglet choisi est enfoncé dans la plaque */
+html body #q-wish:not(#_):not(#_a):not(#_b):not(#_c),html body .ad-search:not(#_):not(#_a):not(#_b):not(#_c){background-color:#f5f5f7;box-shadow:inset 0 2px 4px -1px rgba(60,64,74,.24),inset 0 0 0 .75px rgba(60,64,74,.08),0 1.5px 0 #fff,0 2px 1px rgba(60,64,74,.09)}
+html body .findbar #q-wish:focus:not(#_):not(#_a):not(#_b):not(#_c){box-shadow:inset 0 2px 4px -1px rgba(60,64,74,.24),0 0 0 1.5px rgba(17,17,19,.55)}
+html body :is(.acc-tabs,.mb-tabs):not(#_):not(#_a):not(#_b){background:var(--bouton);box-shadow:var(--relief);padding:5px;border-radius:99px}
+html body .acc-tabs:not(#_):not(#_a):not(#_b){margin-bottom:34px}
+html body :is(.acc-tabs,.mb-tabs) button[aria-selected=true]:not(#_):not(#_a):not(#_b):not(#_c){background:linear-gradient(180deg,#e6e7eb,#eeeff2);box-shadow:inset 0 1.5px 4px -1px rgba(60,64,74,.24),0 1px 0 #fff;color:var(--ink)}
+html body :is(.acc-tabs,.mb-tabs) button[aria-selected=false]:not(#_):not(#_a):not(#_b):not(#_c){color:#6e6e73}
+
+/* chapitres : le mot en grand, les montres posées dessus */
+.chap{overflow-x:clip;margin-top:112px;text-align:center}
+html body .chap h2:not(#_):not(#_a):not(#_b){margin:0;padding:0;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--ink);text-align:center}
+html body .chap .ch-p:not(#_):not(#_a){margin:6px auto 0;font-size:13px;line-height:1.5;color:var(--soft);text-align:center}
+.ch-mot{display:block;position:relative;left:50%;width:max-content;transform:translateX(-50%);margin:22px 0 0;font-weight:500;letter-spacing:-.055em;line-height:1.14;white-space:nowrap;color:transparent;background:linear-gradient(180deg,#dadbe0 8%,#f4f4f6 82%);-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none}
+.chap .picks-grid{position:relative;text-align:left}
+html body .chap .ph img:not(#_){mix-blend-mode:multiply}
+html body .chap .ph:not(#_):not(#_a){background:none}
+html body .chap .more:not(#_){margin-top:52px;padding:0;text-align:center}
+.maisons{list-style:none;margin:30px 0 0;padding:0}
+.maisons button{display:inline-block;padding:7px 10px;border:0;background:none;cursor:pointer;font-size:clamp(27px,7.6vw,44px);font-weight:500;line-height:1.12;color:#b9bac0;transition:color .25s}
+html body .maisons button:not(#_):not(#_a){letter-spacing:-.04em}
+.maisons button sup{font-size:12px;font-weight:400;letter-spacing:0;color:var(--soft);vertical-align:top;position:relative;top:.45em;margin-left:5px;display:inline-block;width:0;font-variant-numeric:tabular-nums}
+.maisons button:active,.maisons button:focus-visible{color:var(--ink)}
+@media(hover:hover){.maisons button:hover{color:var(--ink)}}
+html body [data-view=accueil] .picks>.more:not(#_){margin-top:72px}
+@media(min-width:760px){.chap{margin-top:140px}html body .chap h2:not(#_):not(#_a):not(#_b){font-size:24px}}
+
+html body .chap .ch-mot:not(#_):not(#_a):not(#_b):not(#_c){letter-spacing:-.055em;padding:0 .06em}
+html body [data-view=accueil] .pick .eyebrow:not(#_):not(#_a){white-space:nowrap}
+@media(max-width:360px){html body [data-view=accueil] .pick .eyebrow:not(#_):not(#_a){font-size:12px;letter-spacing:-.02em}}
+/* glace : le texte se reflète dans l'épaisseur */
+html body :is(.btn,.pill,#f-btn,#f-fly):not(#_):not(#_a):not(.warn):not(:disabled){text-shadow:0 5px 2px rgba(17,17,19,.12)}
+
+/* espaces membre et administration : tous les onglets tiennent à l'écran */
+html body .mb-tabs button .dot:not(#_):not(#_a):not([hidden]){pointer-events:none}
+@media(max-width:620px){
+html body .mb-tabs:not(#_):not(#_a):not(#_b){display:flex;overflow:visible;gap:0;padding:4px}
+html body .mb-tabs button:not(#_):not(#_a):not(#_b):not(#_c){flex:1 1 auto;min-width:0;min-height:44px;padding:0 4px;font-size:13.5px;letter-spacing:-.01em}
+html body .mb-tabs button .dot:not(#_):not(#_a):not([hidden]){position:absolute;top:4px;right:4px}
+html body #ad-tabs button .dot:not(#_):not(#_a):not([hidden]){top:-5px;right:0;min-width:17px;height:17px;line-height:17px;padding:0 4px;font-size:10.5px}
+}
+@media(max-width:360px){html body .mb-tabs button:not(#_):not(#_a):not(#_b):not(#_c){font-size:12px;padding:0 2px}}
+#mb-home{display:grid;justify-items:stretch}
+#mb-home>.mb-cardwrap{margin-bottom:0}
+html body #mb-home .mb-sec:not(#_a),html body .todo .mb-sec:not(#_a){margin:0 auto 16px}
+html body :is(#mb-perks-s,#mb-news-s):not(#_a){margin-top:44px}
+.todo+.todo{margin-top:48px}
+.todo .mb-sec h3 span{margin-left:.4em;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+.a-jour{padding:56px 0 40px;text-align:center}.a-jour b{display:block;font-weight:500;font-size:20px;letter-spacing:-.018em}.a-jour span{display:block;margin-top:6px;font-size:15px;color:var(--soft)}
+.a-jour[hidden]{display:none}
+/* sections qui se déplient */
+.plie{margin-top:40px;border-top:1px solid var(--line)}
+.plie>summary,details.v-m>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.plie>summary::-webkit-details-marker,details.v-m>summary::-webkit-details-marker{display:none}
+.plie>summary{font-size:16px;color:var(--ink)}
+.plie>summary::after,details.v-m>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px;border:solid #8e8e93;border-width:0 1.25px 1.25px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.plie[open]>summary::after,details.v-m[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+html body details.v-m:not(#_):not(#_a){margin:0;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+html body details.v-m>summary:not(#_):not(#_a){border:0;padding:0;margin:0}
+details.v-m>summary h4{flex:1;text-align:left}
+#v-list{margin-top:28px}
+html body details.v-m>summary:not(#_):not(#_a){align-items:center;min-height:54px}
+html body details.v-m>summary>*:not(#_):not(#_a){margin:0;padding:0;line-height:1.3}
+html body #mb-home :is(.tier-note,#mb-pts):not(#_a),html body #mb-home #mb-pts:not(#_a){width:100%;max-width:none;box-sizing:border-box}
+html body .v-add>summary:not(#_):not(#_a){display:flex;width:max-content;margin:0 auto;align-items:center;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--bouton);box-shadow:var(--relief);color:var(--ink);font-size:15px;list-style:none;text-shadow:0 5px 2px rgba(17,17,19,.12)}
+.v-add>summary::-webkit-details-marker{display:none}
+@media(min-width:760px){html body #mb-home :is(.tier-note,#mb-pts):not(#_a),html body #mb-home #mb-pts:not(#_a){max-width:520px;margin-inline:auto;justify-self:center}}
+html body .v-form:not(#_){display:grid;gap:10px;max-width:420px;margin:24px auto 0;padding:0}
+html body .v-form .f:not(#_):not(#_a){width:100%;min-height:50px;margin:0;padding:0 18px;border:0;border-radius:16px;background:#f5f5f7;box-sizing:border-box;font-size:16px;text-align:left;-webkit-appearance:none;appearance:none}
+html body .v-form .pill:not(#_):not(#_a){justify-self:center;margin-top:10px}
+@media(min-width:760px){html body #mb-home #mb-pts:not(#_a){display:grid;grid-template-columns:1fr auto;align-items:center}html body #mb-home #mb-pts:not(#_a)>*{margin:0}html body #mb-home #mb-pts #pts-b:not(#_a):not(#_b){justify-self:center}}
 </style>
 </head>
 <body>
@@ -1451,18 +1569,15 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
 <main>
   <section class="view" data-view="accueil">
     <div class="hero" id="hero">
-     <div class="gate">
-     <div class="room">
-      <div class="dial" id="dial">
-        <svg viewBox="-100 -100 200 200" id="ticks" aria-hidden="true"></svg>
-        <div class="hand" id="hh"></div><div class="hand" id="hm"></div><div class="hand s" id="hs"></div>
-        <div class="core"><i class="mark" role="img" aria-label="Logo OpusWrist"></i></div>
-      </div>
-      <a class="lk" id="hero-acc" href="#compte">Espace membre</a>
       <h1>The House of OpusWrist</h1>
-      <button type="button" class="enter" id="enter" aria-label="Entrer"></button>
-     </div>
-     </div>
+      <div class="bille"><img src="data:image/webp;base64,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" width="480" height="480" alt="">
+        <div class="dial" id="dial">
+          <svg viewBox="-100 -100 200 200" id="ticks" aria-hidden="true"></svg>
+          <div class="hand" id="hh"></div><div class="hand" id="hm"></div><div class="hand s" id="hs"></div>
+          <div class="core"></div>
+        </div>
+      </div>
+      <a class="lk" id="hero-acc" href="#compte" hidden>Espace membre</a><button type="button" class="enter" id="enter" hidden></button>
     </div>
     <div class="picks">
       <div class="picks-head sel-head"><h2>La sélection</h2></div>
@@ -1476,14 +1591,15 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
       <li class="pick"><a href="#montre-7"><div class="ph"><span class="n">07</span><img data-src="img/w007.jpg" alt="Audemars Piguet Royal Oak Quantième Perpétuel, cadran bordeaux" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Audemars Piguet</span><span class="m">Royal Oak Quantième Perpétuel, cadran bordeaux</span><span class="r">Réf. sur demande</span></div></a></li>
       <li class="pick"><a href="#montre-8"><div class="ph"><span class="n">08</span><img data-src="img/w008.jpg" alt="Richard Mille RM 056 Tourbillon Chronographe, saphir bleu" width="560" height="700" loading="eager" decoding="async"></div><div class="txt"><span class="eyebrow">Richard Mille</span><span class="m">RM 056 Tourbillon Chronographe, saphir bleu</span><span class="r">Réf.&nbsp;RM 056</span></div></a></li>
       </ul>
-      <div class="more"><a class="link up" href="#envies">Voir toute la sélection</a></div>
+      <div id="chapitres"></div>
+      <div class="more"><a class="link up" id="tout" href="#envies">Voir toute la sélection</a></div>
       <p style="max-width:560px;margin:48px auto 0;padding:0 var(--gut);text-align:center;font-size:13px;line-height:1.8;color:var(--soft)">Maison privée spécialisée dans l’intelligence des marchés horlogers. Basée à Paris, France.</p>
       <ul class="stats"><li><b>7</b><span>Pays</span></li><li><b>9</b><span>Villes</span></li><li><b>330</b><span>Références</span></li></ul>
     </div>
   </section>
 
   <section class="page view" data-view="envies" hidden>
-    <h2 class="pt">Trouver une montre</h2>
+    <h2 class="pt">Trouver une montre<sup id="pt-n" aria-hidden="true">330</sup></h2>
     <div class="findbar"><button type="button" id="s-btn" tabindex="-1" aria-label="Rechercher" aria-expanded="false" aria-controls="q-wish"><svg width="20" height="20" viewBox="143 121 346 346" fill="none" stroke="currentColor" stroke-width="43" stroke-linecap="round" aria-hidden="true"><circle cx="273" cy="251" r="106.5"/><path d="M350 328L465 443"/></svg></button><input class="search" id="q-wish" type="search" aria-label="Rechercher dans la sélection" placeholder="Marque ou référence" autocomplete="off"><button type="button" class="f-btn" id="f-btn" aria-expanded="false" aria-controls="filters">Filtres</button></div>
     <div id="filters" hidden></div>
     <button type="button" id="f-fly" data-off aria-haspopup="dialog">Filtres</button>
@@ -1496,7 +1612,7 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
   <section class="page view" data-view="montre" hidden>
     <button class="back up" type="button" id="w-back">← Sélection</button>
     <article class="watch">
-      <div class="w-img"><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
+      <div class="w-img"><div id="w-bg" aria-hidden="true"></div><img id="w-img" alt="" width="560" height="700" decoding="async"></div>
       <div class="w-head">
         <span class="eyebrow" id="w-brand"></span>
         <h2 id="w-model"></h2>
@@ -1504,13 +1620,14 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
         <div class="w-price"><span class="pl" id="w-pl" hidden>Estimation marché</span><span class="pv" id="w-price">Prix sur demande</span></div>
       </div>
       <div class="w-desc"><h3>Descriptif</h3><div id="w-dl"></div></div>
-      <div class="dock"><div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div><div class="center"><button class="btn" type="button" id="w-add" aria-pressed="false">+</button></div></div>
+      <div class="dock"><div class="center"><button class="btn" type="button" id="w-more">Plus de renseignements</button></div><svg class="pont" viewBox="0 0 30 46" aria-hidden="true"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="46"><stop stop-color="#fafafb"/><stop offset=".55" stop-color="#f3f3f6"/><stop offset="1" stop-color="#fdfdfe"/></linearGradient></defs><path d="M9.62 12.81A6 6 0 0 0 20.38 12.81V33.19A6 6 0 0 0 9.62 33.19Z"/></svg><div class="center"><button class="btn" type="button" id="w-add" aria-pressed="false">+</button></div></div>
       <ul class="picks-grid" id="w-next" aria-label="Montres suivantes"></ul>
     </article>
   </section>
 
   <section class="page view" data-view="contact" hidden>
     <h2 class="pt">Contact</h2>
+    <div class="cadre">
     <div class="ways">
       <div><strong>@OPUSWRIST</strong><div class="actions"><a class="link" href="https://www.instagram.com/OPUSWRIST/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
       <div><strong>opuswrist.contact@gmail.com</strong><div class="actions"><a class="link" href="mailto:opuswrist.contact@gmail.com" target="_top">Écrire</a><button type="button" class="link up" id="copy-mail">Copier</button></div></div>
@@ -1521,6 +1638,7 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
       <textarea id="r-note" rows="2" aria-label="Précisions" placeholder="Précisions (facultatif)"></textarea>
       <button class="btn solid" type="submit">Préparer ma demande <span>→</span></button>
     </form>
+    </div>
   </section>
   <section class="page view" data-view="compte" hidden>
     <h2 class="pt">Espace membre</h2>
@@ -1580,22 +1698,18 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
     </div>
     <div class="mb-ok" id="mb-ok" hidden>
       <div class="mb-tabs" id="mb-tabs" role="tablist">
-        <button type="button" role="tab" data-t="news" aria-selected="true"><b>Annonces</b><small id="n-news"></small><i class="dot" id="dot-news" hidden></i></button>
-        <button type="button" role="tab" data-t="perks" aria-selected="false"><b>Avantages</b><small id="n-perks"></small><i class="dot" id="dot-perks" hidden></i></button>
+        <button type="button" role="tab" data-t="news" aria-selected="true"><b>Accueil</b><small id="n-news"></small><i class="dot" id="dot-news" hidden></i></button>
         <button type="button" role="tab" data-t="chat" aria-selected="false"><b>Messages</b><small id="n-chat"></small><i class="dot" id="dot-chat" hidden></i></button>
         <button type="button" role="tab" data-t="card" aria-selected="false"><b>Ma carte</b><small id="n-card"></small></button>
-        <button type="button" role="tab" data-t="cal" aria-selected="false"><b>Calendrier</b><small>OpusWrist 2027</small></button>
+        <button type="button" role="tab" data-t="cal" aria-selected="false"><b>Agenda</b><small>OpusWrist 2027</small></button>
       </div>
       <div class="mb-panel" data-p="news">
-        <div class="mb-sec"><h3>Annonces</h3><p class="note">Les annonces et invitations exclusives d’OpusWrist, de la plus récente à la plus ancienne.</p></div>
-        <ul class="feed" id="mb-feed"></ul>
-      </div>
-      <div class="mb-panel" data-p="perks" hidden>
-        <div class="mb-sec"><h3>Avantages</h3><p class="note">Les avantages liés à votre carte, réservés aux membres.</p></div>
-        <ul class="feed" id="mb-perks"></ul>
+        <div id="mb-home"></div>
+        <section id="mb-news-s"><div class="mb-sec"><h3>Annonces</h3></div><ul class="feed" id="mb-feed"></ul></section>
+        <section id="mb-perks-s"><div class="mb-sec"><h3>Vos avantages</h3></div><ul class="feed" id="mb-perks"></ul></section>
       </div>
       <div class="mb-panel" data-p="chat" hidden>
-        <div class="mb-sec"><h3>Messages</h3><p class="note">Une discussion privée avec OpusWrist : posez vos questions ou demandez une pièce, nous vous répondons ici.</p></div>
+        <div class="mb-sec"><h3>Messages</h3></div>
         <div class="chatbox">
           <div class="chat-head"><span class="av"><i class="mark" aria-hidden="true"></i></span><div><b>OpusWrist</b><small>Visible uniquement par vous et OpusWrist</small></div></div>
           <ul class="chat" id="mb-chat"></ul>
@@ -1606,12 +1720,12 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
         </div>
       </div>
       <div class="mb-panel" data-p="cal" hidden>
-        <div class="mb-sec"><h3>Calendrier OpusWrist</h3><p class="note">Les rendez-vous de l’année 2027 : mode, automobile, art, yachting, sport et horlogerie. Les dates marquées « prévision » ou « à confirmer » peuvent évoluer.</p></div>
+        <div class="mb-sec"><h3>Calendrier OpusWrist</h3><p class="note">Les rendez-vous de 2027. Certaines dates peuvent évoluer.</p></div>
         <div class="cal-months" id="cal-months" role="tablist" aria-label="Mois"></div>
         <div class="cal" id="cal"></div>
       </div>
       <div class="mb-panel" data-p="card" hidden>
-        <div class="mb-sec"><h3>Ma carte</h3><p class="note">Vos avantages et ce qui permet d’accéder à la carte suivante.</p></div>
+        <div class="mb-sec"><h3>Ma carte</h3></div>
         <div id="mb-mine"></div>
         <div class="mb-sec" style="margin-top:clamp(40px,7vw,64px)"><h3>Toutes les cartes</h3><p class="note">Touchez une carte pour découvrir ses avantages.</p></div>
         <div class="tiers" id="mb-tiers"></div>
@@ -1625,20 +1739,18 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
     
     <p class="err" id="ad-err" role="alert" hidden></p>
     <div class="mb-ok">
+      <div id="ad-tabs-z"></div>
       <div class="mb-tabs" id="ad-tabs" role="tablist">
-        <button type="button" role="tab" data-t="pending" aria-selected="true"><b>Demandes</b><small id="an-pending"></small><i class="dot" id="ad-dot-pending" hidden></i></button>
+        <button type="button" role="tab" data-t="pending" aria-selected="true"><b>À traiter</b><small id="an-pending"></small><i class="dot" id="ad-dot-pending" hidden></i></button>
         <button type="button" role="tab" data-t="members" aria-selected="false"><b>Membres</b><small id="an-members"></small></button>
         <button type="button" role="tab" data-t="chat" aria-selected="false"><b>Messages</b><small id="an-chat"></small><i class="dot" id="ad-dot-chat" hidden></i></button>
-        <button type="button" role="tab" data-t="wish" aria-selected="false"><b>Souhaits</b><small id="an-wish"></small><i class="dot" id="ad-dot-wish" hidden></i></button>
         <button type="button" role="tab" data-t="pub" aria-selected="false"><b>Publier</b><small id="an-pub"></small></button>
-        <button type="button" role="tab" data-t="reset" aria-selected="false"><b>Mots de passe</b><small id="an-reset"></small><i class="dot" id="ad-dot-reset" hidden></i></button>
         <button type="button" role="tab" data-t="ventes" aria-selected="false"><b>Ventes</b><small>Année</small></button>
       </div>
       <div class="ad-panel" data-p="ventes" id="ventes" hidden>
         <div class="v-top"><p id="v-label"></p><p class="v-ca" id="v-ca">…</p><p id="v-range"></p></div>
         <div class="v-k"><div><b id="v-n">–</b><span>montres vendues</span></div><div><b id="v-avg">–</b><span>vente moyenne</span></div><div><b id="v-best">–</b><span>meilleur mois</span></div></div>
         <div class="v-bars" id="v-bars"></div>
-        <div id="v-list"></div>
         <details class="v-add"><summary>Ajouter une vente</summary>
         <form class="v-form" id="v-form">
           <input class="f" id="v-date" type="date" required aria-label="Date de la vente">
@@ -1649,15 +1761,14 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
         </form>
         <p class="note" id="v-msg" role="status"></p>
         </details>
+        <div id="v-list"></div>
         <p class="v-sim" id="v-sim" hidden>Simulation</p>
       </div>
-      <div class="ad-panel" data-p="wish" hidden>
-        <div class="mb-sec"><h3>Souhaits</h3><p class="note">Les demandes de renseignements des visiteurs : liste de souhaits ou fiche d’une montre.</p></div>
-        <ul class="mlist" id="ad-wishes"></ul>
-      </div>
       <div class="ad-panel" data-p="pending">
-        <div class="mb-sec"><h3>Demandes</h3><p class="note">Les personnes qui ont créé un compte et attendent votre accord.</p></div>
-        <ul class="mlist" id="ad-pending"></ul>
+        <div class="a-jour" id="td-none" hidden><b>Tout est à jour</b><span>Aucune demande en attente.</span></div>
+        <section class="todo" id="td-pending"><div class="mb-sec"><h3>Demandes d’accès<span></span></h3></div><ul class="mlist" id="ad-pending"></ul></section>
+        <section class="todo" id="td-wish"><div class="mb-sec"><h3>Demandes de renseignements<span></span></h3></div><ul class="mlist" id="ad-wishes"></ul></section>
+        <section class="todo" id="td-reset"><div class="mb-sec"><h3>Mots de passe oubliés<span></span></h3></div><ul class="mlist" id="ad-resets"></ul></section>
       </div>
       <div class="ad-panel" data-p="members" hidden>
         <div class="mb-sec"><h3>Membres</h3><p class="note" id="ad-nm"></p></div>
@@ -1665,7 +1776,7 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
         <ul class="mlist" id="ad-members"></ul>
       </div>
       <div class="ad-panel" data-p="chat" hidden>
-        <div class="mb-sec"><h3>Messages</h3><p class="note">Les discussions privées avec vos membres. Choisissez un membre pour lui répondre.</p></div>
+        <div class="mb-sec"><h3>Messages</h3></div>
         <ul class="mlist inbox" id="ad-inbox"></ul>
         <div id="ad-chat" hidden>
           <div class="thread-head"><button type="button" class="pill" id="ad-chat-close">‹ Retour</button><b id="ad-chat-name"></b></div>
@@ -1679,7 +1790,7 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
         </div>
       </div>
       <div class="ad-panel" data-p="pub" hidden>
-        <div class="mb-sec"><h3>Publier</h3><p class="note">Envoyez une annonce, une invitation ou un avantage à tous vos membres, ou à un seul.</p></div>
+        <div class="mb-sec"><h3>Publier</h3></div>
         <form class="ad-form" id="ad-form">
           <label class="fl" for="ad-kind">Type d’envoi</label>
           <select class="f" id="ad-kind"><option value="annonce">Annonce</option><option value="exclusif">Accès exclusif / invitation</option><option value="avantage">Avantage lié à la carte</option></select>
@@ -1691,12 +1802,7 @@ html body .pick .add[aria-pressed=true]:not(#_):not(#_a):not(#_b):not(#_c)::afte
           <textarea class="f" id="ad-text" rows="5" placeholder="Votre message"></textarea>
           <button class="btn solid" type="submit">Envoyer <span>→</span></button>
         </form>
-        <div class="mb-sec" style="margin-top:clamp(48px,8vw,72px)"><h3>Envois précédents</h3><p class="note">Ce que vos membres ont déjà reçu.</p></div>
-        <ul class="mlist sentlist" id="ad-sent"></ul>
-      </div>
-      <div class="ad-panel" data-p="reset" hidden>
-        <div class="mb-sec"><h3>Mot de passe oublié</h3><p class="note">Les personnes qui ont demandé la récupération de leur mot de passe. Leur code s’affiche ici : envoyez-le leur par e-mail, puis marquez la demande comme traitée.</p></div>
-        <ul class="mlist" id="ad-resets"></ul>
+        <details class="plie"><summary id="sent-t">Envois précédents</summary><ul class="mlist sentlist" id="ad-sent"></ul></details>
       </div>
     </div>
     <div class="center"><button type="button" class="link up" data-logout>Se déconnecter</button></div>
@@ -2330,7 +2436,7 @@ const CAL = [[1, 19, "19-24 janvier", "Paris Fashion Week Homme", "Mode", "Paris
 const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 (function () {
   const chips = $('cal-months'), box = $('cal');
-  let sel = 0;
+  const auj = new Date(); let sel = auj.getFullYear() === 2027 ? auj.getMonth() + 1 : 1;
   const draw = () => {
     box.textContent = '';
     [...chips.children].forEach((c, i) => c.setAttribute('aria-selected', i === sel));
@@ -2435,8 +2541,11 @@ $('req').addEventListener('submit', (e) => { e.preventDefault(); $('wsend').hidd
 (function () {
   let s = ''; for (let i = 0; i < 60; i++) { const big = i % 5 === 0, a = i * 6 * Math.PI / 180, r1 = big ? 90 : 94, r2 = 98; s += `<line class="t" x1="${(Math.sin(a) * r1).toFixed(2)}" y1="${(-Math.cos(a) * r1).toFixed(2)}" x2="${(Math.sin(a) * r2).toFixed(2)}" y2="${(-Math.cos(a) * r2).toFixed(2)}" ${big ? '' : 'opacity=".45"'}/>`; }
   $('ticks').innerHTML = s;
-  const hands = () => { const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60; $('hm').style.transform = `rotate(${m * 6}deg)`; $('hh').style.transform = `rotate(${((d.getHours() % 12) + m / 60) * 30}deg)`; $('hs').style.animationDelay = -(d.getSeconds() + d.getMilliseconds() / 1000) + 's'; };
-  hands(); setInterval(hands, 10000);
+  /* l'heure de la maison : Paris */
+  const paris = () => { try { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' })); return isNaN(d) ? new Date() : d; } catch (e) { return new Date(); } };
+  const hands = () => { const d = paris(), m = d.getMinutes() + d.getSeconds() / 60; $('hm').style.transform = `rotate(${m * 6}deg)`; $('hh').style.transform = `rotate(${((d.getHours() % 12) + m / 60) * 30}deg)`; if (!hands.on) { hands.on = 1; $('hs').style.animationDelay = -(d.getSeconds() + new Date().getMilliseconds() / 1000) + 's'; } };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { hands.on = 0; hands(); } });
+  hands(); setInterval(hands, 1000);
 })();
 function reveal() {
   const vh = innerHeight;
@@ -2477,7 +2586,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
   });
   /* accueil : 12 pièces de la sélection, toutes avec une estimation marché (n° de la liste) */
   { const hu = document.querySelector('.picks-grid:not(.wish)'); hu.textContent = ''; const imgs = [];
-    [23, 10, 25, 33, 36, 21, 90, 114, 1, 4, 6, 19].forEach((num, j) => {
+    [23, 10, 25, 33].forEach((num, j) => {
       const n = num - 1, w = all[n], li = el('li', 'pick'), a = el('a'); a.href = '#montre-' + num;
       const ph = el('div', 'ph'); ph.appendChild(el('span', 'n', pad(j + 1)));
       const img = el('img'); img.src = w.i; img.alt = w.b + ' ' + w.m; img.loading = 'eager'; img.decoding = 'async'; img.fetchPriority = 'high'; img.width = 400; img.height = 500; ph.appendChild(img); imgs.push(img);
@@ -2485,7 +2594,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
       const p = priceTag(n); p.appendChild(addBtn(n)); tx.append(p);
       a.append(ph, tx); li.appendChild(a); hu.appendChild(li);
     });
-    /* les 12 images apparaissent ensemble, une fois toutes chargées (secours : 2,5 s) */
+    /* les images apparaissent ensemble, une fois toutes chargées (secours : 2,5 s) */
     hu.style.opacity = '0'; hu.style.transition = 'opacity .6s';
     const show = () => { hu.style.opacity = '1'; };
     Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]).then(show); }
@@ -2529,6 +2638,13 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     };
     im.src = src;
   }
+  /* la marque, ajustée à la largeur, derrière la montre */
+  const marque = (b) => {
+    const box = $('w-bg'), c = document.createElement('canvas').getContext('2d'); box.textContent = '';
+    c.font = '500 100px ' + getComputedStyle(document.body).fontFamily;
+    const W = Math.min(document.documentElement.clientWidth - 40, 560);
+    b.replace(/ & /, ' & ').replace('A. ', 'A. ').split(' ').forEach((m) => { const x = el('span', '', m); x.style.fontSize = Math.floor(Math.min(150, W / (c.measureText(m).width - m.length * 5.5) * 97)) + 'px'; box.appendChild(x); });
+  };
   window.owWatch = (name) => {
     const k = parseInt(name.slice(7), 10) - 1, w = all[k];
     if (!w) { setTimeout(() => open('envies'), 0); return; }
@@ -2542,7 +2658,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
       paintWish(); }
     $('w-back').textContent = '← ' + (from === 'accueil' ? 'Accueil' : 'Sélection');
     const img = $('w-img'); img.src = w.i; sharpen(img, w.i); img.alt = w.b + ' ' + w.m;
-    $('w-brand').textContent = w.b; $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
+    $('w-brand').textContent = w.b; marque(w.b); $('w-model').textContent = w.m; $('w-ref').textContent = w.r; { const pr = MKT[k + 1], pv = $('w-price'); pv.textContent = pr || 'Prix sur demande'; pv.classList.toggle('est', !!pr); $('w-pl').hidden = !pr; }
     const box = $('w-dl'); box.textContent = '';
     const [det, mat, fon] = FICHES[k] || [[], [], ''];
     const table = (title, rows) => { if (!rows.length) return; if (title) box.appendChild(el('h3', '', title)); const dl = el('dl'); rows.forEach(([a, v]) => { const row = el('div'); row.append(el('dt', '', a), el('dd', '', v)); dl.appendChild(row); }); box.appendChild(dl); };
@@ -2582,6 +2698,42 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     $('fp-go').textContent = c ? 'Voir ' + c + (c > 1 ? ' montres' : ' montre') : 'Aucune montre';
     $('fp-clear').disabled = !active;
   };
+  /* accueil : les chapitres, puis l'index des maisons */
+  {
+    const filtrer = (titre, nom) => {
+      selects.forEach((s) => { s.value = ''; }); q.value = '';
+      if (titre) { const i = FILTERS.findIndex(([t]) => t === titre); selects[i].value = FILTERS[i][1].findIndex(([t]) => t === nom); }
+      refilter();
+    };
+    const trouve = (titre, nom) => { const f = FILTERS.find(([t]) => t === titre)[1].find(([t]) => t === nom)[1]; return all.map((w, n) => n).filter((n) => f(FILT[n] || [], all[n])); };
+    const carte = (n) => {
+      const w = all[n], li = el('li', 'pick'), a = el('a'); a.href = '#montre-' + (n + 1);
+      const ph = el('div', 'ph'), img = el('img'); img.src = w.i; img.alt = w.b + ' ' + w.m; img.loading = 'lazy'; img.decoding = 'async'; img.width = 400; img.height = 500; ph.appendChild(img);
+      const tx = el('div', 'txt'); tx.append(el('span', 'eyebrow', w.b), el('span', 'm', w.m.replace(/(\d) mm/g, '$1\u00a0mm').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')), el('span', 'r', w.r));
+      const p = priceTag(n); p.appendChild(addBtn(n)); tx.append(p); a.append(ph, tx); li.appendChild(a); return li;
+    };
+    const mots = [], zone = $('chapitres');
+    const lien = (t, f) => { const d = el('div', 'more'), a = el('a', 'link up', t); a.href = '#envies'; a.onclick = f; d.appendChild(a); return d; };
+    const chapitre = (h, p) => { const s = el('section', 'chap'); s.append(el('h2', '', h), el('p', 'ch-p', p)); zone.appendChild(s); return s; };
+    [['Haute joaillerie', 'Joaillerie', 'Matériau', 'Serti de pierres', (c) => c + ' montres serties de pierres', [36, 4, 6, 5]],
+     ['Tourbillons', 'Tourbillon', 'Complications', 'Tourbillon', (c) => c + ' références', [1]],
+     ['Montres en acier', 'Acier', 'Matériau', 'Acier', (c) => c + ' références', [90, 114]]].forEach(([h, mot, titre, nom, phrase, pref]) => {
+      const l = trouve(titre, nom), pris = pref.map((x) => x - 1).filter((n) => l.includes(n));
+      l.forEach((n) => { if (pris.length < 4 && MKT[n + 1] && !pris.some((k) => all[k].b === all[n].b)) pris.push(n); });
+      const s = chapitre(h, phrase(l.length)), m = el('span', 'ch-mot', mot), g = el('ul', 'picks-grid'); m.setAttribute('aria-hidden', 'true');
+      pris.slice(0, 4).forEach((n) => g.appendChild(carte(n)));
+      s.append(m, g, lien('Voir les ' + l.length, () => filtrer(titre, nom))); mots.push([m, g, mot]);
+    });
+    const parMarque = brandNames.map((b) => [b, all.filter((w) => w.b === b).length]).sort((x, y) => y[1] - x[1]);
+    const s = chapitre('Les maisons', parMarque.length + ' marques, ' + all.length + ' références'), ul2 = el('ul', 'maisons');
+    parMarque.slice(0, 8).forEach(([b, c]) => { const li = el('li'), bt = el('button', '', b); bt.type = 'button'; bt.appendChild(el('sup', '', c)); bt.setAttribute('aria-label', b + ', ' + c + ' montres'); bt.onclick = () => { filtrer('Marque', b); location.hash = 'envies'; }; li.appendChild(bt); ul2.appendChild(li); });
+    s.appendChild(ul2);
+    $('tout').addEventListener('click', () => filtrer());
+    /* le mot prend la largeur de la page, les montres le recouvrent à moitié */
+    const x = document.createElement('canvas').getContext('2d');
+    const caler = () => { x.font = '500 100px ' + getComputedStyle(document.body).fontFamily; mots.forEach(([m, g, t]) => { const W = Math.min(document.documentElement.clientWidth - 40, 900), f = Math.min(230, W / (x.measureText(t).width - t.length * 5.5) * 100); m.style.fontSize = Math.floor(f) + 'px'; g.style.marginTop = -Math.round(f * .62) + 'px'; }); };
+    caler(); addEventListener('resize', caler); if (document.fonts) document.fonts.ready.then(caler);
+  }
   const PER = 32, pager = $('pager'); let pg = 1;
   const goPage = (p) => { pg = p; apply(); ul.closest('section').scrollIntoView({ block: 'start' }); };
   const pgBtn = (text, p, label) => { const b = el('button', '', text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.onclick = () => goPage(p); return b; };
@@ -2610,7 +2762,7 @@ document.querySelectorAll('.picks-grid:not(.wish) .pick .txt').forEach((tx, n) =
     btn.textContent = fly.textContent = active ? 'Filtres (' + active + ')' : 'Filtres';
     syncPanel(c, active);
     count.hidden = !active; count.firstChild.textContent = c + (c > 1 ? ' pièces' : ' pièce');
-    none.hidden = c > 0;
+    none.hidden = c > 0; $('pt-n').textContent = c;
   };
   const refilter = () => { pg = 1; apply(); };
   q.addEventListener('input', refilter);
@@ -3108,18 +3260,20 @@ function tierNotice(u, tier) {
 }
 
 /* onglets de l'espace membre */
+/* un onglet s'ouvre toujours sur son début */
+const enHaut = (id) => { const y = $(id).getBoundingClientRect().top + window.scrollY - 84; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); };
 let mbTab = "news", mbCounts = { news: 0, perks: 0, chat: 0 };
 const slide = (id) => { const c = $(id), a = c.querySelector("[aria-selected=true]"); if (a) c.scrollTo({ left: a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); };
 function setTab(n) {
   mbTab = n;
   document.querySelectorAll("#mb-tabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.t === n));
   document.querySelectorAll(".mb-panel").forEach((p) => { p.hidden = p.dataset.p !== n; });
-  slide("mb-tabs"); updateDots();
+  slide("mb-tabs"); updateDots(); enHaut("mb-ok");
   if (n === "chat") { const c = $("mb-chat"); c.scrollTop = c.scrollHeight; }
 }
 function updateDots() {
   if (!user) return;
-  ["news", "perks", "chat"].forEach((k) => {
+  ["news", "chat"].forEach((k) => {
     const key = "ow-seen-" + k + "-" + user.uid;
     if (mbTab === k) lsSet(key, String(mbCounts[k]));
     $("dot-" + k).hidden = mbTab === k || mbCounts[k] <= (parseInt(lsGet(key), 10) || 0);
@@ -3144,6 +3298,7 @@ function renderMember() {
   }
   if (member.status === "pending") {
     hello.textContent = "Demande en attente";
+    $("mb-wait").before($("mb-card-wrap"));
     showCard(user, member, "En attente de validation");
     $("mb-wait-t").textContent = "Votre demande d'inscription a bien été envoyée. Vous aurez accès à votre espace dès qu'elle sera acceptée. Cette page se met à jour automatiquement.";
     wait.hidden = false; return;
@@ -3153,6 +3308,7 @@ function renderMember() {
     $("mb-wait-t").textContent = "Votre demande n'a pas été acceptée. Vous pouvez nous écrire depuis la page Contact.";
     wait.hidden = false; return;
   }
+  if ($("mb-card-wrap").parentNode !== $("mb-home")) $("mb-home").append($("mb-card-wrap"), $("mb-pts"));
   hello.textContent = "Bonjour " + member.prenom;
   ok.hidden = false; $("mb-sub").hidden = false;
   const tier = tierOf(member);
@@ -3172,10 +3328,10 @@ function renderMember() {
   fillChat($("mb-chat"), chatMsgs, "Aucun message pour le moment.\nÉcrivez-nous ci-dessous.", (f) => (f === "member" ? "Vous" : "OpusWrist"), "member");
   const lad = $("mb-tiers"); if (lad.dataset.sig !== tier) { lad.dataset.sig = tier; drawTiers(lad, tier); }
   const mine = $("mb-mine"); if (mine.dataset.sig !== tier) { mine.dataset.sig = tier; drawMine(mine, tier); }
-  mbCounts = { news: news.length, perks: perks.length, chat: chatMsgs.filter((x) => x.from === "admin").length };
+  mbCounts = { news: all.length, chat: chatMsgs.filter((x) => x.from === "admin").length };
   const plur = (n, w) => n + " " + w + (n > 1 ? "s" : "");
   $("n-news").textContent = plur(news.length, "annonce");
-  $("n-perks").textContent = plur(perks.length, "avantage");
+  $("mb-perks-s").hidden = !perks.length;
   $("n-chat").textContent = plur(chatMsgs.length, "message");
   $("n-card").textContent = "Carte " + TIERS[tier].name;
   updateDots();
@@ -3261,12 +3417,11 @@ function renderSales() {
     const b = vNode("button"), i = vNode("i"); b.type = "button"; b.setAttribute("aria-label", month(+m - 1) + " : " + vEur(sum(m)));
     i.style.height = (sum(m) / max * 100) + "%";
     b.append(i, vNode("span", month(+m - 1)[0].toUpperCase()));
-    b.onclick = () => $("v-m" + m).scrollIntoView({ behavior: "smooth" });
+    b.onclick = () => { $("v-m" + m).open = true; $("v-m" + m).scrollIntoView({ behavior: "smooth" }); };
     bars.append(b);
   });
-  keys.reverse();
-  keys.forEach((m) => {
-    const block = vNode("div"), head = vNode("div"), ul = vNode("ul"); block.className = "v-m"; block.id = "v-m" + m; head.className = "v-h";
+  keys.forEach((m, k) => {
+    const block = vNode("details"), head = vNode("summary"), ul = vNode("ul"); block.open = !k; block.className = "v-m"; block.id = "v-m" + m; head.className = "v-h";
     head.append(vNode("h4", month(+m - 1)), vNode("p", vEur(sum(m))));
     by[m].forEach((x) => {
       const li = vNode("li"), mid = vNode("div"), right = vNode("div"), del = vNode("button", "Supprimer");
@@ -3300,10 +3455,10 @@ function setAdTab(n) {
   adTab = n;
   document.querySelectorAll("#ad-tabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.t === n));
   document.querySelectorAll(".ad-panel").forEach((p) => { p.hidden = p.dataset.p !== n; });
-  slide("ad-tabs");
+  slide("ad-tabs"); enHaut("ad-tabs-z");
   if (n === "chat" && openChat) { const c = $("ad-chat-list"); c.scrollTop = c.scrollHeight; }
 }
-document.querySelectorAll("#ad-tabs button").forEach((x) => { x.onclick = () => setAdTab(x.dataset.t); });
+document.querySelectorAll("#ad-tabs button").forEach((x) => { x.onclick = () => { if (x.dataset.t === "chat" && openChat) { closeThread(); renderAdmin(); } setAdTab(x.dataset.t); }; });
 $("ad-tf").addEventListener("change", (e) => { adTierFilter = e.target.value; renderAdmin(); });
 $("ad-search").addEventListener("input", (e) => { adQuery = e.target.value.trim().toLowerCase(); renderAdmin(); });
 
@@ -3425,20 +3580,18 @@ function renderAdmin() {
   $("an-pending").textContent = pending.length ? pending.length + " en attente" : "Aucune";
   $("an-members").textContent = plur(approved.length, "membre");
   $("an-chat").textContent = unreadN ? plur(unreadN, "non lu") : "À jour";
-  $("an-pub").textContent = plur(sent.length, "envoi");
-  $("ad-dot-pending").hidden = !pending.length;
-  $("ad-dot-pending").textContent = pending.length; $("ad-dot-chat").textContent = unreadN; $("ad-dot-reset").textContent = resets.length; $("ad-dot-wish").textContent = wishes.length;
+  $("an-pub").textContent = plur(sent.length, "envoi"); $("sent-t").textContent = "Envois précédents (" + sent.length + ")";
+  const attente = pending.length + wishes.length + resets.length;
+  $("ad-dot-pending").hidden = !attente; $("ad-dot-pending").textContent = attente;
+  [["pending", pending.length], ["wish", wishes.length, wishesErr], ["reset", resets.length, resetsErr]].forEach(([k, n, e]) => { const x = $("td-" + k); x.hidden = !n && !e; x.querySelector("h3 span").textContent = n || ""; });
+  $("td-none").hidden = !!(attente || wishesErr || resetsErr); $("ad-dot-chat").textContent = unreadN; 
   $("ad-dot-chat").hidden = !unreadN;
-  $("an-reset").textContent = resets.length ? resets.length + " en attente" : "Aucune";
-  $("ad-dot-reset").hidden = !resets.length;
   const ru = $("ad-resets"); ru.textContent = "";
   if (resetsErr) ru.appendChild(mk("li", "mlist-empty", "Lecture impossible (" + resetsErr + "). Publiez les nouvelles règles Firestore."));
   else if (!resets.length) ru.appendChild(mk("li", "mlist-empty", "Aucune demande de mot de passe."));
   resets.slice().sort(byDate).forEach((r) => ru.appendChild(resetCard(r)));
 
   /* souhaits */
-  $("an-wish").textContent = wishes.length ? plur(wishes.length, "demande") : "Aucune";
-  $("ad-dot-wish").hidden = !wishes.length;
   const wu = $("ad-wishes"); wu.textContent = "";
   if (wishesErr) wu.appendChild(mk("li", "mlist-empty", "Lecture impossible (" + wishesErr + "). Publiez les nouvelles règles Firestore."));
   else if (!wishes.length) wu.appendChild(mk("li", "mlist-empty", "Aucune demande pour le moment."));
@@ -3473,7 +3626,7 @@ function renderAdmin() {
 
   /* membres */
   const match = (m) => (!adQuery || (fullName(m) + " " + m.email).toLowerCase().includes(adQuery)) && (adTierFilter === "all" || (m.status === "approved" && tierOf(m) === adTierFilter));
-  $("ad-nm").textContent = plur(approved.length, "membre") + (refused.length ? " · " + plur(refused.length, "refusé") : "") + " — gérez les cartes, envoyez un message ou un avantage.";
+  $("ad-nm").textContent = plur(approved.length, "membre") + (refused.length ? " · " + plur(refused.length, "refusé") : "");
   const mu = $("ad-members"); mu.textContent = "";
   const shown = approved.filter(match), shownR = adTierFilter === "all" ? refused.filter(match) : [];
   if (!shown.length && !shownR.length) mu.appendChild(mk("li", "mlist-empty", (adQuery || adTierFilter !== "all") ? "Aucun membre ne correspond à votre recherche." : "Aucun membre pour le moment."));
