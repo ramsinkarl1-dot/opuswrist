@@ -1765,7 +1765,7 @@ html body .labo h3:not(#_){font-size:17px;font-weight:500;letter-spacing:-.015em
 .l-haut{padding:44px 0 36px;text-align:center}
 .l-hero p{font-size:15px;color:#6e6e73}
 html body .l-hero .l-ca:not(#_){margin:6px 0 8px;font-size:clamp(44px,12.5vw,92px);font-weight:500;line-height:1.05;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
-.l-hero #l-delta{color:var(--ink)}html body .labo .l-sim:not(#_){margin-top:40px;text-align:center;font-size:9px;color:var(--soft);opacity:.75}.l-seul{margin-top:12px}
+.l-hero #l-delta{color:var(--ink)}html body .labo .l-sim:not(#_){margin-top:40px;text-align:center;font-size:7px;color:var(--soft);opacity:.5}.l-v.l-fixe{cursor:default}@media(prefers-reduced-motion:no-preference){.l-neuf{animation:l-neuf 1.2s ease}@keyframes l-neuf{from{opacity:0}}}.l-seul{margin-top:12px}
 html body #l-add:is(#_,.btn):is(#_,.btn):is(#_,.btn),html body #l-add{margin:26px auto 0;min-height:48px;padding:0 26px;background:#111113;color:#fff;box-shadow:none;text-shadow:none}
 html body #l-add:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background:#111113;color:#fff;box-shadow:none;text-shadow:none;-webkit-text-fill-color:#fff}
 .l-per{display:flex;width:max-content;max-width:100%;margin:30px auto 0;padding:4px;border-radius:99px;background:var(--bouton);box-shadow:var(--relief)}
@@ -1774,7 +1774,19 @@ html body #l-add:not(#_):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e){background
 .l-k{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .l-k>div,.l-b{padding:22px;border-radius:24px;background:#f7f7f8;min-width:0}
 .l-k :is(span,b,small){display:block}.l-k span{font-size:14px;color:#6e6e73}.l-k b{margin:6px 0 4px;font-size:clamp(19px,5.6vw,27px);font-weight:500;letter-spacing:-.03em;white-space:nowrap}.l-k small{font-size:13px;line-height:1.35;color:#6e6e73}
-.l-duo{display:grid;gap:12px;margin-top:12px}.l-b[hidden]{display:none}
+.l-duo{display:grid;gap:12px;margin-top:12px}
+.l-cx{position:relative;height:210px;margin-top:22px;cursor:crosshair}.l-cx svg{display:block;width:100%;height:calc(100% - 26px);overflow:visible}.l-cx path{fill:none;vector-effect:non-scaling-stroke;stroke-width:2;stroke-linejoin:round}.l-cx .av{stroke:#b4b4ba}.l-cx .an{stroke:#111113}
+.l-cx i{position:absolute;top:0;bottom:26px;width:1px;background:#c7c7cc;pointer-events:none}.l-cx b{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#111113;box-shadow:0 0 0 2px #f7f7f8;pointer-events:none}
+.l-cx p{position:absolute;inset:auto 0 0;display:flex;border-top:1px solid #dcdce0;padding-top:8px!important;font-size:12px;line-height:1.3;color:#6e6e73}.l-cx p span{flex:1;text-align:center}
+.l-leg{display:flex;gap:18px;margin-top:14px;font-size:13px;color:#6e6e73}.l-leg span::before{content:"";display:inline-block;width:16px;height:2px;margin-right:8px;vertical-align:middle;background:#111113}.l-leg span+span::before{background:#b4b4ba}
+.l-fil{margin-top:10px!important}.l-fil button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 0;border:0;background:none;color:var(--ink);font:400 14px var(--font);text-align:left;cursor:pointer}.l-fil button:disabled{cursor:default;color:var(--ink);opacity:1}
+.l-fil .l-im{width:40px;height:48px;background:#ececef}.l-fil .l-im:has(img){background:none}.l-fil .l-im img{mix-blend-mode:multiply}.l-fil :is(b,small){display:block}.l-fil b{font-weight:500;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-fil small{margin-top:2px;font-size:12.5px;color:#6e6e73}.l-fil .l-du{color:#b3261e}
+.l-rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.l-rh h3::first-letter{text-transform:uppercase}#l-rec .l-rh button{width:44px;height:44px;margin:-10px 0;border:0;border-radius:50%;background:none;color:var(--ink);font:400 24px/1 var(--font);cursor:pointer}#l-rec .l-rh button:disabled{color:#c7c7cc;cursor:default}
+#l-rec .l-rh{flex-wrap:nowrap}#l-rec .l-rh div{flex:none}@media(max-width:359px){.l-per button{padding:0 10px;font-size:13px;white-space:nowrap}}.l-rr .l-per{margin:0}.l-rr .l-per button{padding:0 14px}
+html body .l-rp:not(#_){margin:14px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.015em;color:var(--ink)}
+.l-li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;border-top:1px solid #e4e4e8;font-size:15px}.l-li span{color:#6e6e73;flex:none}.l-li b{font-weight:500;text-align:right;min-width:0}
+.l-tab{width:100%;margin-top:12px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.l-tab :is(th,td){padding:0;height:36px;text-align:right;font-weight:400;white-space:nowrap}.l-tab th{font-size:13px;color:#6e6e73}.l-tab :is(th,td):first-child{text-align:left}.l-tab td{border-top:1px solid #e4e4e8}.l-tab td button{min-height:36px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.l-tab td button::first-letter{text-transform:uppercase}.l-tab tr[aria-current] td,.l-tab tr:last-child td{font-weight:600}
+.l-b[hidden]{display:none}
 .l-lit{padding-top:10px!important;font-size:14px;color:#6e6e73}.l-lit b{display:block;font-size:27px;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
 .l-bars{display:flex;gap:2px;height:190px;margin-top:20px}
 .l-bars button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:#6e6e73;cursor:pointer}
@@ -1798,7 +1810,7 @@ html body .labo details.v-m>summary h4:not(#_):not(#_a){font-size:16px;font-weig
 .l-vide{padding:32px 0!important;text-align:center;color:#6e6e73}
 .l-ret{margin:0 0 22px}
 html body .labo .v-m:last-child:not(#_):not(#_a){border-bottom:0}
-@media(min-width:760px){.l-k{grid-template-columns:repeat(4,1fr)}.l-duo{grid-template-columns:1fr 1fr}.l-duo.l-g{grid-template-columns:1.9fr 1fr}.l-duo:not(.l-g):has([hidden]){grid-template-columns:1fr}.l-b,.l-k>div{padding:26px}.l-bars{height:230px}.l-col i{width:min(24px,60%)}}
+@media(min-width:760px){.l-k{grid-template-columns:repeat(4,1fr)}.l-duo{grid-template-columns:1fr 1fr}.l-duo.l-g{grid-template-columns:1.9fr 1fr}.l-duo.l-g:has(.l-fil){grid-template-columns:1fr}}@media(min-width:1000px){.l-duo.l-g:has(.l-fil){grid-template-columns:1.9fr 1fr}}@media(min-width:760px){.l-duo:not(.l-g):has([hidden]){grid-template-columns:1fr}.l-b,.l-k>div{padding:26px}.l-bars{height:230px}.l-col i{width:min(24px,60%)}}
 /* fiche de vente */
 #vdlg{width:min(480px,100%);max-width:none;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:auto;box-shadow:0 30px 80px rgba(17,17,19,.18)}
 #vdlg::backdrop{background:rgba(245,245,247,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -2089,11 +2101,19 @@ html body [data-view=montre]:not(#_){overflow-x:clip}
         </div>
         <div class="l-k" id="l-k"></div>
         <div class="l-duo l-g">
+          <section class="l-b"><h3 id="l-cx-t"></h3><p class="l-lit" id="l-cx-l" aria-live="polite"></p><div class="l-cx" id="l-cx"></div><div class="l-leg" id="l-leg"></div></section>
+          <section class="l-b"><h3>En ce moment</h3><ul class="l-fil" id="l-fil"></ul></section>
+        </div>
+        <div class="l-duo l-g">
           <section class="l-b"><h3>Douze derniers mois</h3><p class="l-lit" id="l-lit" aria-live="polite"></p><div class="l-bars" id="v-bars"></div></section>
           <section class="l-b l-obj"><h3 id="l-obj-t"></h3><p class="l-obj-v" id="l-obj-v"></p><div class="l-jauge" id="l-obj-j" hidden><i></i></div><p id="l-obj-p"></p><button type="button" class="l-lien" id="l-obj-b"></button>
             <form id="l-obj-f" hidden><input class="f" id="l-obj-i" inputmode="decimal" placeholder="Montant en €" aria-label="Objectif de l’année en euros"><button class="pill" type="submit">Valider</button></form></section>
         </div>
-        <section class="l-b l-seul"><h3>Par maison</h3><ul class="l-parts" id="l-maisons"></ul></section>
+        <div class="l-duo">
+          <section class="l-b" id="l-rec"><div class="l-rh"><h3 id="l-rec-t"></h3><div><button type="button" id="l-rec-a" aria-label="Mois précédent">‹</button><button type="button" id="l-rec-b" aria-label="Mois suivant">›</button></div></div><p class="l-rp" id="l-rec-p"></p><div id="l-rec-z"></div></section>
+          <section class="l-b"><h3 id="l-tab-t"></h3><table class="l-tab"><thead><tr><th>Mois</th><th>Ventes</th><th>Chiffre</th><th>Marge</th></tr></thead><tbody id="l-tab"></tbody></table></section>
+        </div>
+        <section class="l-b l-seul"><div class="l-rh l-rr"><h3>Répartition</h3><div class="l-per" id="l-par" role="group" aria-label="Répartition par"><button type="button" data-k="type">Type</button><button type="button" data-k="maison">Maison</button><button type="button" data-k="modele">Modèle</button><button type="button" data-k="prix">Prix</button></div></div><ul class="l-parts" id="l-maisons"></ul></section>
         <section class="l-j" id="l-journal">
           <div class="l-jh"><h3>Journal des ventes</h3><p id="l-n"></p></div>
           <div class="l-outils"><input id="l-q" type="search" placeholder="Modèle, maison ou client" aria-label="Rechercher une vente" autocomplete="off"><button type="button" class="pill" id="l-csv">Exporter</button></div>
@@ -4416,6 +4436,7 @@ wireComposer("mb-form", "mb-text"); wireComposer("ad-chat-form", "ad-chat-text")
 
 /* ---------- administration ---------- */
 function startAdmin() {
+  renderSales();
   unsubs.push(onSnapshot(collection(db, "sales"), (q) => { sales = q.docs.map((d) => ({ id: d.id, ...d.data() })); salesOk = true; renderSales(); }, (x) => { salesOk = false; $("v-msg").textContent = "Lecture des ventes impossible (" + (x.code || "erreur") + "). Vérifiez les règles Firestore."; }));
   const fail = (what) => (x) => { const e = $("ad-err"); e.hidden = false; e.textContent = "Lecture impossible : " + what + " (" + ((x && x.code) || "erreur") + "). Vérifiez les règles Firestore : votre adresse admin doit être reconnue."; };
   unsubs.push(onSnapshot(collection(db, "members"), (s) => { $("ad-err").hidden = true; members = s.docs.map((d) => ({ uid: d.id, ...d.data() })); renderAdmin(); }, fail("membres")));
@@ -4438,10 +4459,11 @@ function markSeen(uid) {
 
 /* ventes réelles de l'année (collection « sales », réservée à l'administrateur) */
 let sales = [], salesOk = false;
-/* chiffres inventés, affichés tant qu'aucune vente réelle n'est saisie */
+/* chiffres inventés, affichés tant qu'aucune vente réelle n'est saisie ; SIM = l'année type à partir de 2027, [jour, heure, maison, modèle, centimes] */
+const SIM = [["01-04","12:46","Patek Philippe","Complications Travel Time, bracelet daim",6720000],["01-11","10:33","Hermès","Birkin 30, cuir effet crocodile gris",6327300],["01-16","12:49","Audemars Piguet","Royal Oak Chronographe 38 mm acier, cadran bleu",6040000],["01-23","16:01","Patek Philippe","Calatrava Travel Time, cadran bleu, bracelet cuir",6720000],["02-04","16:20","Breguet","Tradition GMT 40 mm",2560000],["02-09","14:19","Rolex","Daytona or blanc, cadran bleu",5760000],["02-13","16:23","Rolex","GMT-Master II or blanc, cadran météorite, lunette « Pepsi »",5850000],["02-17","16:43","Hermès","Birkin 25, cuir grainé gris foncé",5987600],["02-25","11:16","Breguet","Tourbillon Extra-Flat 42 mm",7450000],["03-03","11:42","Jaeger-LeCoultre","Duomètre Unique Travel Time",3160000],["03-11","10:01","Hublot","Spirit of Big Bang chronographe céramique blanche",2140000],["03-17","12:17","Patek Philippe","Nautilus acier, cadran brun dégradé",7470000],["03-19","11:28","Chanel","J12 Tourbillon, céramique blanche",11500000],["03-25","15:04","Hermès","Birkin 25, cuir grainé gris bleu",5138100],["04-02","16:03","Rolex","Land-Dweller 36, cadran bleu glacé alvéolé",2210000],["04-09","10:28","Cartier","Baignoire Allongée or rose, pavage diamants",4650000],["04-17","14:11","Patek Philippe","Complications World Time",11730000],["04-24","15:16","Chanel","Maxi Classic Flap, cuir verni rose",8517300],["05-04","13:20","Hermès","Kelly 25 Sellier, cuir grainé jaune",4704200],["05-07","17:37","Hermès","Birkin 30, cuir lisse noir",8124300],["05-14","15:21","Patek Philippe","Cubitus 45 mm",9210000],["05-19","10:40","Piaget","Altiplano 34 mm",2030000],["05-20","12:22","Breguet","Classique Day Date Moonphase 39 mm",3450000],["05-26","13:57","Audemars Piguet","Royal Oak « 50th Anniversary » acier, cadran vert",4690000],["06-03","17:24","Hermès","Kelly 20 Sellier, cuir grainé noir",5250100],["06-09","13:12","Hermès","Birkin 25, Togo gris béton",2390000],["06-12","18:54","Patek Philippe","Aquanaut 40 mm",12640000],["06-16","18:27","Hublot","Spirit of Big Bang Sapphire",4900000],["06-19","14:32","Audemars Piguet","Code 11.59 Selfwinding",4020000],["06-26","18:51","Harry Winston","Avenue Classic or blanc et diamants",4610000],["07-03","15:25","Piaget","Limelight Gala 32 mm",4120000],["07-08","10:18","Patek Philippe","Cubitus acier, cadran vert olive soleillé",9530000],["07-15","18:43","Hermès","Mini Kelly II, cuir grainé étoupe",5879800],["07-22","10:02","Patek Philippe","Calatrava 40 mm",3490000],["07-28","16:26","Hermès","Birkin 25, crocodile Niloticus noir",5690000],["08-05","10:02","Rolex","Daytona or rose, cadran noir",5150000],["08-12","11:59","Hermès","Birkin 25 Grizzly, gris caillou et étoupe",3890000],["08-17","13:34","Chanel","Pochette Minaudière matelassée noire",4764700],["08-26","16:46","Patek Philippe","Aquanaut or blanc, cadran bleu",9800000],["09-02","13:53","Hermès","Birkin 29 Shoulder, cuir bleu",5978000],["09-09","15:39","Cartier","Ballon Bleu 42 mm",2800000],["09-13","14:15","Hermès","Kelly 20 Sellier Cheval de Bois, Tadelakt noir",4390000],["09-16","10:26","Audemars Piguet","Royal Oak Offshore",5020000],["09-21","12:25","Rolex","Daytona « Beach » or blanc, cadran vert",8080000],["09-27","15:16","Audemars Piguet","Royal Oak Chronographe acier, cadran bleu",5540000],["10-02","15:28","Patek Philippe","Aquanaut acier, cadran noir, bracelet caoutchouc",7380000],["10-09","13:06","Rolex","Day-Date 40 or Everose, cadran vert olive",5120000],["10-13","17:08","Audemars Piguet","Royal Oak Offshore Chronographe, cadran rouge",2810000],["10-21","18:17","Chanel","Classic Flap, cuir verni noir",8517300],["10-23","16:53","Hermès","Mini Kelly II, gris perle",6381500],["11-05","17:49","Audemars Piguet","Royal Oak acier, cadran bleu",4690000],["11-09","15:40","Patek Philippe","World Time, cadran bleu, bracelet daim",5970000],["11-11","11:42","Piaget","Altiplano Skeleton 38 mm",2510000],["11-15","11:38","Hermès","Kelly 25, Togo gold",2490000],["11-23","18:43","Hermès","Birkin 30, Togo craie",3250000],["11-25","14:11","Patek Philippe","Nautilus 40,5 mm",14200000],["12-04","18:35","Rolex","Daytona or rose, cadran chocolat",5150000],["12-06","13:34","Audemars Piguet","Royal Oak Mini Or Givré jaune 23 mm",11280000],["12-11","10:29","Jacob & Co.","Epic X Chrono Bugatti, carbone forgé",2760000],["12-15","10:53","Cartier","Baignoire or blanc, pavage diamants",2880000],["12-18","12:37","Audemars Piguet","Royal Oak Chronographe acier, cadran vert",5540000],["12-23","18:34","Hermès","Birkin 25, Togo bleu profond",5106800],["12-28","16:23","Chanel","Cabas Cage, métal doré",4711800]];
 const DEMO = [{"date":"2026-01-05","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":6145050},{"date":"2026-01-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3779050},{"date":"2026-01-21","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":6015000},{"date":"2026-01-24","brand":"Audemars Piguet","model":"Royal Oak Offshore 26420SO","cents":4438000},{"date":"2026-02-03","brand":"Rolex","model":"Daytona 126500LN","cents":3193000},{"date":"2026-02-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1447000},{"date":"2026-02-16","brand":"Rolex","model":"Submariner Date 126610LN","cents":1498000},{"date":"2026-02-21","brand":"Rolex","model":"Submariner Date 126610LN","cents":1393050},{"date":"2026-03-03","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3772000},{"date":"2026-03-05","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3826050},{"date":"2026-03-08","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":4529000},{"date":"2026-03-13","brand":"Rolex","model":"Daytona 126500LN","cents":3054000},{"date":"2026-03-18","brand":"Rolex","model":"Daytona 126500LN","cents":3150050},{"date":"2026-04-05","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2281000},{"date":"2026-04-06","brand":"Omega","model":"Speedmaster Professional","cents":735000},{"date":"2026-04-13","brand":"IWC","model":"Portugieser Chronographe","cents":926050},{"date":"2026-04-16","brand":"A. Lange & Söhne","model":"Lange 1","cents":4605000},{"date":"2026-05-06","brand":"Rolex","model":"Submariner Date 126610LN","cents":1436050},{"date":"2026-05-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1487000},{"date":"2026-05-16","brand":"A. Lange & Söhne","model":"Lange 1","cents":4557050},{"date":"2026-05-21","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11822050},{"date":"2026-05-23","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3585050},{"date":"2026-06-10","brand":"Rolex","model":"Datejust 41 126334","cents":1309000},{"date":"2026-06-20","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11963000},{"date":"2026-06-22","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3923000},{"date":"2026-06-23","brand":"Rolex","model":"Day-Date 40 228238","cents":4814000},{"date":"2026-07-13","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":5037050},{"date":"2026-07-15","brand":"Rolex","model":"Submariner Date 126610LN","cents":1386000},{"date":"2026-07-18","brand":"Audemars Piguet","model":"Royal Oak Offshore 26420SO","cents":4367050},{"date":"2026-07-25","brand":"Omega","model":"Speedmaster Professional","cents":777000},{"date":"2026-07-26","brand":"Rolex","model":"Daytona 126500LN","cents":3020000},{"date":"2026-08-06","brand":"Patek Philippe","model":"Nautilus 5711/1A","cents":11653050},{"date":"2026-08-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3450000},{"date":"2026-08-11","brand":"Rolex","model":"Day-Date 40 228238","cents":4524000},{"date":"2026-08-25","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2220000},{"date":"2026-09-05","brand":"Rolex","model":"Daytona 126500LN","cents":2966050},{"date":"2026-09-11","brand":"Patek Philippe","model":"Calatrava 5227G","cents":3734000},{"date":"2026-09-17","brand":"Rolex","model":"Submariner Date 126610LN","cents":1527000},{"date":"2026-09-18","brand":"Cartier","model":"Santos de Cartier Large","cents":857050},{"date":"2026-10-10","brand":"Omega","model":"Speedmaster Professional","cents":758050},{"date":"2026-10-13","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3814000},{"date":"2026-10-18","brand":"Cartier","model":"Santos de Cartier Large","cents":858000},{"date":"2026-10-21","brand":"Audemars Piguet","model":"Royal Oak Chrono 26240ST","cents":6874000},{"date":"2026-10-27","brand":"Rolex","model":"Day-Date 40 228238","cents":4751000},{"date":"2026-11-10","brand":"Audemars Piguet","model":"Royal Oak 15500ST","cents":4948050},{"date":"2026-11-20","brand":"Patek Philippe","model":"Aquanaut 5167A","cents":5617000},{"date":"2026-11-21","brand":"IWC","model":"Portugieser Chronographe","cents":893000},{"date":"2026-11-23","brand":"Omega","model":"Speedmaster Professional","cents":779000},{"date":"2026-11-25","brand":"Rolex","model":"GMT-Master II 126710BLRO","cents":2139000},{"date":"2026-12-08","brand":"Cartier","model":"Santos de Cartier Large","cents":892050},{"date":"2026-12-09","brand":"Vacheron Constantin","model":"Overseas 4500V","cents":3493000},{"date":"2026-12-10","brand":"Richard Mille","model":"RM 011","cents":17615050},{"date":"2026-12-20","brand":"Omega","model":"Speedmaster Professional","cents":730000},{"date":"2026-12-22","brand":"Rolex","model":"Day-Date 40 228238","cents":4676697}];
 const vEur = (c) => (c / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
-const vRond = (c) => Math.round(c / 100).toLocaleString("fr-FR") + " €";
+const vRond = (c) => Math.round(c / 100).toLocaleString("fr-FR") + "\u00a0€";
 const vToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const vMois = (ym, court) => new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString("fr-FR", court ? { month: "short" } : { month: "long", year: "numeric" });
 const vJour = (d, dy, dm, dd) => { const x = new Date(+d.slice(0, 4) + (dy || 0), +d.slice(5, 7) - 1 + (dm || 0), 1), fin = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(dd || +d.slice(8), fin)); return new Date(x - x.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -4452,19 +4474,31 @@ const pieceDe = (nom) => pieces().find((p) => p.nom === nom);
 let vPer = "annee", vQuete = "", vEdit = null, vSansDetails = false;
 
 /* tant qu'aucune vente réelle n'existe : l'exemple, ramené aux douze derniers mois */
-const vExemple = () => { const t = vToday(), y = +t.slice(0, 4); return DEMO.map((x, i) => { const j = x.date.slice(4), date = (y + j <= t ? y : y - 1) + j; return { ...x, id: "ex" + i, date, cost: Math.round(x.cents * (.82 + (i * 7 % 5) * .025) / 100) * 100, ...(i === DEMO.length - 1 ? { paid: false } : {}) }; }); };
-const vToutes = () => (sales.length ? sales : vExemple()).slice().sort((a, b) => b.date.localeCompare(a.date));
+const vMaintenant = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+const vRegles = () => { try { return JSON.parse(lsGet("ow-regle") || "[]"); } catch (e) { return []; } };
+const vExemple = () => {
+  const t = vMaintenant(), an = +t.slice(0, 4), l = DEMO.map((x) => ({ ...x, h: "12:00" })), ok = new Set(vRegles());
+  for (let y = 2027; y <= an; y++) SIM.forEach(([j, h, brand, model, cents]) => l.push({ date: y + "-" + j, h, brand, model, cents }));
+  return l.filter((x) => x.date + "T" + x.h <= t).map((x, i) => {
+    const id = "ex" + x.date + x.h, jours = (new Date(t.slice(0, 10)) - new Date(x.date)) / 864e5;
+    return { ...x, id, cost: Math.round(x.cents * (.82 + (i * 7 % 5) * .025) / 100) * 100, ...(jours < 12 && !ok.has(id) ? { paid: false } : {}) };
+  });
+};
+const vEncaisse = (x) => { lsSet("ow-regle", JSON.stringify(vRegles().concat(x.id).slice(-60))); if (vQuete === "à encaisser" && !vToutes().some((y) => y.paid === false)) { vQuete = ""; $("l-q").value = ""; } renderSales(); };
+let vVues = null;
+const vToutes = () => (sales.length ? sales : vExemple()).slice().sort((a, b) => (b.date + (b.h || "")).localeCompare(a.date + (a.h || "")));
 /* bornes de la période choisie et de la période à laquelle on la compare */
 function vBornes(per, t) {
   if (per === "annee") return { de: t.slice(0, 4) + "-01-01", a: t, titre: "Chiffre d’affaires " + t.slice(0, 4), pde: (t.slice(0, 4) - 1) + "-01-01", pa: vJour(t, -1), ptxt: "qu’en " + (t.slice(0, 4) - 1) + " à la même date" };
   if (per === "mois") return { de: t.slice(0, 8) + "01", a: t, titre: "Chiffre d’affaires, " + vMois(t), pde: vJour(t, 0, -1, 1), pa: vJour(t, 0, -1), ptxt: "que le mois dernier à la même date" };
   if (per === "tout") return { de: "0000", a: "9999", titre: "Chiffre d’affaires depuis le début" };
+  if (/^\d{4}$/.test(per)) return { de: per + "-01-01", a: per + "-12-31", titre: "Chiffre d’affaires " + per, pde: (per - 1) + "-01-01", pa: (per - 1) + "-12-31", ptxt: "qu’en " + (per - 1) };
   return { de: per + "-01", a: per + "-31", titre: "Chiffre d’affaires, " + vMois(per), pde: vJour(per + "-01", 0, -1).slice(0, 7) + "-01", pa: vJour(per + "-01", 0, -1).slice(0, 7) + "-31", ptxt: "que le mois précédent" };
 }
 function vChoix(per) { vPer = per; renderSales(); }
 function renderTodo() {
   const box = $("l-todo"); if (!box) return; box.textContent = "";
-  const n = (st) => members.filter((m) => m.status === st).length, lus = members.filter((m) => m.status === "approved" && unread(m.uid)).length, du = sales.filter((x) => x.paid === false);
+  const n = (st) => members.filter((m) => m.status === st).length, lus = members.filter((m) => m.status === "approved" && unread(m.uid)).length, du = vToutes().filter((x) => x.paid === false);
   const s = (k) => (k > 1 ? "s" : "");
   const ligne = (k, txt, fn) => { if (!k) return; const b = mk("button", "l-t"); b.type = "button"; b.append(mk("b", "", String(k)), mk("span", "", txt)); b.onclick = fn; box.appendChild(b); };
   const voir = (id) => () => { setAdTab("pending"); const e = $(id); if (e) e.scrollIntoView({ block: "center" }); };
@@ -4474,12 +4508,75 @@ function renderTodo() {
   ligne(resets.length, "mot" + s(resets.length) + " de passe", voir("td-reset"));
   ligne(lus, "message" + s(lus) + " à lire", () => { const m = members.filter((x) => x.status === "approved" && unread(x.uid)); if (m.length === 1) openThread(m[0]); else setAdTab("chat"); });
   ligne(du.length, "vente" + s(du.length) + " à encaisser", () => { vPer = "tout"; vQuete = "à encaisser"; $("l-q").value = vQuete; renderSales(); $("l-journal").scrollIntoView({ block: "start" }); });
-  box.hidden = !box.children.length;
+  box.hidden = !box.children.length; renderFil();
+}
+/* ce que l'on sait d'une pièce : son type, sa ligne, sa tranche de prix */
+const vEstSac = (x) => { const p = pieceDe(x.brand + " " + x.model); return p ? p.href.startsWith("#sac") : /birkin|kelly|flap|cabas|pochette|\bsac\b|monogram/i.test(x.model); };
+const vType = (x) => { const m = x.model; return vEstSac(x) ? "Sacs" : /diamant|serti|saphirs|rubis|émeraude|baguette/i.test(m) ? "Montres joaillerie" : /tourbillon|quantième|world time|travel time|lune|moonphase|complication|duomètre/i.test(m) ? "Montres à complications" : /\bor\b|gold|day-date/i.test(m) ? "Montres en or" : /royal oak|nautilus|aquanaut|cubitus|daytona|submariner|gmt|overseas|dweller|speedmaster|222|big bang|\brm ?\d/i.test(m) ? "Montres de sport" : "Montres classiques"; };
+const vLigne = (x) => { const l = ["Royal Oak", "Code 11.59", "Nautilus", "Aquanaut", "Cubitus", "Calatrava", "World Time", "Complications", "Daytona", "Day-Date", "Datejust", "Submariner", "GMT-Master", "Sky-Dweller", "Land-Dweller", "Overseas", "Birkin", "Kelly", "Classic Flap", "Reine de Naples", "Tradition", "Altiplano", "Limelight", "Baignoire", "Ballon Bleu", "Santos", "Big Bang", "Speedmaster"].find((n) => x.model.toLowerCase().includes(n.toLowerCase())); return l || x.model.split(",")[0]; };
+const vTranches = [[2e6, "Moins de 20 000 €"], [5e6, "De 20 000 à 50 000 €"], [1e7, "De 50 000 à 100 000 €"], [Infinity, "Plus de 100 000 €"]];
+const vTranche = (x) => vTranches.find((t) => x.cents < t[0])[1];
+const vCles = { type: vType, maison: (x) => x.brand, modele: vLigne, prix: vTranche };
+const vMarge = (l) => { const a = l.filter((x) => x.cost > 0); return a.length ? vSomme(a) - a.reduce((t, x) => t + x.cost, 0) : null; };
+const vPl = (n, m) => n + " " + m + (n > 1 ? "s" : "");
+let vPar = "type", vRec = null, vRecVu = "";
+/* ce qui vient de se passer : ventes, demandes, messages */
+function renderFil() {
+  const ul = $("l-fil"); if (!ul || !isAdmin) return;
+  const demo = !sales.length, l = vToutes().slice(0, 6).map((x) => { const p = pieceDe(x.brand + " " + x.model); return { t: +new Date(x.date + "T" + (x.h || "12:00")), a: x.model, b: x.paid === false ? "À encaisser" : "Vendue", du: x.paid === false, m: vRond(x.cents), i: p && p.i, l: x.brand, h: !!x.h, f: demo ? (x.paid === false ? () => vEncaisse(x) : null) : () => vOuvre(x) }; });
+  const nom = (m) => fullName(m).trim() || m.email || "Client", voir = (id) => () => { setAdTab("pending"); const e = $(id); if (e) e.scrollIntoView({ block: "center" }); };
+  members.filter((m) => m.status === "pending" && tm(m.createdAt)).forEach((m) => l.push({ t: tm(m.createdAt), a: nom(m), b: "Demande d’accès", l: nom(m), h: 1, f: voir("td-pending") }));
+  wishes.filter((w) => tm(w.createdAt)).forEach((w) => l.push({ t: tm(w.createdAt), a: nom(w), b: "Demande de renseignements", l: nom(w), h: 1, f: voir("td-wish") }));
+  members.forEach((m) => { const c = chatMeta[m.uid]; if (c && c.lastFrom === "member" && tm(c.lastAt)) l.push({ t: tm(c.lastAt), a: nom(m), b: "Message reçu", l: nom(m), h: 1, f: () => openThread(m) }); });
+  const jour = (d) => { const x = new Date(d); return +new Date(x.getFullYear(), x.getMonth(), x.getDate()); };
+  const quand = (o) => { const n = Math.round((jour(Date.now()) - jour(o.t)) / 864e5); return n <= 0 ? (o.h ? "aujourd’hui à " + new Date(o.t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "aujourd’hui") : n === 1 ? "hier" : n < 31 ? "il y a " + n + " jours" : "le " + new Date(o.t).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
+  /* les ventes d'abord : deux nouvelles des clients au plus */
+  const cl = l.filter((o) => !o.m).sort((a, b) => b.t - a.t).slice(0, 2), ve = l.filter((o) => o.m).slice(0, 5 - cl.length);
+  ul.textContent = "";
+  cl.concat(ve).sort((a, b) => b.t - a.t).forEach((o) => {
+    const li = mk("li"), b = mk("button"), im = mk("span", "l-im"), z = mk("span"); b.type = "button"; b.disabled = !o.f; if (o.f) b.onclick = o.f; z.style.minWidth = 0;
+    if (o.i) { const g = mk("img"); g.loading = "lazy"; g.src = o.i; g.alt = ""; im.appendChild(g); } else im.textContent = (o.l || "").charAt(0).toUpperCase();
+    const s = mk("small"); s.append(mk("span", o.du ? "l-du" : "", o.b), document.createTextNode(", " + quand(o))); z.append(mk("b", "", o.a), s); b.append(im, z, mk("b", "", o.m || "")); li.appendChild(b); ul.appendChild(li);
+  });
+  if (!l.length) ul.appendChild(mk("li", "l-vide", "Rien pour le moment."));
+}
+/* le chiffre qui se construit au fil de l'année, face à l'année d'avant */
+function vCourbe(tout, t) {
+  const an = /^\d{4}/.test(vPer) ? vPer.slice(0, 4) : t.slice(0, 4), av = String(an - 1), J = (d) => Math.round((Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)) - Date.UTC(+d.slice(0, 4), 0, 1)) / 864e5);
+  const cumul = (y, fin) => { const v = Array(fin + 1).fill(0); tout.forEach((x) => { if (x.date.slice(0, 4) === y) v[Math.min(fin, J(x.date))] += x.cents; }); for (let i = 1; i <= fin; i++) v[i] += v[i - 1]; return v; };
+  const A = cumul(an, an === t.slice(0, 4) ? J(t) : 364), P = cumul(av, 364), max = Math.max(1, A[A.length - 1], P[364]) * 1.04, deja = P[364] > 0;
+  const chemin = (v) => v.map((c, i) => (i ? "L" : "M") + (i / 364 * 100).toFixed(2) + " " + (100 - c / max * 100).toFixed(2)).join("");
+  const box = $("l-cx"); box.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + (deja ? '<path class="av" d="' + chemin(P) + '"/>' : "") + '<path class="an" d="' + chemin(A) + '"/></svg><i></i><b></b><p>' + "JFMAMJJASOND".split("").map((m) => "<span>" + m + "</span>").join("") + "</p>";
+  $("l-cx-t").textContent = "L’année " + an; const leg = $("l-leg"); leg.textContent = ""; leg.hidden = !deja; leg.append(mk("span", "", an), mk("span", "", av));
+  const lit = $("l-cx-l"), va = (i) => { i = Math.max(0, Math.min(A.length - 1, i)); const x = Math.min(100, i / 364 * 100) + "%", d = new Date(+an, 0, 1 + i).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); box.children[1].style.left = box.children[2].style.left = x; box.children[2].style.top = "calc((100% - 26px) * " + (1 - A[i] / max) + ")"; lit.textContent = ""; lit.append(mk("b", "", vRond(A[i])), document.createTextNode("au " + d.replace(/^1 /, "1er ") + (deja ? ", contre " + vRond(P[Math.min(364, i)]) + " en " + av : ""))); };
+  va(A.length - 1); box.onpointermove = box.onpointerdown = (e) => { const q = box.getBoundingClientRect(); va(Math.round((e.clientX - q.left) / q.width * 364)); }; box.onpointerleave = () => va(A.length - 1);
+}
+/* le récap d'un mois et l'année mois par mois */
+function vRecap(tout, t) {
+  const cm = t.slice(0, 7), prem = tout.length ? tout[tout.length - 1].date.slice(0, 7) : cm; if (!vRec || vRec > cm || (vRecVu !== cm && vRec === vRecVu)) vRec = cm; vRecVu = cm;
+  const de = (m) => tout.filter((x) => x.date.slice(0, 7) === m), l = de(vRec), ca = vSomme(l), pm = vJour(vRec + "-01", 0, -1).slice(0, 7), pa = vSomme(de(pm)), z = $("l-rec-z"), encours = vRec === cm;
+  $("l-rec-t").textContent = "Récap de " + vMois(vRec); $("l-rec-t").textContent = $("l-rec-t").textContent.replace(/de ([ao])/, "d’$1"); z.textContent = "";
+  $("l-rec-a").disabled = vRec <= prem; $("l-rec-b").disabled = encours; const va = (n) => () => { vRec = vJour(vRec + "-01", 0, n).slice(0, 7); vRecap(tout, t); }; $("l-rec-a").onclick = va(-1); $("l-rec-b").onclick = va(1);
+  const ec = pa ? Math.round((ca - pa) / pa * 100) : 0;
+  $("l-rec-p").textContent = l.length ? vPl(l.length, "vente") + (encours ? " à ce jour" : "") + " pour " + vRond(ca) + (pa && !encours ? ", " + (ec ? Math.abs(ec) + " % de " + (ec > 0 ? "plus" : "moins") + " que le mois précédent" : "autant que le mois précédent") : "") + "." : "Aucune vente" + (encours ? " pour le moment." : ".");
+  const li = (a, b) => { const d = mk("div", "l-li"); d.append(mk("span", "", a), mk("b", "", b)); z.appendChild(d); };
+  if (l.length) {
+    const tete = (f) => { const g = {}; l.forEach((x) => { g[f(x)] = (g[f(x)] || 0) + x.cents; }); return Object.entries(g).sort((a, b) => b[1] - a[1])[0][0]; }, top = l.reduce((a, b) => (b.cents > a.cents ? b : a)), s = l.filter(vEstSac).length, mg = vMarge(l), du = l.filter((x) => x.paid === false), p = [];
+    if (l.length - s) p.push(vPl(l.length - s, "montre")); if (s) p.push(vPl(s, "sac"));
+    li("Vendu", p.join(" et ")); if (mg !== null) li("Marge", vRond(mg)); li("Vente moyenne", vRond(ca / l.length)); li("Plus belle vente", vLigne(top) + ", " + vRond(top.cents)); li("Maison en tête", tete((x) => x.brand)); li("Type en tête", tete(vType)); li("À encaisser", du.length ? vRond(vSomme(du)) : "Tout est réglé");
+  }
+  const an = vRec.slice(0, 4), tb = $("l-tab"); $("l-tab-t").textContent = "Mois par mois, " + an; tb.textContent = "";
+  const rang = (nom, x, m) => { const tr = mk("tr"), td = mk("td"), g = vMarge(x); if (m) { const b = mk("button", "", nom); b.type = "button"; b.onclick = () => { vRec = m; vRecap(tout, t); }; td.appendChild(b); if (m === vRec) tr.setAttribute("aria-current", "true"); } else td.textContent = nom; tr.append(td, mk("td", "", String(x.length)), mk("td", "", vRond(vSomme(x))), mk("td", "", g === null ? "–" : vRond(g))); tb.appendChild(tr); };
+  for (let i = 1; i <= 12; i++) { const m = an + "-" + String(i).padStart(2, "0"); if (m <= cm && m >= prem) rang(vMois(m).split(" ")[0], de(m), m); }
+  rang("Total", tout.filter((x) => x.date.slice(0, 4) === an));
 }
 function renderSales() {
+  if (!isAdmin) return;
   const t = vToday(), demo = !sales.length, tout = vToutes(), B = vBornes(vPer, t), dans = (de, a) => tout.filter((x) => x.date >= de && x.date <= a);
   const L = dans(B.de, B.a), ca = vSomme(L);
   $("v-sim").hidden = !demo;
+  const lp = $("l-per"), ans = [...new Set(tout.map((x) => x.date.slice(0, 4)))].filter((y) => y < t.slice(0, 4)).slice(0, 2).join();
+  if ((lp.dataset.ans || "") !== ans) { lp.dataset.ans = ans; lp.querySelectorAll("[data-an]").forEach((b) => b.remove()); ans.split(",").filter(Boolean).forEach((y) => { const b = mk("button", "", y); b.type = "button"; b.dataset.k = y; b.dataset.an = ""; b.onclick = () => vChoix(y); lp.insertBefore(b, lp.lastElementChild); }); }
   document.querySelectorAll("#l-per button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === vPer));
   $("l-titre").textContent = B.titre; $("v-ca").textContent = vRond(ca);
   const av = B.pde ? vSomme(dans(B.pde, B.pa)) : 0, d = $("l-delta");
@@ -4504,36 +4601,38 @@ function renderSales() {
     b.onmouseenter = b.onfocus = () => dit(x); b.onmouseleave = b.onblur = repos; b.onclick = () => vChoix(vPer === x.m ? "annee" : x.m); bars.appendChild(b);
   });
   /* objectif de l'année */
-  const an = t.slice(0, 4), cible = +lsGet("ow-objectif-" + an) || 0, fait = vSomme(dans(an + "-01-01", t)), pc = cible ? fait / cible : 0, reste = 12 - (+t.slice(5, 7)) + 1;
+  const an = t.slice(0, 4), cible = +lsGet("ow-objectif-" + an) || (demo && +an >= 2027 ? 360000000 : 0), fait = vSomme(dans(an + "-01-01", t)), pc = cible ? fait / cible : 0, reste = 12 - (+t.slice(5, 7)) + 1;
   $("l-obj-t").textContent = "Objectif " + an; $("l-obj-v").textContent = cible ? Math.round(pc * 100) + " %" : "";
   $("l-obj-j").hidden = !cible; $("l-obj-j").firstElementChild.style.width = Math.min(100, pc * 100) + "%";
-  $("l-obj-p").textContent = !cible ? "Donnez-vous un chiffre d’affaires à atteindre, la barre avance à chaque vente." : pc >= 1 ? "Objectif de " + vRond(cible) + " atteint." : "Encore " + vRond(cible - fait) + " pour atteindre " + vRond(cible) + (reste > 1 ? ", soit " + vRond((cible - fait) / reste) + " par mois." : ".");
+  $("l-obj-p").textContent = !cible ? "Donnez-vous un chiffre d’affaires à atteindre, la barre avance à chaque vente." : pc >= 1 ? "Objectif de " + vRond(cible) + " atteint." : "Encore " + vRond(cible - fait) + " pour atteindre " + vRond(cible) + (reste > 1 ? ", soit " + vRond((cible - fait) / reste) + " par mois." : ".") + (fait ? (() => { const j = (new Date(t) - new Date(an + "-01-01")) / 864e5 + 1, e = fait - cible * j / 365; return " Vous avez " + vRond(Math.abs(e)) + (e >= 0 ? " d’avance" : " de retard") + " sur le rythme."; })() : "");
   $("l-obj-b").textContent = cible ? "Modifier" : "Fixer un objectif";
   /* répartitions */
   const parts = (id, cle, fn) => {
     const g = {}; L.forEach((x) => { const n = cle(x); if (n) { (g[n] ||= { c: 0, n: 0 }); g[n].c += x.cents; g[n].n++; } });
-    const l = Object.entries(g).sort((a, b) => b[1].c - a[1].c).slice(0, 5), ul = $(id), m = l.length ? l[0][1].c : 1; ul.textContent = ""; ul.parentNode.hidden = !l.length;
-    l.forEach(([n, v]) => { const li = mk("li"), b = mk("button"), j = mk("i"), f = mk("i"); b.type = "button"; f.style.width = v.c / m * 100 + "%"; j.appendChild(f); b.append(mk("b", "", n), mk("span", "", vRond(v.c)), j, mk("small", "", v.n + " vente" + (v.n > 1 ? "s" : ""))); b.onclick = () => fn(n); li.appendChild(b); ul.appendChild(li); });
+    const l = Object.entries(g).sort((a, b) => b[1].c - a[1].c).slice(0, 7), ul = $(id), m = l.length ? l[0][1].c : 1, som = vSomme(L) || 1; ul.textContent = ""; ul.parentNode.hidden = !l.length;
+    l.forEach(([n, v]) => { const li = mk("li"), b = mk("button"), j = mk("i"), f = mk("i"); b.type = "button"; f.style.width = v.c / m * 100 + "%"; j.appendChild(f); b.append(mk("b", "", n), mk("span", "", vRond(v.c)), j, mk("small", "", v.n + " vente" + (v.n > 1 ? "s" : "") + ", " + Math.round(v.c / som * 100) + " % du chiffre")); b.onclick = () => fn(n); li.appendChild(b); ul.appendChild(li); });
   };
   const cherche = (n) => { vQuete = n.toLowerCase(); $("l-q").value = n; vJournal(L, demo); $("l-journal").scrollIntoView({ block: "start" }); };
-  parts("l-maisons", (x) => x.brand, cherche);
-  vJournal(L, demo); renderTodo();
+  const repartit = () => { document.querySelectorAll("#l-par button").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.k === vPar); b.onclick = () => { vPar = b.dataset.k; repartit(); }; }); parts("l-maisons", vCles[vPar], cherche); }; repartit();
+  vCourbe(tout, t); vRecap(tout, t);
+  vJournal(L, demo); vVues = new Set(tout.map((x) => x.id)); renderTodo();
 }
 /* le journal : chaque vente, modifiable d'un toucher */
 function vJournal(L, demo) {
-  const box = $("v-list"), q = vQuete.trim().toLowerCase(); box.textContent = "";
-  const l = L.filter((x) => !q || (q === "à encaisser" ? x.paid === false : [x.brand, x.model, x.client, x.note].join(" ").toLowerCase().includes(q)));
+  const box = $("v-list"), q = vQuete.trim().toLowerCase(), etat = {}; box.querySelectorAll("details").forEach((d) => { etat[d.dataset.m] = d.open; }); box.textContent = "";
+  const l = L.filter((x) => !q || (q === "à encaisser" ? x.paid === false : [x.brand, x.model, x.client, x.note, vType(x), vTranche(x)].join(" ").toLowerCase().includes(q)));
   $("l-n").textContent = l.length ? l.length + " vente" + (l.length > 1 ? "s" : "") + ", " + vRond(vSomme(l)) : "";
   if (!l.length) { box.appendChild(mk("p", "l-vide", q ? "Aucune vente ne correspond." : "Aucune vente sur cette période.")); return; }
   const by = {}; l.forEach((x) => { (by[x.date.slice(0, 7)] ||= []).push(x); });
   Object.keys(by).sort().reverse().forEach((m, i) => {
-    const det = mk("details", "v-m"), sum = mk("summary"), ul = mk("ul"); det.open = !i || !!q; sum.append(mk("h4", "", vMois(m)), mk("p", "", vRond(vSomme(by[m]))));
+    const det = mk("details", "v-m"), sum = mk("summary"), ul = mk("ul"); det.dataset.m = m; det.open = m in etat && !q ? etat[m] : !i || !!q; sum.append(mk("h4", "", vMois(m)), mk("p", "", vRond(vSomme(by[m]))));
     by[m].forEach((x) => {
       const li = mk("li"), b = mk("button", "l-v"), im = mk("span", "l-im"), mid = mk("span", "l-mid"), dr = mk("span", "l-dr"), p = pieceDe(x.brand + " " + x.model); b.type = "button";
       if (p) { const g = mk("img"); g.src = p.i; g.alt = ""; g.loading = "lazy"; im.appendChild(g); } else im.textContent = (x.brand || "").charAt(0);
       mid.append(mk("b", "", x.model), mk("small", "", [x.brand, +x.date.slice(8) + " " + vMois(m).split(" ")[0], x.client].filter(Boolean).join(", ")));
       dr.append(mk("b", "", vEur(x.cents))); if (x.paid === false) dr.append(mk("small", "l-du", "À encaisser")); else if (x.cost > 0) dr.append(mk("small", "", (x.cents >= x.cost ? "+" : "−") + vRond(Math.abs(x.cents - x.cost))));
-      b.append(im, mid, dr); b.onclick = () => (demo ? say("Simulation : enregistrez une vente depuis la fiche d’un client") : vOuvre(x)); li.appendChild(b); ul.appendChild(li);
+      b.append(im, mid, dr); if (!demo) b.onclick = () => vOuvre(x); else if (x.paid === false) { b.setAttribute("aria-label", x.model + ", " + vEur(x.cents) + ", à encaisser : toucher pour encaisser"); b.onclick = () => vEncaisse(x); } else b.classList.add("l-fixe");
+      if (vVues && !vVues.has(x.id)) li.className = "l-neuf"; li.appendChild(b); ul.appendChild(li);
     });
     det.append(sum, ul); box.appendChild(det);
   });
@@ -4599,7 +4698,8 @@ $("l-csv").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(esc).join(";")).join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "ventes-opuswrist-" + vToday() + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 renderSales();
-let vDate = vToday(); setInterval(() => { if (vDate !== vToday()) { vDate = vToday(); renderSales(); } }, 60000);
+const vSigne = () => vToday() + "|" + vToutes().map((x) => x.id + (x.paid === false ? "d" : "")).join(); let vDate = vSigne();
+const vVeille = () => { const n = vSigne(); if (n !== vDate) { vDate = n; renderSales(); } }; setInterval(vVeille, 15000); document.addEventListener("visibilitychange", () => { if (!document.hidden) vVeille(); }); addEventListener("storage", vVeille);
 
 /* sélection personnelle : des pièces du site proposées à un membre */
 const MARQUE = "◆ "; let choisies = [];
